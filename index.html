@@ -306,6 +306,10 @@
         .notif-body { flex: 1; min-width: 0; font-size: 0.86rem; }
         .notif-time { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
         .notif-dot { width: 9px; height: 9px; border-radius: 50%; background: #ff2d95; flex-shrink: 0; margin-top: 6px; box-shadow: 0 0 8px rgba(255,45,149,0.6); }
+        .notif-checkbox { width: 17px; height: 17px; accent-color: var(--primary); margin-top: 2px; flex-shrink: 0; cursor: pointer; }
+        .notif-bulk-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 7px 10px; margin-bottom: 8px; border-radius: 12px; background: rgba(253, 242, 248, 0.85); border: 1px solid rgba(236, 72, 153, 0.18); font-size: 0.8rem; }
+        .notif-select-all-lbl { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: #831843; cursor: pointer; }
+        .notif-select-all-lbl input { width: 16px; height: 16px; accent-color: var(--primary); margin: 0; }
 
         .typing-indicator { font-size: 0.8rem; color: var(--primary-2); font-style: italic; min-height: 20px; margin-bottom: 6px; }
         .chat-messages { max-height: 400px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 12px; background: rgba(253, 242, 248, 0.78); border: 1px solid var(--border-color); border-radius: 16px; margin-bottom: 8px; }
@@ -504,10 +508,7 @@
         <div id="view-friends" class="hidden">
             <div class="card">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-                    <div>
-                        <h3 style="margin:0;">🗂️ Phân loại bạn bè (Nhóm & Nhánh con)</h3>
-                        <div style="font-size:0.78rem;color:var(--text-muted);">Tự đặt tên nhóm, bấm <b>+</b> để thêm nhánh con không giới hạn độ sâu.</div>
-                    </div>
+                    <h3 style="margin:0;">🗂️ Phân loại bạn bè</h3>
                     <div style="display:flex;gap:6px;flex-wrap:wrap;">
                         <button type="button" class="btn-soft btn-xs" id="cat-filter-all-btn">Tất cả bạn bè</button>
                         <button type="button" class="btn-primary btn-xs" id="add-root-cat-btn">+ Nhóm gốc</button>
@@ -587,10 +588,14 @@
 
                 <!-- Notifications Center Panel -->
                 <div id="chat-notifs-panel" class="hidden">
-                    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
                         <button type="button" class="btn-soft btn-xs active" id="notif-filter-all">Tất cả</button>
                         <button type="button" class="btn-soft btn-xs" id="notif-filter-social">Tương tác</button>
                         <button type="button" class="btn-soft btn-xs" id="notif-filter-messages">Tin nhắn</button>
+                    </div>
+                    <div class="notif-bulk-bar">
+                        <label class="notif-select-all-lbl"><input type="checkbox" id="notif-select-all-cb"> <span>Chọn tất cả</span></label>
+                        <button type="button" class="btn-primary btn-xs" id="mark-selected-notifs-read-btn" disabled>✓ Đánh dấu đã xem (0)</button>
                     </div>
                     <div id="notif-list" class="notif-list"><div class="loading-text">Chưa có thông báo nào.</div></div>
                 </div>
@@ -842,6 +847,7 @@
 
         var notificationsList = [];
         var notifFilter = 'all';
+        var selectedNotifIds = {};
         var prefs = {
             msgSound: true,
             notifSound: true,
@@ -1023,11 +1029,32 @@
             notifState.unreadMsgCount = total;
             updateChatBadge();
         }
+        function markRelatedMessageNotifsRead(chatKey) {
+            if (!currentUser || !chatKey || !notificationsList.length) return;
+            var updates = {};
+            var isGroup = (chatKey.indexOf('group_') === 0);
+            var targetId = isGroup ? chatKey.slice(6) : chatKey;
+            notificationsList.forEach(function(n) {
+                if (n.read) return;
+                if (!isGroup && n.type === 'dm' && n.actorId === targetId) {
+                    updates['notifications/' + currentUser.uid + '/' + n.id + '/read'] = true;
+                    n.read = true;
+                } else if (isGroup && (n.type === 'group_msg' || n.type === 'like_group_msg') && n.groupId === targetId) {
+                    updates['notifications/' + currentUser.uid + '/' + n.id + '/read'] = true;
+                    n.read = true;
+                }
+            });
+            if (Object.keys(updates).length) {
+                db.ref().update(updates).catch(function() {});
+                updateChatBadge();
+            }
+        }
         function markChatAsRead(chatKey) {
             if (!chatKey) return;
             notifState.lastSeenChatTs[chatKey] = Date.now();
             notifState.unreadByChat[chatKey] = 0;
             try { localStorage.setItem(getNotifStorageKey('chat_ts'), JSON.stringify(notifState.lastSeenChatTs)); } catch (e) {}
+            markRelatedMessageNotifsRead(chatKey);
             recalcTotalUnreadMessages();
         }
         function watchFriendMessages(friendUid) {
@@ -1053,6 +1080,7 @@
                     notifState.lastSeenChatTs[friendUid] = Math.max(lastSeen, Date.now());
                     notifState.unreadByChat[friendUid] = 0;
                     try { localStorage.setItem(getNotifStorageKey('chat_ts'), JSON.stringify(notifState.lastSeenChatTs)); } catch (e) {}
+                    markRelatedMessageNotifsRead(friendUid);
                 } else {
                     notifState.unreadByChat[friendUid] = count;
                 }
@@ -1083,6 +1111,7 @@
                     notifState.lastSeenChatTs[key] = Math.max(lastSeen, Date.now());
                     notifState.unreadByChat[key] = 0;
                     try { localStorage.setItem(getNotifStorageKey('chat_ts'), JSON.stringify(notifState.lastSeenChatTs)); } catch (e) {}
+                    markRelatedMessageNotifsRead(key);
                 } else {
                     notifState.unreadByChat[key] = count;
                 }
@@ -1704,32 +1733,83 @@
             if (Object.keys(updates).length) db.ref().update(updates).then(function() { showToast('✓ Đã đánh dấu đọc tất cả'); });
         };
 
-        function renderNotifications() {
-            var box = document.getElementById('notif-list');
-            if (!box) return;
-            box.innerHTML = '';
-            var list = notificationsList.filter(function(n) {
+        function getFilteredNotifications() {
+            return notificationsList.filter(function(n) {
                 if (notifFilter === 'social') return n.type === 'like_post' || n.type === 'comment' || n.type === 'reply';
                 if (notifFilter === 'messages') return n.type === 'dm' || n.type === 'group_msg' || n.type === 'like_group_msg';
                 return true;
             });
+        }
+        function updateNotifBulkUI() {
+            var list = getFilteredNotifications();
+            var selCount = Object.keys(selectedNotifIds).filter(function(id) { return selectedNotifIds[id]; }).length;
+            var btn = document.getElementById('mark-selected-notifs-read-btn');
+            if (btn) {
+                btn.textContent = '✓ Đánh dấu đã xem (' + selCount + ')';
+                btn.disabled = (selCount === 0);
+            }
+            var saCb = document.getElementById('notif-select-all-cb');
+            if (saCb) {
+                saCb.checked = (list.length > 0 && list.every(function(n) { return Boolean(selectedNotifIds[n.id]); }));
+            }
+        }
+        document.getElementById('notif-select-all-cb').addEventListener('change', function(e) {
+            var list = getFilteredNotifications();
+            if (e.target.checked) {
+                list.forEach(function(n) { selectedNotifIds[n.id] = true; });
+            } else {
+                list.forEach(function(n) { delete selectedNotifIds[n.id]; });
+            }
+            renderNotifications();
+        });
+        document.getElementById('mark-selected-notifs-read-btn').onclick = function() {
+            if (!currentUser) return;
+            var ids = Object.keys(selectedNotifIds).filter(function(id) { return selectedNotifIds[id]; });
+            if (!ids.length) return;
+            var updates = {};
+            ids.forEach(function(id) {
+                updates['notifications/' + currentUser.uid + '/' + id + '/read'] = true;
+            });
+            db.ref().update(updates).then(function() {
+                selectedNotifIds = {};
+                updateNotifBulkUI();
+                showToast('✓ Đã đánh dấu đã xem ' + ids.length + ' thông báo');
+            });
+        };
+        function renderNotifications() {
+            var box = document.getElementById('notif-list');
+            if (!box) return;
+            box.innerHTML = '';
+            var list = getFilteredNotifications();
             if (!list.length) {
                 box.innerHTML = '<div class="loading-text">Chưa có thông báo nào trong mục này.</div>';
+                updateNotifBulkUI();
                 return;
             }
             list.forEach(function(n) {
                 var item = document.createElement('div');
                 item.className = 'notif-item' + (!n.read ? ' unread' : '');
+                var cb = document.createElement('input');
+                cb.type = 'checkbox';
+                cb.className = 'notif-checkbox';
+                cb.checked = Boolean(selectedNotifIds[n.id]);
+                cb.onclick = function(e) {
+                    e.stopPropagation();
+                    if (cb.checked) selectedNotifIds[n.id] = true;
+                    else delete selectedNotifIds[n.id];
+                    updateNotifBulkUI();
+                };
                 var av = document.createElement('img'); av.className = 'avatar-sm'; av.src = getUserAvatar(n.actorId);
                 var body = document.createElement('div'); body.className = 'notif-body';
                 var mutedTag = ((n.type === 'group_msg' || n.type === 'like_group_msg') && isGroupMuted(n.groupId)) ? ' 🔕' : '';
                 body.innerHTML = '<b>' + getUserName(n.actorId) + '</b> ' + (n.text || 'đã tương tác với bạn') + mutedTag;
                 var tm = document.createElement('div'); tm.className = 'notif-time'; tm.textContent = formatTime(n.createdAt);
                 body.appendChild(tm);
-                item.appendChild(av); item.appendChild(body);
+                item.appendChild(cb); item.appendChild(av); item.appendChild(body);
                 if (!n.read) { var dot = document.createElement('span'); dot.className = 'notif-dot'; item.appendChild(dot); }
                 item.onclick = function() {
                     db.ref('notifications/' + currentUser.uid + '/' + n.id + '/read').set(true);
+                    delete selectedNotifIds[n.id];
                     if (n.type === 'dm' && n.actorId) {
                         selectedChatUid = n.actorId;
                         setChatMode('direct');
@@ -1748,6 +1828,7 @@
                 };
                 box.appendChild(item);
             });
+            updateNotifBulkUI();
         }
 
         function getMyGroupIds() {
@@ -2341,6 +2422,11 @@
                     var v = c.val(); if (v && typeof v === 'object') { v.id = c.key; notificationsList.push(v); }
                 });
                 notificationsList.sort(function(a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+                if (currentTab === 'chat' && chatMode === 'direct' && selectedChatUid) {
+                    markRelatedMessageNotifsRead(selectedChatUid);
+                } else if (currentTab === 'chat' && chatMode === 'group' && selectedGroupId) {
+                    markRelatedMessageNotifsRead('group_' + selectedGroupId);
+                }
                 var nextUnread = getUnreadNotifCount();
                 if (notifState.initializedNotifs && nextUnread > prevUnread) playNotifSound();
                 notifState.initializedNotifs = true;
