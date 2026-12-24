@@ -841,6 +841,219 @@
                 min-width: 0;
             }
         }
+    
+        /* ====== NEW FEATURES: FRIEND/STRANGER ICONS, POST PRIVACY, GROUP CHAT ====== */
+        .name-with-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+        .rel-icon-friend {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff8ec7 0%, #ec4899 100%);
+            color: #ffffff;
+            border: 1.5px solid #ffffff;
+            box-shadow: 0 2px 8px rgba(236, 72, 153, 0.38);
+            flex-shrink: 0;
+            vertical-align: middle;
+        }
+        .rel-icon-friend svg {
+            width: 12px;
+            height: 12px;
+            display: block;
+        }
+        .rel-icon-add {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff2d95, #a855f7);
+            color: #fff;
+            font-size: 0.96rem;
+            font-weight: 800;
+            line-height: 1;
+            padding: 0;
+            border: 1.5px solid #fff;
+            box-shadow: 0 2px 8px rgba(255, 45, 149, 0.35);
+            cursor: pointer;
+            flex-shrink: 0;
+            vertical-align: middle;
+            transition: transform 0.15s ease, filter 0.15s ease;
+        }
+        .rel-icon-add:hover {
+            transform: scale(1.14);
+            filter: brightness(1.08);
+        }
+        .rel-icon-add.pending {
+            background: linear-gradient(135deg, #f43f5e, #e11d48);
+            color: #fff;
+            font-size: 1.05rem;
+            font-weight: 900;
+            box-shadow: 0 2px 8px rgba(225, 29, 72, 0.32);
+            cursor: pointer;
+        }
+        .rel-icon-add.pending:hover {
+            transform: scale(1.14);
+            filter: brightness(1.08);
+        }
+        .msg-row {
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+            width: 100%;
+        }
+        .msg-row.me {
+            justify-content: flex-end;
+        }
+        .msg-row.other {
+            justify-content: flex-start;
+        }
+        .msg-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+            border: 1.5px solid rgba(236, 72, 153, 0.35);
+            background: #fce7f3;
+            cursor: pointer;
+            margin-bottom: 18px;
+        }
+        .post-privacy-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            background: rgba(243, 232, 255, 0.9);
+            color: #6b21a8;
+            border: 1px solid rgba(168, 85, 247, 0.28);
+            border-radius: 999px;
+            padding: 1px 7px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            margin-left: 5px;
+        }
+        .post-privacy-badge.private { background: #f4f4f5; color: #3f3f46; border-color: #d4d4d8; }
+        .post-privacy-badge.friends { background: #e0f2fe; color: #0369a1; border-color: #7dd3fc; }
+        .post-privacy-badge.scheduled { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+        .post-privacy-badge.auto-hide { background: #ffe4e6; color: #9f1239; border-color: #fda4af; }
+        .composer-options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 10px;
+            padding: 10px 12px;
+            background: rgba(253, 242, 248, 0.85);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+        }
+        .composer-opt-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            font-size: 0.84rem;
+        }
+        .composer-opt-row label {
+            font-weight: 700;
+            color: #831843;
+            min-width: 118px;
+        }
+        .composer-opt-row select,
+        .composer-opt-row input[type="datetime-local"] {
+            flex: 1;
+            min-width: 160px;
+            padding: 7px 10px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: #fff;
+            font-size: 0.84rem;
+            margin-bottom: 0;
+        }
+        .chat-mode-tabs {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .chat-group-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .group-avatar-sm {
+            width: 38px;
+            height: 38px;
+            border-radius: 14px;
+            object-fit: cover;
+            background: var(--grad-soft);
+            border: 2px solid rgba(236, 72, 153, 0.25);
+            flex-shrink: 0;
+        }
+        .group-member-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            max-height: 220px;
+            overflow-y: auto;
+            margin: 8px 0;
+        }
+        .group-member-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 7px 10px;
+            border-radius: 12px;
+            background: rgba(253, 242, 248, 0.85);
+            border: 1px solid var(--border-color);
+        }
+        .group-msg-sender {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--primary-2);
+            margin-bottom: 2px;
+        }
+        .group-check-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 8px;
+            border-radius: 10px;
+            cursor: pointer;
+            background: rgba(255,255,255,0.85);
+            border: 1px solid rgba(236,72,153,0.14);
+        }
+        .group-check-item:hover { background: #fdf2f8; }
+        .group-check-item input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--primary);
+            margin: 0;
+        }
+        .group-avatar-picker {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+        .group-avatar-preview {
+            width: 58px;
+            height: 58px;
+            border-radius: 18px;
+            object-fit: cover;
+            border: 2px solid var(--primary);
+            background: var(--grad-soft);
+        }
     </style>
 </head>
 <body>
@@ -1063,9 +1276,21 @@
         <!-- Chat View -->
         <div id="view-chat" class="hidden">
             <div class="card">
+                <div class="chat-mode-tabs">
+                    <button type="button" class="btn-soft active" id="chat-tab-direct">👤 Nhắn riêng</button>
+                    <button type="button" class="btn-soft" id="chat-tab-group">👥 Nhóm bạn bè</button>
+                    <button type="button" class="btn-primary" id="open-create-group-btn" style="margin-left:auto;padding:6px 12px;font-size:0.8rem;">+ Tạo nhóm</button>
+                </div>
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-                    <h3 id="chat-partner-title">Chọn một người bạn để nhắn tin</h3>
-                    <select id="chat-partner-select" style="padding:7px 12px;border-radius:10px;border:1px solid var(--border-color);background:#fff;"></select>
+                    <div class="chat-group-header">
+                        <img id="chat-group-avatar" class="group-avatar-sm hidden" src="" alt="group avatar">
+                        <h3 id="chat-partner-title" style="margin:0;">Chọn một người bạn để nhắn tin</h3>
+                    </div>
+                    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                        <select id="chat-partner-select" style="padding:7px 12px;border-radius:10px;border:1px solid var(--border-color);background:#fff;"></select>
+                        <select id="chat-group-select" class="hidden" style="padding:7px 12px;border-radius:10px;border:1px solid var(--border-color);background:#fff;"></select>
+                        <button type="button" class="btn-outline hidden" id="manage-group-btn">⚙️ Quản lý nhóm</button>
+                    </div>
                 </div>
                 <div id="chat-messages" class="chat-messages"></div>
                 <div id="typing-indicator" class="typing-indicator"></div>
@@ -1146,6 +1371,24 @@
                 <button type="button" class="btn-soft" id="composer-close-btn">✕</button>
             </div>
             <textarea id="post-text" placeholder="Chia sẻ góc nhìn, dự án hoặc khoảnh khắc của bạn trên Senhong..."></textarea>
+            <div class="composer-options">
+                <div class="composer-opt-row">
+                    <label for="post-privacy-select">Chế độ đăng:</label>
+                    <select id="post-privacy-select">
+                        <option value="public">🌍 Công khai</option>
+                        <option value="friends">👥 Bạn bè</option>
+                        <option value="private">🔒 Riêng tư</option>
+                    </select>
+                </div>
+                <div class="composer-opt-row">
+                    <label for="post-schedule-input">⏰ Hẹn giờ đăng:</label>
+                    <input type="datetime-local" id="post-schedule-input" title="Để trống nếu muốn đăng ngay">
+                </div>
+                <div class="composer-opt-row">
+                    <label for="post-autohide-input">🙈 Tự ẩn lúc:</label>
+                    <input type="datetime-local" id="post-autohide-input" title="Để trống nếu không tự ẩn bài">
+                </div>
+            </div>
             <div id="preview-grid" class="preview-grid hidden"></div>
             <div class="post-actions-bar">
                 <label class="file-label">
@@ -1180,6 +1423,64 @@
                     <button type="button" class="btn-soft" id="crop-cancel-btn">Huỷ</button>
                     <button type="button" class="btn-primary" id="crop-apply-btn">Áp dụng khung ảnh</button>
                 </div>
+            </div>
+        </div>
+    </div>
+
+        <!-- Modal Tạo Nhóm Bạn Bè -->
+    <div id="create-group-modal" class="modal-backdrop hidden">
+        <div class="modal-card">
+            <div class="modal-header-row">
+                <div class="modal-title">👥 Tạo nhóm bạn bè mới</div>
+                <button type="button" class="btn-soft" id="create-group-close-btn">✕</button>
+            </div>
+            <div class="group-avatar-picker">
+                <img id="new-group-avatar-preview" class="group-avatar-preview" src="" alt="group avatar">
+                <div>
+                    <label class="file-label" style="padding:6px 12px;font-size:0.82rem;">
+                        🖼️ Chọn avatar nhóm
+                        <input type="file" id="new-group-avatar-input" accept="image/*" class="hidden">
+                    </label>
+                    <div style="font-size:0.74rem;color:var(--text-muted);margin-top:4px;">Ảnh đại diện sẽ hiển thị trong danh sách nhóm</div>
+                </div>
+            </div>
+            <input type="text" id="new-group-name-input" placeholder="Nhập tên nhóm bạn bè...">
+            <div style="font-size:0.84rem;font-weight:700;color:#831843;margin:6px 0 4px;">Chọn thành viên (từ danh sách bạn bè):</div>
+            <div id="new-group-members-list" class="group-member-list"></div>
+            <div class="modal-actions" style="margin-top:10px;">
+                <button type="button" class="btn-soft" id="create-group-cancel-btn">Huỷ</button>
+                <button type="button" class="btn-primary" id="create-group-submit-btn">Tạo nhóm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Quản Lý Nhóm -->
+    <div id="manage-group-modal" class="modal-backdrop hidden">
+        <div class="modal-card">
+            <div class="modal-header-row">
+                <div class="modal-title">⚙️ Quản lý nhóm</div>
+                <button type="button" class="btn-soft" id="manage-group-close-btn">✕</button>
+            </div>
+            <div class="group-avatar-picker">
+                <img id="edit-group-avatar-preview" class="group-avatar-preview" src="" alt="group avatar">
+                <div>
+                    <label class="file-label" style="padding:6px 12px;font-size:0.82rem;">
+                        🖼️ Đổi avatar nhóm
+                        <input type="file" id="edit-group-avatar-input" accept="image/*" class="hidden">
+                    </label>
+                    <div id="edit-group-name-display" style="font-weight:800;font-size:1rem;margin-top:4px;color:var(--text-main);"></div>
+                </div>
+            </div>
+            <div style="font-size:0.84rem;font-weight:700;color:#831843;margin:8px 0 4px;">Thành viên hiện tại (<span id="group-member-count">0</span>):</div>
+            <div id="current-group-members-list" class="group-member-list"></div>
+            <div style="font-size:0.84rem;font-weight:700;color:#831843;margin:10px 0 4px;">Thêm bạn bè vào nhóm:</div>
+            <div style="display:flex;gap:6px;align-items:center;margin-bottom:10px;">
+                <select id="add-member-select" style="flex:1;padding:7px 10px;border-radius:10px;border:1px solid var(--border-color);background:#fff;"></select>
+                <button type="button" class="btn-primary" id="add-member-btn" style="padding:7px 12px;font-size:0.82rem;">+ Thêm</button>
+            </div>
+            <div class="modal-actions" style="justify-content:space-between;margin-top:12px;padding-top:10px;border-top:1px solid var(--border-color);">
+                <button type="button" class="btn-danger" id="leave-group-btn">🚪 Rời nhóm</button>
+                <button type="button" class="btn-soft" id="manage-group-done-btn">Đóng</button>
             </div>
         </div>
     </div>
@@ -1249,6 +1550,12 @@
         var openComments = {};
         var activeReplyBox = {};
         var openPostMenuId = null;
+        var DEFAULT_GROUP_AVATAR = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ff5ca8"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient></defs><rect width="120" height="120" rx="28" fill="url(#gg)"/><circle cx="44" cy="46" r="14" fill="#fff" fill-opacity="0.92"/><circle cx="76" cy="46" r="14" fill="#fff" fill-opacity="0.92"/><ellipse cx="44" cy="84" rx="20" ry="15" fill="#fff" fill-opacity="0.88"/><ellipse cx="76" cy="84" rx="20" ry="15" fill="#fff" fill-opacity="0.88"/></svg>');
+        var chatMode = 'direct'; // 'direct' | 'group'
+        var groupsMap = {};
+        var selectedGroupId = null;
+        var draftNewGroupAvatar = null;
+        var groupChatRef = null;
         var chatRef = null;
         var typingRef = null;
         var typingTimeout = null;
@@ -1342,11 +1649,13 @@
             lastSeenFeedTs: 0,
             newPostsCount: 0,
             unreadMsgCount: 0,
+            unreadByChat: {},
             lastSeenChatTs: {},
             acceptedFriendsCount: 0,
             initializedFriends: false,
             prevFriendsKeys: {},
             msgListenersMap: {},
+            groupMsgListenersMap: {},
             initializedPosts: false
         };
         function getNotifStorageKey(suffix) {
@@ -1382,25 +1691,77 @@
                 b.classList.toggle('hidden', n === 0);
             }
         }
+        function recalcTotalUnreadMessages() {
+            var total = 0;
+            Object.keys(notifState.unreadByChat).forEach(function(k) {
+                total += (notifState.unreadByChat[k] || 0);
+            });
+            notifState.unreadMsgCount = total;
+            updateChatBadge();
+        }
+        function markChatAsRead(chatKey) {
+            if (!chatKey) return;
+            notifState.lastSeenChatTs[chatKey] = Date.now();
+            notifState.unreadByChat[chatKey] = 0;
+            try { localStorage.setItem(getNotifStorageKey('chat_ts'), JSON.stringify(notifState.lastSeenChatTs)); } catch (e) {}
+            recalcTotalUnreadMessages();
+        }
         function watchFriendMessages(friendUid) {
             if (!currentUser || !friendUid || notifState.msgListenersMap[friendUid]) return;
             var cid = chatIdFor(currentUser.uid, friendUid);
-            var ref = db.ref('messages/' + cid).limitToLast(1);
+            var ref = db.ref('messages/' + cid);
             notifState.msgListenersMap[friendUid] = ref;
-            ref.on('child_added', function(snap) {
-                var m = snap.val();
-                if (!m || m.senderId === currentUser.uid || m.recalled) return;
-                var ts = m.createdAt || 0;
+            ref.on('value', function(snap) {
+                var count = 0;
                 var lastSeen = notifState.lastSeenChatTs[friendUid] || 0;
-                if (currentTab === 'chat' && selectedChatUid === friendUid) {
-                    notifState.lastSeenChatTs[friendUid] = Math.max(lastSeen, ts);
+                var isViewingThis = (currentTab === 'chat' && chatMode === 'direct' && selectedChatUid === friendUid);
+                snap.forEach(function(child) {
+                    var m = child.val();
+                    if (!m || m.senderId === currentUser.uid || m.recalled) return;
+                    var ts = m.createdAt || 0;
+                    if (isViewingThis) {
+                        if (ts > lastSeen) lastSeen = ts;
+                    } else if (ts > lastSeen) {
+                        count++;
+                    }
+                });
+                if (isViewingThis) {
+                    notifState.lastSeenChatTs[friendUid] = Math.max(lastSeen, Date.now());
+                    notifState.unreadByChat[friendUid] = 0;
                     try { localStorage.setItem(getNotifStorageKey('chat_ts'), JSON.stringify(notifState.lastSeenChatTs)); } catch (e) {}
-                    return;
+                } else {
+                    notifState.unreadByChat[friendUid] = count;
                 }
-                if (ts > lastSeen) {
-                    notifState.unreadMsgCount++;
-                    updateChatBadge();
+                recalcTotalUnreadMessages();
+            });
+        }
+        function watchGroupMessages(groupId) {
+            if (!currentUser || !groupId || notifState.groupMsgListenersMap[groupId]) return;
+            var key = 'group_' + groupId;
+            var ref = db.ref('groupMessages/' + groupId);
+            notifState.groupMsgListenersMap[groupId] = ref;
+            ref.on('value', function(snap) {
+                var count = 0;
+                var lastSeen = notifState.lastSeenChatTs[key] || 0;
+                var isViewingThis = (currentTab === 'chat' && chatMode === 'group' && selectedGroupId === groupId);
+                snap.forEach(function(child) {
+                    var m = child.val();
+                    if (!m || m.senderId === currentUser.uid || m.recalled) return;
+                    var ts = m.createdAt || 0;
+                    if (isViewingThis) {
+                        if (ts > lastSeen) lastSeen = ts;
+                    } else if (ts > lastSeen) {
+                        count++;
+                    }
+                });
+                if (isViewingThis) {
+                    notifState.lastSeenChatTs[key] = Math.max(lastSeen, Date.now());
+                    notifState.unreadByChat[key] = 0;
+                    try { localStorage.setItem(getNotifStorageKey('chat_ts'), JSON.stringify(notifState.lastSeenChatTs)); } catch (e) {}
+                } else {
+                    notifState.unreadByChat[key] = count;
                 }
+                recalcTotalUnreadMessages();
             });
         }
 
@@ -1430,6 +1791,55 @@
         function getUserAvatar(uid) {
             var u = usersMap[uid];
             return (u && u.avatar) ? u.avatar : DEFAULT_AVATAR;
+        }
+        function createRelationBadge(targetUid) {
+            if (!currentUser || !targetUid || targetUid === currentUser.uid) return null;
+            if (friendsMap[targetUid]) {
+                var fIcon = document.createElement('span');
+                fIcon.className = 'rel-icon-friend';
+                fIcon.title = 'Bạn bè';
+                fIcon.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M4.5 19.5c0-3.8 3.4-6.5 7.5-6.5s7.5 2.7 7.5 6.5a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1z"/></svg>';
+                return fIcon;
+            }
+            if (reqOutgoing[targetUid]) {
+                var pBtn = document.createElement('button');
+                pBtn.type = 'button';
+                pBtn.className = 'rel-icon-add pending';
+                pBtn.title = 'Đã gửi lời mời — Bấm để hủy gửi kết bạn';
+                pBtn.textContent = '−';
+                pBtn.onclick = function(e) {
+                    e.stopPropagation();
+                    db.ref('friendRequests/' + targetUid + '/' + currentUser.uid).remove().then(function() {
+                        showToast('Đã hủy lời mời kết bạn với ' + getUserName(targetUid));
+                    });
+                };
+                return pBtn;
+            }
+            if (reqIncoming[targetUid]) {
+                var incBtn = document.createElement('button');
+                incBtn.type = 'button';
+                incBtn.className = 'rel-icon-add';
+                incBtn.title = 'Đồng ý lời mời kết bạn';
+                incBtn.textContent = '✓';
+                incBtn.onclick = function(e) {
+                    e.stopPropagation();
+                    acceptRequest(targetUid);
+                    showToast('✅ Đã trở thành bạn bè với ' + getUserName(targetUid) + '!');
+                };
+                return incBtn;
+            }
+            var addBtn = document.createElement('button');
+            addBtn.type = 'button';
+            addBtn.className = 'rel-icon-add';
+            addBtn.title = 'Chưa kết bạn — Bấm để gửi yêu cầu kết bạn';
+            addBtn.textContent = '+';
+            addBtn.onclick = function(e) {
+                e.stopPropagation();
+                db.ref('friendRequests/' + targetUid + '/' + currentUser.uid).set({ from: currentUser.uid, createdAt: Date.now() }).then(function() {
+                    showToast('➕ Đã gửi lời mời kết bạn tới ' + getUserName(targetUid));
+                });
+            };
+            return addBtn;
         }
         function chatIdFor(a, b) { return a < b ? a + '_' + b : b + '_' + a; }
 
@@ -1598,13 +2008,9 @@
                 renderFriends();
             }
             if (tab === 'chat') {
-                notifState.unreadMsgCount = 0;
-                updateChatBadge();
                 renderChatSelector();
-                if (selectedChatUid) {
-                    notifState.lastSeenChatTs[selectedChatUid] = Date.now();
-                    try { localStorage.setItem(getNotifStorageKey('chat_ts'), JSON.stringify(notifState.lastSeenChatTs)); } catch (e) {}
-                }
+                if (chatMode === 'direct' && selectedChatUid) markChatAsRead(selectedChatUid);
+                if (chatMode === 'group' && selectedGroupId) markChatAsRead('group_' + selectedGroupId);
                 startChatListener();
             }
             if (tab === 'caro') { renderCaroView(); startCaroTimerLoop(); }
@@ -1701,14 +2107,30 @@
             if (!currentUser) return;
             var text = document.getElementById('post-text').value.trim();
             if (!text && !selectedImages.length) return setPostFeedback('', 'Hãy nhập nội dung hoặc chọn ảnh!');
+            var privacy = document.getElementById('post-privacy-select').value || 'public';
+            var schedVal = document.getElementById('post-schedule-input').value;
+            var hideVal = document.getElementById('post-autohide-input').value;
+            var scheduledAt = schedVal ? new Date(schedVal).getTime() : 0;
+            var autoHideAt = hideVal ? new Date(hideVal).getTime() : 0;
+            if (scheduledAt && autoHideAt && autoHideAt <= scheduledAt) {
+                return setPostFeedback('', 'Thời gian tự ẩn phải sau thời gian hẹn giờ đăng!');
+            }
             var btn = document.getElementById('publish-btn'); btn.disabled = true; btn.textContent = 'Đang đăng...';
-            db.ref('posts').push().set({
+            var postData = {
                 authorId: currentUser.uid, authorEmail: currentUser.email,
-                text: text, images: selectedImages.slice(), createdAt: Date.now()
-            }).then(function() {
-                document.getElementById('post-text').value = ''; selectedImages = []; renderPreviewGrid();
+                text: text, images: selectedImages.slice(), createdAt: Date.now(),
+                privacy: privacy
+            };
+            if (scheduledAt) postData.scheduledAt = scheduledAt;
+            if (autoHideAt) postData.autoHideAt = autoHideAt;
+            db.ref('posts').push().set(postData).then(function() {
+                document.getElementById('post-text').value = '';
+                document.getElementById('post-privacy-select').value = 'public';
+                document.getElementById('post-schedule-input').value = '';
+                document.getElementById('post-autohide-input').value = '';
+                selectedImages = []; renderPreviewGrid();
                 closeComposerModal();
-                showToast('✅ Đã đăng bài thành công!');
+                showToast(scheduledAt && scheduledAt > Date.now() ? '⏰ Đã hẹn giờ đăng bài!' : '✅ Đã đăng bài thành công!');
             }).catch(function(e) { setPostFeedback('', 'Lỗi đăng bài: ' + e.message); })
               .finally(function() { btn.disabled = false; btn.textContent = 'Đăng bài'; });
         };
@@ -1735,7 +2157,14 @@
             document.getElementById('profile-avatar').src = draftAvatar || u.avatar || DEFAULT_AVATAR;
             var cov = document.getElementById('profile-cover'); var covSrc = draftCover || u.cover;
             if (covSrc) { cov.src = covSrc; cov.classList.remove('hidden'); } else { cov.classList.add('hidden'); }
-            document.getElementById('profile-name').textContent = getUserName(uid, u.email);
+            var profNameEl = document.getElementById('profile-name');
+            profNameEl.innerHTML = '';
+            var pnWrap = document.createElement('span'); pnWrap.className = 'name-with-badge';
+            var pnTxt = document.createElement('span'); pnTxt.textContent = getUserName(uid, u.email);
+            pnWrap.appendChild(pnTxt);
+            var pnBadge = createRelationBadge(uid);
+            if (pnBadge) pnWrap.appendChild(pnBadge);
+            profNameEl.appendChild(pnWrap);
             var bioEl = document.getElementById('profile-bio'); var bioStr = (u.bio && u.bio.trim()) ? u.bio.trim() : ''; if (bioStr) renderTextWithLinks(bioEl, bioStr); else bioEl.textContent = 'Chưa có lời giới thiệu bản thân.';
             var userPosts = postsList.filter(function(p) { return (p.authorId || p.uid) === uid; });
             var fCount = (uid === currentUser.uid) ? Object.keys(friendsMap).length : 0;
@@ -1843,7 +2272,11 @@
             var left = document.createElement('div'); left.className = 'author-row'; left.onclick = function() { switchTab('profile', uid); };
             var img = document.createElement('img'); img.className = 'avatar-sm'; img.src = getUserAvatar(uid);
             var info = document.createElement('div'); info.className = 'friend-info-col';
-            var nameEl = document.createElement('div'); nameEl.className = 'friend-name-text'; nameEl.textContent = getUserName(uid);
+            var nameEl = document.createElement('div'); nameEl.className = 'friend-name-text name-with-badge';
+            var nameTxt = document.createElement('span'); nameTxt.textContent = getUserName(uid);
+            nameEl.appendChild(nameTxt);
+            var uRel = createRelationBadge(uid);
+            if (uRel) nameEl.appendChild(uRel);
             info.appendChild(nameEl);
             if (subText) {
                 var subEl = document.createElement('div'); subEl.className = 'friend-sub-text'; subEl.textContent = subText;
@@ -1855,17 +2288,244 @@
             return { row: row, actions: actions };
         }
 
+        function setChatMode(mode) {
+            chatMode = mode;
+            document.getElementById('chat-tab-direct').classList.toggle('active', mode === 'direct');
+            document.getElementById('chat-tab-group').classList.toggle('active', mode === 'group');
+            document.getElementById('chat-partner-select').classList.toggle('hidden', mode !== 'direct');
+            document.getElementById('chat-group-select').classList.toggle('hidden', mode !== 'group');
+            document.getElementById('manage-group-btn').classList.toggle('hidden', mode !== 'group' || !selectedGroupId);
+            document.getElementById('chat-group-avatar').classList.toggle('hidden', mode !== 'group' || !selectedGroupId);
+            renderChatSelector();
+            startChatListener();
+        }
+        document.getElementById('chat-tab-direct').onclick = function() { setChatMode('direct'); };
+        document.getElementById('chat-tab-group').onclick = function() { setChatMode('group'); };
+
+        function getMyGroupIds() {
+            if (!currentUser) return [];
+            return Object.keys(groupsMap).filter(function(gid) {
+                var g = groupsMap[gid];
+                return g && g.members && g.members[currentUser.uid];
+            });
+        }
+
         function renderChatSelector() {
-            var sel = document.getElementById('chat-partner-select'); var fKeys = Object.keys(friendsMap); sel.innerHTML = '';
-            if (!fKeys.length) { document.getElementById('chat-partner-title').textContent = 'Hãy kết bạn trước khi nhắn tin'; selectedChatUid = null; return; }
+            var directSel = document.getElementById('chat-partner-select');
+            var groupSel = document.getElementById('chat-group-select');
+            var gAvatar = document.getElementById('chat-group-avatar');
+            var manageBtn = document.getElementById('manage-group-btn');
+            var titleEl = document.getElementById('chat-partner-title');
+
+            if (chatMode === 'group') {
+                directSel.classList.add('hidden');
+                groupSel.classList.remove('hidden');
+                var gIds = getMyGroupIds();
+                groupSel.innerHTML = '';
+                if (!gIds.length) {
+                    titleEl.textContent = 'Bạn chưa tham gia nhóm nào';
+                    selectedGroupId = null;
+                    gAvatar.classList.add('hidden');
+                    manageBtn.classList.add('hidden');
+                    return;
+                }
+                if (!selectedGroupId || gIds.indexOf(selectedGroupId) === -1) selectedGroupId = gIds[0];
+                gIds.forEach(function(gid) {
+                    var g = groupsMap[gid];
+                    var opt = document.createElement('option'); opt.value = gid; opt.textContent = g.name || 'Nhóm';
+                    if (gid === selectedGroupId) opt.selected = true;
+                    groupSel.appendChild(opt);
+                });
+                groupSel.onchange = function() {
+                    selectedGroupId = groupSel.value;
+                    markChatAsRead('group_' + selectedGroupId);
+                    renderChatSelector();
+                    startChatListener();
+                };
+                var curG = groupsMap[selectedGroupId];
+                titleEl.textContent = curG.name || 'Nhóm bạn bè';
+                gAvatar.src = curG.avatar || DEFAULT_GROUP_AVATAR;
+                gAvatar.classList.remove('hidden');
+                manageBtn.classList.remove('hidden');
+                return;
+            }
+
+            // Direct chat mode
+            groupSel.classList.add('hidden');
+            gAvatar.classList.add('hidden');
+            manageBtn.classList.add('hidden');
+            directSel.classList.remove('hidden');
+            var fKeys = Object.keys(friendsMap); directSel.innerHTML = '';
+            if (!fKeys.length) { titleEl.textContent = 'Hãy kết bạn trước khi nhắn tin'; selectedChatUid = null; return; }
             if (!selectedChatUid || !friendsMap[selectedChatUid]) selectedChatUid = fKeys[0];
             fKeys.forEach(function(uid) {
                 var opt = document.createElement('option'); opt.value = uid; opt.textContent = getUserName(uid);
-                if (uid === selectedChatUid) opt.selected = true; sel.appendChild(opt);
+                if (uid === selectedChatUid) opt.selected = true; directSel.appendChild(opt);
             });
-            sel.onchange = function() { selectedChatUid = sel.value; startChatListener(); };
-            document.getElementById('chat-partner-title').textContent = 'Chat với ' + getUserName(selectedChatUid);
+            directSel.onchange = function() {
+                selectedChatUid = directSel.value;
+                markChatAsRead(selectedChatUid);
+                startChatListener();
+            };
+            titleEl.textContent = 'Chat với ' + getUserName(selectedChatUid);
         }
+
+        // ---- GROUP CREATION MODAL ----
+        function openCreateGroupModal() {
+            draftNewGroupAvatar = null;
+            document.getElementById('new-group-avatar-preview').src = DEFAULT_GROUP_AVATAR;
+            document.getElementById('new-group-name-input').value = '';
+            var list = document.getElementById('new-group-members-list');
+            list.innerHTML = '';
+            var fKeys = Object.keys(friendsMap);
+            if (!fKeys.length) {
+                list.innerHTML = '<div class="loading-text" style="padding:8px;">Hãy kết bạn trước khi tạo nhóm!</div>';
+            } else {
+                fKeys.forEach(function(uid) {
+                    var label = document.createElement('label'); label.className = 'group-check-item';
+                    var cb = document.createElement('input'); cb.type = 'checkbox'; cb.value = uid;
+                    var av = document.createElement('img'); av.className = 'avatar-sm'; av.src = getUserAvatar(uid);
+                    var sp = document.createElement('span'); sp.textContent = getUserName(uid); sp.style.fontWeight = '600';
+                    label.appendChild(cb); label.appendChild(av); label.appendChild(sp);
+                    list.appendChild(label);
+                });
+            }
+            document.getElementById('create-group-modal').classList.remove('hidden');
+        }
+        function closeCreateGroupModal() {
+            document.getElementById('create-group-modal').classList.add('hidden');
+        }
+        document.getElementById('open-create-group-btn').onclick = openCreateGroupModal;
+        document.getElementById('create-group-close-btn').onclick = closeCreateGroupModal;
+        document.getElementById('create-group-cancel-btn').onclick = closeCreateGroupModal;
+        document.getElementById('new-group-avatar-input').onchange = function(e) {
+            var f = e.target.files[0]; if (!f) return;
+            compressImage(f, 320, 0.72, function(dataUrl) {
+                draftNewGroupAvatar = dataUrl;
+                document.getElementById('new-group-avatar-preview').src = dataUrl;
+            });
+            e.target.value = '';
+        };
+        document.getElementById('create-group-submit-btn').onclick = function() {
+            if (!currentUser) return showToast('Vui lòng đăng nhập lại!');
+            var name = document.getElementById('new-group-name-input').value.trim();
+            if (!name) return showToast('Vui lòng nhập tên nhóm!');
+            var members = {};
+            members[currentUser.uid] = true;
+            var checks = document.querySelectorAll('#new-group-members-list input[type="checkbox"]:checked');
+            checks.forEach(function(cb) { members[cb.value] = true; });
+            var submitBtn = document.getElementById('create-group-submit-btn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Đang tạo...';
+            var newRef = db.ref('groups').push();
+            var groupData = {
+                name: name,
+                avatar: draftNewGroupAvatar || '',
+                creatorId: currentUser.uid,
+                members: members,
+                createdAt: Date.now()
+            };
+            newRef.set(groupData).then(function() {
+                groupsMap[newRef.key] = groupData;
+                closeCreateGroupModal();
+                selectedGroupId = newRef.key;
+                setChatMode('group');
+                showToast('✅ Đã tạo nhóm "' + name + '"!');
+            }).catch(function(err) {
+                showToast('❌ Lỗi tạo nhóm: ' + (err && err.message ? err.message : 'Không có quyền ghi dữ liệu'));
+            }).finally(function() {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Tạo nhóm';
+            });
+        };
+
+        // ---- GROUP MANAGEMENT MODAL ----
+        function openManageGroupModal() {
+            if (!selectedGroupId || !groupsMap[selectedGroupId]) return;
+            var g = groupsMap[selectedGroupId];
+            document.getElementById('edit-group-avatar-preview').src = g.avatar || DEFAULT_GROUP_AVATAR;
+            document.getElementById('edit-group-name-display').textContent = g.name || 'Nhóm bạn bè';
+            var mObj = g.members || {};
+            var mIds = Object.keys(mObj).filter(function(uid) { return mObj[uid]; });
+            document.getElementById('group-member-count').textContent = mIds.length;
+
+            var list = document.getElementById('current-group-members-list');
+            list.innerHTML = '';
+            mIds.forEach(function(uid) {
+                var row = document.createElement('div'); row.className = 'group-member-row';
+                var left = document.createElement('div'); left.style.display = 'flex'; left.style.alignItems = 'center'; left.style.gap = '8px';
+                var av = document.createElement('img'); av.className = 'avatar-sm'; av.src = getUserAvatar(uid);
+                var sp = document.createElement('span'); sp.style.fontWeight = '700'; sp.style.fontSize = '0.88rem';
+                sp.textContent = getUserName(uid) + (uid === g.creatorId ? ' (Trưởng nhóm)' : '');
+                left.appendChild(av); left.appendChild(sp);
+                row.appendChild(left);
+                if (uid !== currentUser.uid) {
+                    var rmBtn = document.createElement('button'); rmBtn.type = 'button'; rmBtn.className = 'btn-danger';
+                    rmBtn.style.padding = '4px 9px'; rmBtn.style.fontSize = '0.76rem'; rmBtn.textContent = 'Xoá';
+                    rmBtn.onclick = function() {
+                        if (!confirm('Xoá ' + getUserName(uid) + ' khỏi nhóm?')) return;
+                        db.ref('groups/' + selectedGroupId + '/members/' + uid).remove().then(function() {
+                            showToast('Đã xoá thành viên khỏi nhóm');
+                            openManageGroupModal();
+                        });
+                    };
+                    row.appendChild(rmBtn);
+                }
+                list.appendChild(row);
+            });
+
+            var addSel = document.getElementById('add-member-select');
+            addSel.innerHTML = '';
+            var available = Object.keys(friendsMap).filter(function(uid) { return !mObj[uid]; });
+            if (!available.length) {
+                var opt = document.createElement('option'); opt.value = ''; opt.textContent = 'Tất cả bạn bè đã ở trong nhóm'; addSel.appendChild(opt);
+                document.getElementById('add-member-btn').disabled = true;
+            } else {
+                available.forEach(function(uid) {
+                    var opt = document.createElement('option'); opt.value = uid; opt.textContent = getUserName(uid);
+                    addSel.appendChild(opt);
+                });
+                document.getElementById('add-member-btn').disabled = false;
+            }
+            document.getElementById('manage-group-modal').classList.remove('hidden');
+        }
+        function closeManageGroupModal() {
+            document.getElementById('manage-group-modal').classList.add('hidden');
+        }
+        document.getElementById('manage-group-btn').onclick = openManageGroupModal;
+        document.getElementById('manage-group-close-btn').onclick = closeManageGroupModal;
+        document.getElementById('manage-group-done-btn').onclick = closeManageGroupModal;
+        document.getElementById('edit-group-avatar-input').onchange = function(e) {
+            var f = e.target.files[0]; if (!f || !selectedGroupId) return;
+            compressImage(f, 320, 0.72, function(dataUrl) {
+                db.ref('groups/' + selectedGroupId + '/avatar').set(dataUrl).then(function() {
+                    document.getElementById('edit-group-avatar-preview').src = dataUrl;
+                    document.getElementById('chat-group-avatar').src = dataUrl;
+                    showToast('✅ Đã cập nhật avatar nhóm!');
+                });
+            });
+            e.target.value = '';
+        };
+        document.getElementById('add-member-btn').onclick = function() {
+            var uid = document.getElementById('add-member-select').value;
+            if (!uid || !selectedGroupId) return;
+            db.ref('groups/' + selectedGroupId + '/members/' + uid).set(true).then(function() {
+                showToast('➕ Đã thêm ' + getUserName(uid) + ' vào nhóm!');
+                openManageGroupModal();
+            });
+        };
+        document.getElementById('leave-group-btn').onclick = function() {
+            if (!selectedGroupId || !currentUser) return;
+            if (!confirm('Bạn có chắc muốn rời khỏi nhóm này?')) return;
+            var gid = selectedGroupId;
+            db.ref('groups/' + gid + '/members/' + currentUser.uid).remove().then(function() {
+                closeManageGroupModal();
+                selectedGroupId = null;
+                showToast('🚪 Bạn đã rời khỏi nhóm');
+                renderChatSelector();
+                startChatListener();
+            });
+        };
 
         document.getElementById('chat-image-input').onchange = function(e) {
             var f = e.target.files[0]; if (!f) return;
@@ -1895,10 +2555,68 @@
 
         function startChatListener() {
             if (chatRef) { chatRef.off(); chatRef = null; }
+            if (groupChatRef) { groupChatRef.off(); groupChatRef = null; }
             if (typingRef) { typingRef.off(); typingRef = null; }
             var box = document.getElementById('chat-messages'); box.innerHTML = '';
             document.getElementById('typing-indicator').textContent = '';
-            if (!currentUser || !selectedChatUid) return;
+            if (!currentUser) return;
+
+            if (chatMode === 'group') {
+                if (!selectedGroupId) return;
+                markChatAsRead('group_' + selectedGroupId);
+                groupChatRef = db.ref('groupMessages/' + selectedGroupId);
+                groupChatRef.on('value', function(snap) {
+                    box.innerHTML = '';
+                    snap.forEach(function(c) {
+                        var m = c.val(); if (!m) return;
+                        var isMe = (m.senderId === currentUser.uid);
+                        var row = document.createElement('div'); row.className = 'msg-row ' + (isMe ? 'me' : 'other');
+                        var avImg = document.createElement('img'); avImg.className = 'msg-avatar'; avImg.src = getUserAvatar(m.senderId);
+                        avImg.title = getUserName(m.senderId);
+                        avImg.onclick = function() { if (m.senderId) switchTab('profile', m.senderId); };
+                        var wrap = document.createElement('div'); wrap.className = 'msg-wrap ' + (isMe ? 'me' : 'other');
+                        if (!isMe) {
+                            var sName = document.createElement('div'); sName.className = 'group-msg-sender';
+                            sName.textContent = getUserName(m.senderId);
+                            wrap.appendChild(sName);
+                        }
+                        var bubble = document.createElement('div'); bubble.className = 'msg-bubble' + (m.recalled ? ' recalled' : '');
+                        if (m.recalled) {
+                            bubble.textContent = 'Tin nhắn đã được thu hồi';
+                        } else {
+                            if (m.image) {
+                                var im = document.createElement('img'); im.className = 'msg-img clickable-img'; im.src = m.image; im.onclick = function() { openLightbox(m.image, 'Ảnh trong nhóm'); };
+                                bubble.appendChild(im);
+                            }
+                            if (m.text) {
+                                var txt = document.createElement('div'); renderTextWithLinks(txt, m.text);
+                                bubble.appendChild(txt);
+                            }
+                        }
+                        wrap.appendChild(bubble);
+                        var meta = document.createElement('div'); meta.className = 'msg-meta';
+                        var tm = document.createElement('span'); tm.textContent = formatTime(m.createdAt);
+                        meta.appendChild(tm);
+                        if (!m.recalled && isMe) {
+                            var recBtn = document.createElement('button'); recBtn.type = 'button'; recBtn.className = 'msg-action-btn'; recBtn.textContent = 'Thu hồi';
+                            recBtn.onclick = function() {
+                                if (!confirm('Thu hồi tin nhắn này?')) return;
+                                db.ref('groupMessages/' + selectedGroupId + '/' + c.key).update({ recalled: true, text: '', image: null });
+                            };
+                            meta.appendChild(recBtn);
+                        }
+                        wrap.appendChild(meta);
+                        if (isMe) { row.appendChild(wrap); row.appendChild(avImg); }
+                        else { row.appendChild(avImg); row.appendChild(wrap); }
+                        box.appendChild(row);
+                    });
+                    box.scrollTop = box.scrollHeight;
+                });
+                return;
+            }
+
+            if (!selectedChatUid) return;
+            markChatAsRead(selectedChatUid);
             var cid = chatIdFor(currentUser.uid, selectedChatUid);
             chatRef = db.ref('messages/' + cid);
             chatRef.on('value', function(snap) {
@@ -1906,6 +2624,10 @@
                 snap.forEach(function(c) {
                     var m = c.val(); if (!m) return;
                     var isMe = (m.senderId === currentUser.uid);
+                    var row = document.createElement('div'); row.className = 'msg-row ' + (isMe ? 'me' : 'other');
+                    var avImg = document.createElement('img'); avImg.className = 'msg-avatar'; avImg.src = getUserAvatar(m.senderId);
+                    avImg.title = getUserName(m.senderId);
+                    avImg.onclick = function() { if (m.senderId) switchTab('profile', m.senderId); };
                     var wrap = document.createElement('div'); wrap.className = 'msg-wrap ' + (isMe ? 'me' : 'other');
                     var bubble = document.createElement('div'); bubble.className = 'msg-bubble' + (m.recalled ? ' recalled' : '');
                     if (m.recalled) {
@@ -1946,7 +2668,9 @@
                         }
                     }
                     wrap.appendChild(meta);
-                    box.appendChild(wrap);
+                    if (isMe) { row.appendChild(wrap); row.appendChild(avImg); }
+                    else { row.appendChild(avImg); row.appendChild(wrap); }
+                    box.appendChild(row);
                 });
                 box.scrollTop = box.scrollHeight;
             });
@@ -1965,11 +2689,22 @@
 
         function sendMessage() {
             document.getElementById('chat-error').textContent = '';
-            if (!currentUser || !selectedChatUid || !friendsMap[selectedChatUid]) return (document.getElementById('chat-error').textContent = 'Chỉ có thể nhắn tin với bạn bè.');
+            if (!currentUser) return;
             var input = document.getElementById('chat-input'); var text = input.value.trim();
             if (!text && !draftChatImage) return;
             var payload = { senderId: currentUser.uid, text: text, createdAt: Date.now() };
             if (draftChatImage) payload.image = draftChatImage;
+
+            if (chatMode === 'group') {
+                if (!selectedGroupId) return (document.getElementById('chat-error').textContent = 'Hãy chọn hoặc tạo một nhóm trước.');
+                db.ref('groupMessages/' + selectedGroupId).push().set(payload).then(function() {
+                    input.value = ''; draftChatImage = null;
+                    document.getElementById('chat-attachment-preview').classList.add('hidden');
+                });
+                return;
+            }
+
+            if (!selectedChatUid || !friendsMap[selectedChatUid]) return (document.getElementById('chat-error').textContent = 'Chỉ có thể nhắn tin với bạn bè.');
             db.ref('messages/' + chatIdFor(currentUser.uid, selectedChatUid)).push().set(payload).then(function() {
                 input.value = ''; draftChatImage = null;
                 document.getElementById('chat-attachment-preview').classList.add('hidden');
@@ -2095,12 +2830,22 @@
                 var authorName = getUserName(authorId, post.authorEmail).toLowerCase();
                 var text = (typeof post.text === 'string' ? post.text : '').toLowerCase();
                 var imgs = Array.isArray(post.images) ? post.images : (post.image ? [post.image] : []);
-                var isHidden = Boolean(post.hidden);
+                var nowTs = Date.now();
+                var isScheduledFuture = Boolean(post.scheduledAt && post.scheduledAt > nowTs);
+                var isAutoHidden = Boolean(post.autoHideAt && post.autoHideAt <= nowTs);
+                var isHidden = Boolean(post.hidden) || isAutoHidden;
+                var privacy = post.privacy || 'public';
                 var isOwner = Boolean(currentUser && authorId === currentUser.uid);
+                if (isScheduledFuture && !isOwner) return false;
+                if (!isOwner) {
+                    if (privacy === 'private') return false;
+                    if (privacy === 'friends' && !friendsMap[authorId]) return false;
+                }
                 if (feedFilter === 'hidden') {
-                    if (!isHidden || !isOwner) return false;
+                    if ((!isHidden && !isScheduledFuture) || !isOwner) return false;
                 } else {
                     if (isHidden) return false;
+                    if (isScheduledFuture && !isOwner) return false;
                 }
                 if (feedFilter === 'media' && !imgs.length) return false;
                 if (feedFilter === 'friends' && !friendsMap[authorId] && authorId !== (currentUser && currentUser.uid)) return false;
@@ -2111,9 +2856,16 @@
             if (currentTab === 'profile') {
                 var uid = viewingUid || currentUser.uid;
                 var isMeProfile = Boolean(currentUser && uid === currentUser.uid);
+                var pNow = Date.now();
                 renderPostsInto(document.getElementById('profile-posts-container'), postsList.filter(function(p) {
                     if ((p.authorId || p.uid) !== uid) return false;
-                    if (!isMeProfile && p.hidden) return false;
+                    if (!isMeProfile) {
+                        if (p.hidden) return false;
+                        if (p.autoHideAt && p.autoHideAt <= pNow) return false;
+                        if (p.scheduledAt && p.scheduledAt > pNow) return false;
+                        if (p.privacy === 'private') return false;
+                        if (p.privacy === 'friends' && !friendsMap[uid]) return false;
+                    }
                     return true;
                 }), false);
             }
@@ -2152,14 +2904,39 @@
                 card.className = 'card' + (isFeed ? ' feed-card' : '') + (isFeed && idx === 0 ? ' featured' : '') + (post.hidden ? ' is-hidden-post' : '') + (openPostMenuId === post.id ? ' menu-open' : '');
 
                 var header = document.createElement('div'); header.className = 'post-header';
-                var authorRow = document.createElement('div'); authorRow.className = 'author-row'; authorRow.onclick = function() { switchTab('profile', authorId); };
+                var authorRow = document.createElement('div'); authorRow.className = 'author-row';
+                authorRow.title = 'Xem trang cá nhân của ' + getUserName(authorId, post.authorEmail);
+                authorRow.onclick = function(e) {
+                    e.stopPropagation();
+                    if (authorId) switchTab('profile', authorId);
+                };
                 var av = document.createElement('img'); av.className = 'avatar-sm'; av.src = getUserAvatar(authorId);
                 var meta = document.createElement('div');
-                var nm = document.createElement('div'); nm.className = 'author-name'; nm.textContent = '@' + getUserName(authorId, post.authorEmail);
-                if (post.hidden) {
+                var nm = document.createElement('div'); nm.className = 'author-name name-with-badge';
+                var nmTxt = document.createElement('span'); nmTxt.textContent = '@' + getUserName(authorId, post.authorEmail);
+                nm.appendChild(nmTxt);
+                var pRel = createRelationBadge(authorId);
+                if (pRel) nm.appendChild(pRel);
+                var pPrivacy = post.privacy || 'public';
+                if (pPrivacy === 'friends') {
+                    var fBadge = document.createElement('span'); fBadge.className = 'post-privacy-badge friends'; fBadge.textContent = '👥 Bạn bè';
+                    nm.appendChild(fBadge);
+                } else if (pPrivacy === 'private') {
+                    var prBadge = document.createElement('span'); prBadge.className = 'post-privacy-badge private'; prBadge.textContent = '🔒 Riêng tư';
+                    nm.appendChild(prBadge);
+                }
+                if (post.scheduledAt && post.scheduledAt > Date.now()) {
+                    var scBadge = document.createElement('span'); scBadge.className = 'post-privacy-badge scheduled'; scBadge.textContent = '⏰ Hẹn: ' + formatTime(post.scheduledAt);
+                    nm.appendChild(scBadge);
+                }
+                if (post.autoHideAt && post.autoHideAt > Date.now()) {
+                    var ahBadge = document.createElement('span'); ahBadge.className = 'post-privacy-badge auto-hide'; ahBadge.textContent = '⏳ Tự ẩn: ' + formatTime(post.autoHideAt);
+                    nm.appendChild(ahBadge);
+                }
+                if (post.hidden || (post.autoHideAt && post.autoHideAt <= Date.now())) {
                     var hBadge = document.createElement('span');
                     hBadge.className = 'post-hidden-badge';
-                    hBadge.textContent = '🙈 Đang ẩn';
+                    hBadge.textContent = post.hidden ? '🙈 Đang ẩn' : '🙈 Đã tự ẩn';
                     nm.appendChild(hBadge);
                 }
                 var tm = document.createElement('div'); tm.className = 'post-time'; tm.textContent = formatTime(post.createdAt || post.timestamp) + (post.updatedAt ? ' · đã sửa' : '');
@@ -2289,7 +3066,11 @@
                     var cItem = document.createElement('div'); cItem.className = 'comment-item';
                     var cTop = document.createElement('div'); cTop.className = 'comment-top';
                     var cBody = document.createElement('div');
-                    var cAuth = document.createElement('div'); cAuth.className = 'comment-author'; cAuth.textContent = '@' + getUserName(c.authorId, c.authorEmail);
+                    var cAuth = document.createElement('div'); cAuth.className = 'comment-author name-with-badge';
+                    var cAuthTxt = document.createElement('span'); cAuthTxt.textContent = '@' + getUserName(c.authorId, c.authorEmail);
+                    cAuth.appendChild(cAuthTxt);
+                    var cRel = createRelationBadge(c.authorId);
+                    if (cRel) cAuth.appendChild(cRel);
                     cAuth.onclick = function() { if (c.authorId) switchTab('profile', c.authorId); };
                     var cTxt = document.createElement('div'); cTxt.className = 'comment-text'; renderTextWithLinks(cTxt, c.text);
                     var cMeta = document.createElement('div'); cMeta.className = 'comment-meta-row';
@@ -2315,7 +3096,7 @@
                             var rLiked = Boolean(currentUser && r.likes[currentUser.uid]);
                             var rItem = document.createElement('div'); rItem.className = 'reply-item';
                             var rBody = document.createElement('div');
-                            var rAuth = document.createElement('div'); rAuth.className = 'comment-author'; rAuth.textContent = '@' + getUserName(r.authorId, r.authorEmail);
+                            var rAuth = document.createElement('div'); rAuth.className = 'comment-author'; rAuth.textContent = '@' + getUserName(r.authorId, r.authorEmail); rAuth.onclick = function(e) { e.stopPropagation(); if (r.authorId) switchTab('profile', r.authorId); };
                             var rTxt = document.createElement('div'); rTxt.className = 'comment-text'; renderTextWithLinks(rTxt, r.text);
                             var rMeta = document.createElement('div'); rMeta.className = 'comment-meta-row';
                             var rTm = document.createElement('span'); rTm.className = 'comment-time'; rTm.textContent = formatTime(r.createdAt);
@@ -2455,6 +3236,18 @@
                 var all = s.val() || {}; reqOutgoing = {};
                 Object.keys(all).forEach(function(targetUid) { if (all[targetUid] && all[targetUid][uid]) reqOutgoing[targetUid] = true; });
                 if (currentTab === 'friends') renderFriends();
+            });
+            db.ref('groups').on('value', function(s) {
+                groupsMap = s.val() || {};
+                Object.keys(groupsMap).forEach(function(gid) {
+                    var g = groupsMap[gid];
+                    if (g && g.members && g.members[uid]) {
+                        watchGroupMessages(gid);
+                    }
+                });
+                if (currentTab === 'chat' && chatMode === 'group') {
+                    renderChatSelector();
+                }
             });
             attachCaroListeners();
         }
