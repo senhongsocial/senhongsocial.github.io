@@ -508,7 +508,7 @@
         <div id="view-friends" class="hidden">
             <div class="card">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-                    <h3 style="margin:0;">🗂️ Phân loại bạn bè</h3>
+                    <h3 style="margin:0;">Phân nhóm bạn bè</h3>
                     <div style="display:flex;gap:6px;flex-wrap:wrap;">
                         <button type="button" class="btn-soft btn-xs" id="cat-filter-all-btn">Tất cả bạn bè</button>
                         <button type="button" class="btn-primary btn-xs" id="add-root-cat-btn">+ Nhóm gốc</button>
@@ -1453,7 +1453,7 @@
             children.forEach(function(cid) {
                 var c = friendCategories[cid];
                 var subExists = Object.keys(friendCategories).some(function(id) { return friendCategories[id] && friendCategories[id].parentId === cid; });
-                var isExpanded = expandedCategories[cid] !== false;
+                var isExpanded = Boolean(expandedCategories[cid]);
 
                 var nodeWrap = document.createElement('div');
                 var row = document.createElement('div');
@@ -1462,6 +1462,9 @@
                 var left = document.createElement('div');
                 left.className = 'cat-node-left';
                 left.onclick = function() {
+                    if (subExists) {
+                        expandedCategories[cid] = !isExpanded;
+                    }
                     selectedCategoryId = (selectedCategoryId === cid) ? null : cid;
                     renderFriends();
                 };
@@ -1724,13 +1727,30 @@
         document.getElementById('notif-filter-all').onclick = function() { setNotifFilter('all'); };
         document.getElementById('notif-filter-social').onclick = function() { setNotifFilter('social'); };
         document.getElementById('notif-filter-messages').onclick = function() { setNotifFilter('messages'); };
+        function clearAllUnreadMsgCounts() {
+            var now = Date.now();
+            Object.keys(notifState.unreadByChat).forEach(function(k) {
+                notifState.unreadByChat[k] = 0;
+                notifState.lastSeenChatTs[k] = now;
+            });
+            try { localStorage.setItem(getNotifStorageKey('chat_ts'), JSON.stringify(notifState.lastSeenChatTs)); } catch (e) {}
+            recalcTotalUnreadMessages();
+        }
         document.getElementById('mark-all-notifs-read-btn').onclick = function() {
             if (!currentUser) return;
             var updates = {};
             notificationsList.forEach(function(n) {
                 if (!n.read) updates['notifications/' + currentUser.uid + '/' + n.id + '/read'] = true;
             });
-            if (Object.keys(updates).length) db.ref().update(updates).then(function() { showToast('✓ Đã đánh dấu đọc tất cả'); });
+            if (Object.keys(updates).length) {
+                db.ref().update(updates).then(function() {
+                    clearAllUnreadMsgCounts();
+                    showToast('✓ Đã đánh dấu đọc tất cả');
+                });
+            } else {
+                clearAllUnreadMsgCounts();
+                showToast('✓ Đã làm mới số tin chưa đọc');
+            }
         };
 
         function getFilteredNotifications() {
@@ -1767,12 +1787,26 @@
             var ids = Object.keys(selectedNotifIds).filter(function(id) { return selectedNotifIds[id]; });
             if (!ids.length) return;
             var updates = {};
+            var now = Date.now();
             ids.forEach(function(id) {
                 updates['notifications/' + currentUser.uid + '/' + id + '/read'] = true;
+                var n = notificationsList.find(function(item) { return item.id === id; });
+                if (n) {
+                    if (n.type === 'dm' && n.actorId) {
+                        notifState.unreadByChat[n.actorId] = 0;
+                        notifState.lastSeenChatTs[n.actorId] = now;
+                    } else if ((n.type === 'group_msg' || n.type === 'like_group_msg') && n.groupId) {
+                        var gk = 'group_' + n.groupId;
+                        notifState.unreadByChat[gk] = 0;
+                        notifState.lastSeenChatTs[gk] = now;
+                    }
+                }
             });
+            try { localStorage.setItem(getNotifStorageKey('chat_ts'), JSON.stringify(notifState.lastSeenChatTs)); } catch (e) {}
             db.ref().update(updates).then(function() {
                 selectedNotifIds = {};
                 updateNotifBulkUI();
+                recalcTotalUnreadMessages();
                 showToast('✓ Đã đánh dấu đã xem ' + ids.length + ' thông báo');
             });
         };
