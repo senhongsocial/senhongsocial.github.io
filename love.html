@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Senhong Love — Kết Nối Tình Yêu</title>
+    <style>
+        :root {
+            --bg-color: #fff0f7;
+            --bg-mesh: radial-gradient(circle at 12% 10%, rgba(255, 45, 149, 0.22), transparent 42%),
+                       radial-gradient(circle at 88% 18%, rgba(168, 85, 247, 0.2), transparent 45%),
+                       radial-gradient(circle at 50% 92%, rgba(244, 63, 94, 0.16), transparent 50%),
+                       linear-gradient(160deg, #fff5fa 0%, #ffe6f2 52%, #f5eaff 100%);
+            --card-bg: rgba(255, 255, 255, 0.92);
+            --primary: #ff2d95;
+            --primary-2: #db2777;
+            --accent-rose: #f43f5e;
+            --accent-violet: #9333ea;
+            --grad-love: linear-gradient(135deg, #ff2d95 0%, #f43f5e 48%, #a855f7 100%);
+            --grad-soft: linear-gradient(135deg, #ffe4f1 0%, #f3e8ff 100%);
+            --text-main: #1f102b;
+            --text-muted: #6e5a7c;
+            --border-color: rgba(255, 45, 149, 0.22);
+            --shadow: 0 14px 36px -10px rgba(236, 72, 153, 0.24);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+        body {
+            background-color: var(--bg-color);
+            background-image: var(--bg-mesh);
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 12px 12px 48px;
+        }
+        .love-shell { max-width: 760px; margin: 0 auto; }
+
+        .love-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(14px);
+            border: 1.5px solid rgba(255, 255, 255, 0.95);
+            border-radius: 22px;
+            padding: 12px 16px;
+            box-shadow: var(--shadow);
+            margin-bottom: 14px;
+        }
+        .love-brand { display: flex; align-items: center; gap: 10px; }
+        .love-brand-icon {
+            width: 40px; height: 40px; border-radius: 14px;
+            background: var(--grad-love); color: #fff;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.25rem; box-shadow: 0 6px 16px rgba(244, 63, 94, 0.35);
+        }
+        .love-brand h1 { font-size: 1.15rem; font-weight: 900; color: #9d174d; line-height: 1.2; }
+        .love-brand p { font-size: 0.78rem; color: var(--text-muted); }
+
+        .love-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+        .love-tab-btn {
+            position: relative;
+            border: 1px solid var(--border-color);
+            background: #fff;
+            color: #831843;
+            padding: 8px 13px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.84rem;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+        .love-tab-btn:hover { background: #fdf2f8; }
+        .love-tab-btn.active {
+            background: var(--grad-love);
+            color: #fff;
+            border-color: transparent;
+            box-shadow: 0 6px 18px rgba(255, 45, 149, 0.32);
+        }
+        .tab-badge {
+            position: absolute; top: -5px; right: -4px;
+            min-width: 18px; height: 18px; border-radius: 999px;
+            background: #e11d48; color: #fff; font-size: 0.68rem; font-weight: 800;
+            display: inline-flex; align-items: center; justify-content: center; padding: 0 5px;
+            border: 2px solid #fff;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1.5px solid rgba(255, 255, 255, 0.92);
+            border-radius: 24px;
+            padding: 18px;
+            box-shadow: var(--shadow);
+            margin-bottom: 14px;
+        }
+        .hidden { display: none !important; }
+
+        button {
+            cursor: pointer; border: none; border-radius: 12px;
+            padding: 9px 14px; font-weight: 700; font-size: 0.88rem;
+            transition: all 0.18s ease;
+        }
+        button:disabled { opacity: 0.55; cursor: not-allowed; }
+        .btn-love { background: var(--grad-love); color: #fff; box-shadow: 0 6px 18px rgba(255, 45, 149, 0.3); }
+        .btn-love:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.04); }
+        .btn-soft { background: var(--grad-soft); color: #831843; border: 1px solid rgba(236, 72, 153, 0.16); }
+        .btn-outline { background: #fff; border: 1px solid rgba(236, 72, 153, 0.4); color: var(--primary-2); }
+        .btn-danger { background: #ffe4e6; color: #be123c; }
+
+        /* Filter Bar */
+        .filter-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .filter-bar select, .filter-bar input {
+            width: 100%; padding: 8px 11px; border-radius: 12px;
+            border: 1px solid var(--border-color); background: #fff; font-size: 0.85rem; outline: none;
+        }
+
+        /* Swipe / Discover Card */
+        .discover-stage { display: flex; flex-direction: column; align-items: center; }
+        .profile-card {
+            width: 100%; max-width: 410px;
+            border-radius: 26px; overflow: hidden;
+            background: #fff; border: 1.5px solid rgba(255, 45, 149, 0.22);
+            box-shadow: 0 20px 44px -14px rgba(157, 23, 77, 0.28);
+            transition: transform 0.25s ease, opacity 0.25s ease;
+        }
+        .profile-card.swipe-left { transform: translateX(-80px) rotate(-6deg); opacity: 0; }
+        .profile-card.swipe-right { transform: translateX(80px) rotate(6deg); opacity: 0; }
+        .pc-photo-wrap { position: relative; width: 100%; height: 340px; background: #fce7f3; }
+        .pc-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .pc-overlay {
+            position: absolute; inset: auto 0 0 0;
+            padding: 46px 18px 16px;
+            background: linear-gradient(180deg, transparent 0%, rgba(24, 8, 32, 0.82) 100%);
+            color: #fff;
+        }
+        .pc-name { font-size: 1.4rem; font-weight: 900; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .pc-age { font-weight: 600; opacity: 0.92; }
+        .pc-meta { font-size: 0.86rem; opacity: 0.92; margin-top: 2px; }
+        .pc-body { padding: 14px 18px 18px; }
+        .pc-bio { font-size: 0.92rem; color: #3f2b4d; margin-bottom: 10px; white-space: pre-wrap; }
+        .pc-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+        .tag-pill {
+            background: #fdf2f8; color: #9d174d; border: 1px solid rgba(236, 72, 153, 0.25);
+            padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+        }
+        .tag-pill.goal { background: #f3e8ff; color: #6b21a8; border-color: rgba(168, 85, 247, 0.25); }
+        .pc-prompt {
+            background: linear-gradient(135deg, #fff5fa, #f8f0ff);
+            border-left: 3px solid var(--primary);
+            border-radius: 10px; padding: 8px 12px; font-size: 0.85rem; color: #4c1d95;
+        }
+        .swipe-actions {
+            display: flex; justify-content: center; align-items: center; gap: 16px;
+            margin-top: 16px;
+        }
+        .action-circle {
+            width: 58px; height: 58px; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; padding: 0; border: none;
+            box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+        }
+        .action-circle.skip { background: #fff; color: #64748b; border: 1.5px solid #e2e8f0; }
+        .action-circle.skip:hover { background: #f1f5f9; transform: scale(1.06); }
+        .action-circle.super { width: 50px; height: 50px; font-size: 1.25rem; background: #fff; color: #8b5cf6; border: 1.5px solid #ddd6fe; }
+        .action-circle.super:hover { background: #f5f3ff; transform: scale(1.06); }
+        .action-circle.like { width: 66px; height: 66px; font-size: 1.8rem; background: var(--grad-love); color: #fff; box-shadow: 0 12px 26px rgba(244, 63, 94, 0.42); }
+        .action-circle.like:hover { transform: scale(1.08); }
+
+        /* Matches & Incoming Likes */
+        .grid-list { display: flex; flex-direction: column; gap: 10px; }
+        .match-row {
+            display: grid; grid-template-columns: 56px minmax(0, 1fr) auto;
+            align-items: center; gap: 12px; padding: 10px 12px;
+            background: rgba(255, 250, 253, 0.92);
+            border: 1px solid var(--border-color); border-radius: 16px;
+        }
+        .match-avatar { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid #f472b6; }
+        .match-info { min-width: 0; }
+        .match-name { font-weight: 800; font-size: 0.98rem; color: var(--text-main); }
+        .match-sub { font-size: 0.8rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .match-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+        @media (max-width: 520px) {
+            .match-row { grid-template-columns: 48px minmax(0, 1fr); }
+            .match-avatar { width: 48px; height: 48px; }
+            .match-actions { grid-column: 1 / -1; justify-content: stretch; }
+            .match-actions button { flex: 1; }
+        }
+
+        /* Dating Profile Form */
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        @media (max-width: 560px) { .form-grid { grid-template-columns: 1fr; } }
+        .field label { display: block; font-size: 0.82rem; font-weight: 700; color: #831843; margin-bottom: 4px; }
+        .field input, .field select, .field textarea {
+            width: 100%; padding: 10px 12px; border-radius: 12px;
+            border: 1px solid var(--border-color); background: #fff; font-size: 0.9rem; outline: none;
+        }
+        .field textarea { min-height: 76px; resize: vertical; }
+        .field.full { grid-column: 1 / -1; }
+        .switch-row {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 12px 14px; background: #fdf2f8; border: 1px solid var(--border-color);
+            border-radius: 14px; margin-bottom: 12px; gap: 10px;
+        }
+        .switch-row input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--primary); cursor: pointer; }
+
+        .photo-picker { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .photo-preview { width: 72px; height: 72px; border-radius: 18px; object-fit: cover; border: 2px solid var(--primary); background: #fce7f3; }
+
+        /* Empty state */
+        .empty-state { text-align: center; padding: 34px 16px; color: var(--text-muted); }
+        .empty-state .emoji { font-size: 2.5rem; margin-bottom: 8px; }
+        .empty-state h3 { color: #831843; margin-bottom: 6px; }
+
+        /* Match Modal & Toast */
+        .modal-backdrop {
+            position: fixed; inset: 0; background: rgba(24, 8, 32, 0.78); backdrop-filter: blur(8px);
+            display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 999;
+        }
+        .match-modal {
+            width: 100%; max-width: 390px; background: #fff; border-radius: 28px;
+            padding: 26px 22px; text-align: center;
+            border: 2px solid rgba(255, 45, 149, 0.35);
+            box-shadow: 0 26px 60px rgba(157, 23, 77, 0.4);
+        }
+        .match-modal h2 {
+            font-size: 1.55rem; font-weight: 900;
+            background: var(--grad-love); -webkit-background-clip: text; background-clip: text; color: transparent;
+            margin-bottom: 6px;
+        }
+        .match-pair-avatars { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 18px 0; }
+        .match-pair-avatars img { width: 82px; height: 82px; border-radius: 50%; object-fit: cover; border: 3px solid #ff2d95; box-shadow: 0 8px 20px rgba(244, 63, 94, 0.35); }
+        .heart-pulse { font-size: 1.8rem; animation: pulse 1s ease-in-out infinite; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.22); } }
+
+        .toast {
+            position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+            background: #1f102b; color: #fff; padding: 10px 18px; border-radius: 999px;
+            font-size: 0.85rem; font-weight: 600; z-index: 1200;
+            box-shadow: 0 10px 26px rgba(0,0,0,0.28);
+        }
+        .back-standalone { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; font-size: 0.82rem; font-weight: 700; color: #9d174d; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <div class="love-shell">
+        <a href="index.html" class="back-standalone hidden" id="back-to-main">← Quay lại Senhong</a>
+
+        <div class="love-topbar">
+            <div class="love-brand">
+                <div class="love-brand-icon">💘</div>
+                <div>
+                    <h1>Senhong Love</h1>
+                    <p>Ghép đôi chân thành trong cộng đồng Sen Hồng</p>
+                </div>
+            </div>
+            <div class="love-tabs">
+                <button type="button" class="love-tab-btn active" id="ltab-discover">🔥 Khám phá</button>
+                <button type="button" class="love-tab-btn" id="ltab-likes">
+                    💗 Đã thích bạn
+                    <span class="tab-badge hidden" id="likes-badge">0</span>
+                </button>
+                <button type="button" class="love-tab-btn" id="ltab-matches">
+                    💞 Ghép đôi
+                    <span class="tab-badge hidden" id="matches-badge">0</span>
+                </button>
+                <button type="button" class="love-tab-btn" id="ltab-profile">✨ Hồ sơ hẹn hò</button>
+            </div>
+        </div>
+
+        <div id="auth-gate" class="card hidden">
+            <div class="empty-state">
+                <div class="emoji">🔐</div>
+                <h3>Bạn chưa đăng nhập Senhong</h3>
+                <p style="margin-bottom:14px;">Hãy đăng nhập ở trang chính để bắt đầu tìm một nửa phù hợp nhé.</p>
+                <a href="index.html" class="btn-love" style="text-decoration:none;display:inline-block;">Về trang đăng nhập</a>
+            </div>
+        </div>
+
+        <div id="love-app" class="hidden">
+            <!-- TAB 1: DISCOVER -->
+            <div id="lview-discover">
+                <div class="card" style="padding:12px 14px;">
+                    <div class="filter-bar">
+                        <select id="filter-gender">
+                            <option value="all">Tìm: Tất cả</option>
+                            <option value="Nữ">Tìm: Nữ</option>
+                            <option value="Nam">Tìm: Nam</option>
+                            <option value="Khác">Tìm: Khác</option>
+                        </select>
+                        <select id="filter-goal">
+                            <option value="all">Mục tiêu: Tất cả</option>
+                            <option value="Hẹn hò nghiêm túc">Hẹn hò nghiêm túc</option>
+                            <option value="Tìm người yêu">Tìm người yêu</option>
+                            <option value="Kết bạn trò chuyện">Kết bạn trò chuyện</option>
+                        </select>
+                        <input type="text" id="filter-city" placeholder="Lọc khu vực (VD: Hà Nội, Bắc Ninh...)">
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;color:var(--text-muted);flex-wrap:wrap;gap:6px;">
+                        <span id="discover-counter">Đang tìm người phù hợp...</span>
+                        <button type="button" class="btn-soft" id="reset-skipped-btn" style="padding:5px 10px;font-size:0.78rem;">↻ Xem lại người đã bỏ qua</button>
+                    </div>
+                </div>
+                <div id="discover-stage" class="discover-stage"></div>
+            </div>
+
+            <!-- TAB 2: INCOMING LIKES -->
+            <div id="lview-likes" class="hidden">
+                <div class="card">
+                    <h3 style="color:#9d174d;margin-bottom:4px;">💗 Những người đã thả tim bạn</h3>
+                    <p style="font-size:0.83rem;color:var(--text-muted);margin-bottom:12px;">Thả tim lại để ghép đôi thành công và mở trò chuyện riêng!</p>
+                    <div id="incoming-likes-list" class="grid-list"></div>
+                </div>
+            </div>
+
+            <!-- TAB 3: MATCHES -->
+            <div id="lview-matches" class="hidden">
+                <div class="card">
+                    <h3 style="color:#9d174d;margin-bottom:4px;">💞 Các cặp đã ghép đôi</h3>
+                    <p style="font-size:0.83rem;color:var(--text-muted);margin-bottom:12px;">Cả hai đã cùng thả tim — hãy gửi lời chào đầu tiên ngay nhé.</p>
+                    <div id="matches-list" class="grid-list"></div>
+                </div>
+            </div>
+
+            <!-- TAB 4: MY DATING PROFILE -->
+            <div id="lview-profile" class="hidden">
+                <div class="card">
+                    <h3 style="color:#9d174d;margin-bottom:10px;">✨ Hồ sơ tìm tình yêu của bạn</h3>
+                    <div class="switch-row">
+                        <div>
+                            <div style="font-weight:800;font-size:0.92rem;">Hiển thị hồ sơ trong mục Khám phá</div>
+                            <div style="font-size:0.78rem;color:var(--text-muted);">Bật để mọi người trong cộng đồng Senhong nhìn thấy và thả tim bạn.</div>
+                        </div>
+                        <input type="checkbox" id="lp-active" checked>
+                    </div>
+
+                    <div class="photo-picker">
+                        <img id="lp-photo-preview" class="photo-preview" src="" alt="dating photo">
+                        <div>
+                            <label class="btn-soft" style="display:inline-block;cursor:pointer;padding:7px 12px;font-size:0.82rem;">
+                                🖼️ Chọn ảnh hẹn hò
+                                <input type="file" id="lp-photo-input" accept="image/*" style="display:none;">
+                            </label>
+                            <div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px;">Nếu bỏ trống sẽ dùng avatar Senhong hiện tại của bạn.</div>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="field">
+                            <label>Giới tính</label>
+                            <select id="lp-gender">
+                                <option value="Nam">Nam</option>
+                                <option value="Nữ">Nữ</option>
+                                <option value="Khác">Khác</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>Độ tuổi</label>
+                            <input type="number" id="lp-age" min="16" max="80" placeholder="VD: 24">
+                        </div>
+                        <div class="field">
+                            <label>Mục tiêu kết nối</label>
+                            <select id="lp-goal">
+                                <option value="Hẹn hò nghiêm túc">Hẹn hò nghiêm túc</option>
+                                <option value="Tìm người yêu">Tìm người yêu</option>
+                                <option value="Kết bạn trò chuyện">Kết bạn trò chuyện</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>Muốn tìm</label>
+                            <select id="lp-looking-for">
+                                <option value="all">Tất cả</option>
+                                <option value="Nữ">Nữ</option>
+                                <option value="Nam">Nam</option>
+                                <option value="Khác">Khác</option>
+                            </select>
+                        </div>
+                        <div class="field full">
+                            <label>Khu vực / Thành phố</label>
+                            <input type="text" id="lp-city" placeholder="VD: Bắc Ninh, Hà Nội, TP.HCM...">
+                        </div>
+                        <div class="field full">
+                            <label>Sở thích (cách nhau bởi dấu phẩy)</label>
+                            <input type="text" id="lp-interests" placeholder="VD: Cà phê, Du lịch, Nghe nhạc, Nấu ăn">
+                        </div>
+                        <div class="field full">
+                            <label>Giới thiệu bản thân</label>
+                            <textarea id="lp-bio" placeholder="Chia sẻ đôi điều chân thành về bạn và mẫu người bạn mong tìm..."></textarea>
+                        </div>
+                        <div class="field full">
+                            <label>Câu hỏi mở đầu (gợi ý để người kia dễ bắt chuyện)</label>
+                            <input type="text" id="lp-prompt" placeholder="VD: Buổi hẹn đầu tiên lý tưởng của bạn là gì?">
+                        </div>
+                    </div>
+                    <div style="margin-top:14px;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;">
+                        <button type="button" class="btn-love" id="lp-save-btn">💾 Lưu hồ sơ hẹn hò</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Ghép đôi thành công -->
+    <div id="match-modal" class="modal-backdrop hidden">
+        <div class="match-modal">
+            <h2>💘 Ghép Đôi Thành Công!</h2>
+            <p style="font-size:0.9rem;color:var(--text-muted);" id="match-modal-desc">Bạn và người ấy đã cùng thả tim cho nhau.</p>
+            <div class="match-pair-avatars">
+                <img id="match-me-img" src="" alt="me">
+                <span class="heart-pulse">💞</span>
+                <img id="match-other-img" src="" alt="match">
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+                <button type="button" class="btn-love" id="match-chat-btn">💬 Nhắn tin làm quen ngay</button>
+                <button type="button" class="btn-soft" id="match-keep-btn">Tiếp tục khám phá</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+    <script>
+        var firebaseConfig = {
+            apiKey: "AIzaSyDUmj54YGZR4Ki49M7aZpAp6Vi5-0Oekqw",
+            authDomain: "chat-365-vutriduc.firebaseapp.com",
+            databaseURL: "https://chat-365-vutriduc-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "chat-365-vutriduc",
+            storageBucket: "chat-365-vutriduc.firebasestorage.app",
+            messagingSenderId: "655482399408",
+            appId: "1:655482399408:web:b7039da16cee2d45372975"
+        };
+        firebase.initializeApp(firebaseConfig);
+        var auth = firebase.auth();
+        var db = firebase.database();
+
+        var isEmbedded = (window.self !== window.top);
+        if (!isEmbedded) {
+            document.getElementById('back-to-main').classList.remove('hidden');
+        }
+
+        var DEFAULT_AVATAR = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ff2d95"/><stop offset="100%" stop-color="#a855f7"/></linearGradient></defs><rect width="160" height="160" fill="#fce7f3"/><circle cx="80" cy="60" r="28" fill="url(#g)"/><ellipse cx="80" cy="128" rx="48" ry="30" fill="url(#g)"/></svg>');
+
+        var currentUser = null;
+        var currentTab = 'discover';
+        var usersMap = {};
+        var loveProfiles = {};
+        var myOutgoingLikes = {};
+        var incomingLikes = {};
+        var matchesMap = {};
+        var skippedMap = {};
+        var draftDatingPhoto = '';
+        var lastMatchedUid = null;
+        var toastTimer = null;
+
+        function showToast(msg) {
+            var t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.remove('hidden');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(function() { t.classList.add('hidden'); }, 2400);
+        }
+
+        function getUserName(uid) {
+            var u = usersMap[uid];
+            if (u && u.displayName) return u.displayName;
+            var mail = (u && u.email) || '';
+            return mail ? mail.split('@')[0] : 'Thành viên Senhong';
+        }
+        function getUserPhoto(uid) {
+            var lp = loveProfiles[uid];
+            if (lp && lp.photo) return lp.photo;
+            var u = usersMap[uid];
+            if (u && u.avatar) return u.avatar;
+            return DEFAULT_AVATAR;
+        }
+        function notifyParentBadges() {
+            var likesCount = Object.keys(incomingLikes).filter(function(uid) {
+                return !matchesMap[uid];
+            }).length;
+            var matchesCount = Object.keys(matchesMap).length;
+            document.getElementById('likes-badge').textContent = likesCount > 99 ? '99+' : likesCount;
+            document.getElementById('likes-badge').classList.toggle('hidden', likesCount === 0);
+            document.getElementById('matches-badge').textContent = matchesCount > 99 ? '99+' : matchesCount;
+            document.getElementById('matches-badge').classList.toggle('hidden', matchesCount === 0);
+            if (isEmbedded) {
+                window.parent.postMessage({ type: 'SENHONG_LOVE_BADGE', count: likesCount }, '*');
+            }
+        }
+        function openChatWith(uid) {
+            if (!uid) return;
+            if (isEmbedded) {
+                window.parent.postMessage({ type: 'SENHONG_OPEN_CHAT', uid: uid }, '*');
+            } else {
+                window.location.href = 'index.html#chat-' + uid;
+            }
+        }
+        function openProfileOf(uid) {
+            if (!uid) return;
+            if (isEmbedded) {
+                window.parent.postMessage({ type: 'SENHONG_OPEN_PROFILE', uid: uid }, '*');
+            } else {
+                window.location.href = 'index.html#profile-' + uid;
+            }
+        }
+
+        function compressImage(file, maxW, quality, cb) {
+            var reader = new FileReader();
+            reader.onload = function(e) {
+                var img = new Image();
+                img.onload = function() {
+                    var canvas = document.createElement('canvas');
+                    var w = img.width, h = img.height;
+                    if (w > maxW) { h = h * (maxW / w); w = maxW; }
+                    canvas.width = w; canvas.height = h;
+                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                    cb(canvas.toDataURL('image/jpeg', quality));
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function switchLoveTab(tab) {
+            currentTab = tab;
+            ['discover', 'likes', 'matches', 'profile'].forEach(function(k) {
+                document.getElementById('ltab-' + k).classList.toggle('active', k === tab);
+                document.getElementById('lview-' + k).classList.toggle('hidden', k !== tab);
+            });
+            if (tab === 'discover') renderDiscover();
+            if (tab === 'likes') renderIncomingLikes();
+            if (tab === 'matches') renderMatches();
+            if (tab === 'profile') fillProfileForm();
+        }
+        document.getElementById('ltab-discover').onclick = function() { switchLoveTab('discover'); };
+        document.getElementById('ltab-likes').onclick = function() { switchLoveTab('likes'); };
+        document.getElementById('ltab-matches').onclick = function() { switchLoveTab('matches'); };
+        document.getElementById('ltab-profile').onclick = function() { switchLoveTab('profile'); };
+
+        document.getElementById('filter-gender').onchange = renderDiscover;
+        document.getElementById('filter-goal').onchange = renderDiscover;
+        document.getElementById('filter-city').oninput = renderDiscover;
+
+        document.getElementById('reset-skipped-btn').onclick = function() {
+            if (!currentUser) return;
+            db.ref('loveSkips/' + currentUser.uid).remove().then(function() {
+                skippedMap = {};
+                showToast('Đã làm mới danh sách khám phá!');
+                renderDiscover();
+            });
+        };
+
+        function getCandidates() {
+            if (!currentUser) return [];
+            var gFilter = document.getElementById('filter-gender').value;
+            var goalFilter = document.getElementById('filter-goal').value;
+            var cityFilter = document.getElementById('filter-city').value.trim().toLowerCase();
+
+            return Object.keys(loveProfiles).filter(function(uid) {
+                if (uid === currentUser.uid) return false;
+                var lp = loveProfiles[uid];
+                if (!lp || lp.active === false) return false;
+                if (matchesMap[uid]) return false;
+                if (myOutgoingLikes[uid]) return false;
+                if (skippedMap[uid]) return false;
+                if (gFilter !== 'all' && lp.gender !== gFilter) return false;
+                if (goalFilter !== 'all' && lp.goal !== goalFilter) return false;
+                if (cityFilter && (lp.city || '').toLowerCase().indexOf(cityFilter) === -1) return false;
+                return true;
+            });
+        }
+
+        function likeUser(targetUid, isSuper) {
+            if (!currentUser || !targetUid) return;
+            var now = Date.now();
+            db.ref('loveLikes/' + currentUser.uid + '/' + targetUid).set({
+                at: now, type: isSuper ? 'super' : 'like'
+            });
+            db.ref('loveLikesIncoming/' + targetUid + '/' + currentUser.uid).set({
+                at: now, type: isSuper ? 'super' : 'like'
+            });
+
+            if (incomingLikes[targetUid]) {
+                // Mutual match!
+                db.ref('loveMatches/' + currentUser.uid + '/' + targetUid).set(now);
+                db.ref('loveMatches/' + targetUid + '/' + currentUser.uid).set(now);
+                // Auto-friend so they can message directly inside Senhong
+                db.ref('friends/' + currentUser.uid + '/' + targetUid).set(now);
+                db.ref('friends/' + targetUid + '/' + currentUser.uid).set(now);
+
+                lastMatchedUid = targetUid;
+                document.getElementById('match-me-img').src = getUserPhoto(currentUser.uid);
+                document.getElementById('match-other-img').src = getUserPhoto(targetUid);
+                document.getElementById('match-modal-desc').textContent = 'Bạn và ' + getUserName(targetUid) + ' đã cùng thả tim cho nhau!';
+                document.getElementById('match-modal').classList.remove('hidden');
+            } else {
+                showToast(isSuper ? '⭐ Đã gửi Siêu thích tới ' + getUserName(targetUid) : '💗 Đã thả tim ' + getUserName(targetUid));
+            }
+        }
+
+        function skipUser(targetUid) {
+            if (!currentUser || !targetUid) return;
+            db.ref('loveSkips/' + currentUser.uid + '/' + targetUid).set(Date.now());
+        }
+
+        document.getElementById('match-keep-btn').onclick = function() {
+            document.getElementById('match-modal').classList.add('hidden');
+        };
+        document.getElementById('match-chat-btn').onclick = function() {
+            document.getElementById('match-modal').classList.add('hidden');
+            if (lastMatchedUid) openChatWith(lastMatchedUid);
+        };
+
+        function renderDiscover() {
+            var stage = document.getElementById('discover-stage');
+            var counter = document.getElementById('discover-counter');
+            var cands = getCandidates();
+            counter.textContent = cands.length ? ('Còn ' + cands.length + ' hồ sơ phù hợp để khám phá') : 'Chưa có thêm hồ sơ mới';
+            stage.innerHTML = '';
+
+            if (!cands.length) {
+                var empty = document.createElement('div');
+                empty.className = 'card empty-state';
+                empty.style.width = '100%';
+                empty.innerHTML = '<div class="emoji">🌸</div><h3>Đã xem hết hồ sơ phù hợp</h3><p>Thử nới lỏng bộ lọc, hoặc bấm "Xem lại người đã bỏ qua". Đừng quên cập nhật hồ sơ hẹn hò của bạn thật nổi bật nhé!</p>';
+                var btn = document.createElement('button');
+                btn.type = 'button'; btn.className = 'btn-love'; btn.style.marginTop = '12px';
+                btn.textContent = '✨ Cập nhật hồ sơ hẹn hò';
+                btn.onclick = function() { switchLoveTab('profile'); };
+                empty.appendChild(btn);
+                stage.appendChild(empty);
+                return;
+            }
+
+            var uid = cands[0];
+            var lp = loveProfiles[uid] || {};
+            var card = document.createElement('div');
+            card.className = 'profile-card';
+
+            var pw = document.createElement('div'); pw.className = 'pc-photo-wrap';
+            var img = document.createElement('img'); img.className = 'pc-photo'; img.src = getUserPhoto(uid);
+            var ov = document.createElement('div'); ov.className = 'pc-overlay';
+            var nm = document.createElement('div'); nm.className = 'pc-name';
+            nm.innerHTML = '<span>' + getUserName(uid) + '</span>' + (lp.age ? '<span class="pc-age">' + lp.age + '</span>' : '');
+            var meta = document.createElement('div'); meta.className = 'pc-meta';
+            meta.textContent = [lp.gender || '', lp.city || 'Senhong'].filter(Boolean).join(' · ');
+            ov.appendChild(nm); ov.appendChild(meta);
+            pw.appendChild(img); pw.appendChild(ov);
+            card.appendChild(pw);
+
+            var body = document.createElement('div'); body.className = 'pc-body';
+            var tags = document.createElement('div'); tags.className = 'pc-tags';
+            if (lp.goal) {
+                var gTag = document.createElement('span'); gTag.className = 'tag-pill goal'; gTag.textContent = '🎯 ' + lp.goal;
+                tags.appendChild(gTag);
+            }
+            var interests = (lp.interests || '').split(',').map(function(s) { return s.trim(); }).filter(Boolean).slice(0, 6);
+            interests.forEach(function(it) {
+                var tg = document.createElement('span'); tg.className = 'tag-pill'; tg.textContent = it;
+                tags.appendChild(tg);
+            });
+            body.appendChild(tags);
+
+            if (lp.bio) {
+                var bio = document.createElement('div'); bio.className = 'pc-bio'; bio.textContent = lp.bio;
+                body.appendChild(bio);
+            }
+            if (lp.prompt) {
+                var pr = document.createElement('div'); pr.className = 'pc-prompt';
+                pr.textContent = '💬 "' + lp.prompt + '"';
+                body.appendChild(pr);
+            }
+            card.appendChild(body);
+            stage.appendChild(card);
+
+            var actions = document.createElement('div'); actions.className = 'swipe-actions';
+            var skipBtn = document.createElement('button'); skipBtn.type = 'button'; skipBtn.className = 'action-circle skip'; skipBtn.title = 'Bỏ qua'; skipBtn.textContent = '✕';
+            skipBtn.onclick = function() {
+                card.classList.add('swipe-left');
+                setTimeout(function() { skipUser(uid); }, 200);
+            };
+            var superBtn = document.createElement('button'); superBtn.type = 'button'; superBtn.className = 'action-circle super'; superBtn.title = 'Siêu thích'; superBtn.textContent = '⭐';
+            superBtn.onclick = function() {
+                card.classList.add('swipe-right');
+                setTimeout(function() { likeUser(uid, true); }, 200);
+            };
+            var likeBtn = document.createElement('button'); likeBtn.type = 'button'; likeBtn.className = 'action-circle like'; likeBtn.title = 'Thả tim'; likeBtn.textContent = '❤️';
+            likeBtn.onclick = function() {
+                card.classList.add('swipe-right');
+                setTimeout(function() { likeUser(uid, false); }, 200);
+            };
+            actions.appendChild(skipBtn); actions.appendChild(superBtn); actions.appendChild(likeBtn);
+            stage.appendChild(actions);
+        }
+
+        function renderIncomingLikes() {
+            var list = document.getElementById('incoming-likes-list');
+            var uids = Object.keys(incomingLikes).filter(function(uid) { return !matchesMap[uid]; });
+            list.innerHTML = '';
+            if (!uids.length) {
+                list.innerHTML = '<div class="empty-state"><div class="emoji">💌</div><p>Chưa có ai thả tim mới. Hãy chăm chút hồ sơ hẹn hò để thu hút hơn nhé!</p></div>';
+                return;
+            }
+            uids.forEach(function(uid) {
+                var lp = loveProfiles[uid] || {};
+                var infoObj = incomingLikes[uid] || {};
+                var row = document.createElement('div'); row.className = 'match-row';
+                var av = document.createElement('img'); av.className = 'match-avatar'; av.src = getUserPhoto(uid);
+                var info = document.createElement('div'); info.className = 'match-info';
+                var nm = document.createElement('div'); nm.className = 'match-name';
+                nm.textContent = getUserName(uid) + (lp.age ? ', ' + lp.age : '') + (infoObj.type === 'super' ? ' ⭐' : '');
+                var sub = document.createElement('div'); sub.className = 'match-sub';
+                sub.textContent = (infoObj.type === 'super' ? 'Đã gửi Siêu thích cho bạn' : 'Đã thả tim hồ sơ của bạn') + (lp.city ? ' · ' + lp.city : '');
+                info.appendChild(nm); info.appendChild(sub);
+                var acts = document.createElement('div'); acts.className = 'match-actions';
+                var profBtn = document.createElement('button'); profBtn.type = 'button'; profBtn.className = 'btn-soft'; profBtn.textContent = 'Xem';
+                profBtn.onclick = function() { openProfileOf(uid); };
+                var likeBack = document.createElement('button'); likeBack.type = 'button'; likeBack.className = 'btn-love'; likeBack.textContent = '❤️ Ghép đôi';
+                likeBack.onclick = function() { likeUser(uid, false); };
+                acts.appendChild(profBtn); acts.appendChild(likeBack);
+                row.appendChild(av); row.appendChild(info); row.appendChild(acts);
+                list.appendChild(row);
+            });
+        }
+
+        function renderMatches() {
+            var list = document.getElementById('matches-list');
+            var uids = Object.keys(matchesMap).sort(function(a, b) { return (matchesMap[b] || 0) - (matchesMap[a] || 0); });
+            list.innerHTML = '';
+            if (!uids.length) {
+                list.innerHTML = '<div class="empty-state"><div class="emoji">💞</div><p>Chưa có cặp ghép đôi nào. Quay lại tab Khám phá để thả tim nhé!</p></div>';
+                return;
+            }
+            uids.forEach(function(uid) {
+                var lp = loveProfiles[uid] || {};
+                var row = document.createElement('div'); row.className = 'match-row';
+                var av = document.createElement('img'); av.className = 'match-avatar'; av.src = getUserPhoto(uid);
+                var info = document.createElement('div'); info.className = 'match-info';
+                var nm = document.createElement('div'); nm.className = 'match-name';
+                nm.textContent = getUserName(uid) + (lp.age ? ', ' + lp.age : '');
+                var sub = document.createElement('div'); sub.className = 'match-sub';
+                sub.textContent = 'Ghép đôi lúc ' + new Date(matchesMap[uid]).toLocaleDateString('vi-VN') + (lp.goal ? ' · ' + lp.goal : '');
+                info.appendChild(nm); info.appendChild(sub);
+                var acts = document.createElement('div'); acts.className = 'match-actions';
+                var chatBtn = document.createElement('button'); chatBtn.type = 'button'; chatBtn.className = 'btn-love'; chatBtn.textContent = '💬 Nhắn tin';
+                chatBtn.onclick = function() { openChatWith(uid); };
+                var unmatchBtn = document.createElement('button'); unmatchBtn.type = 'button'; unmatchBtn.className = 'btn-danger'; unmatchBtn.textContent = 'Hủy ghép';
+                unmatchBtn.onclick = function() {
+                    if (!confirm('Hủy ghép đôi với ' + getUserName(uid) + '?')) return;
+                    db.ref('loveMatches/' + currentUser.uid + '/' + uid).remove();
+                    db.ref('loveMatches/' + uid + '/' + currentUser.uid).remove();
+                    showToast('Đã hủy ghép đôi');
+                };
+                acts.appendChild(chatBtn); acts.appendChild(unmatchBtn);
+                row.appendChild(av); row.appendChild(info); row.appendChild(acts);
+                list.appendChild(row);
+            });
+        }
+
+        function fillProfileForm() {
+            if (!currentUser) return;
+            var lp = loveProfiles[currentUser.uid] || {};
+            document.getElementById('lp-active').checked = (lp.active !== false);
+            document.getElementById('lp-gender').value = lp.gender || 'Nam';
+            document.getElementById('lp-age').value = lp.age || '';
+            document.getElementById('lp-goal').value = lp.goal || 'Hẹn hò nghiêm túc';
+            document.getElementById('lp-looking-for').value = lp.lookingFor || 'all';
+            document.getElementById('lp-city').value = lp.city || '';
+            document.getElementById('lp-interests').value = lp.interests || '';
+            document.getElementById('lp-bio').value = lp.bio || '';
+            document.getElementById('lp-prompt').value = lp.prompt || '';
+            draftDatingPhoto = lp.photo || '';
+            document.getElementById('lp-photo-preview').src = getUserPhoto(currentUser.uid);
+        }
+
+        document.getElementById('lp-photo-input').onchange = function(e) {
+            var f = e.target.files[0]; if (!f) return;
+            compressImage(f, 700, 0.75, function(dataUrl) {
+                draftDatingPhoto = dataUrl;
+                document.getElementById('lp-photo-preview').src = dataUrl;
+            });
+            e.target.value = '';
+        };
+
+        document.getElementById('lp-save-btn').onclick = function() {
+            if (!currentUser) return;
+            var data = {
+                active: document.getElementById('lp-active').checked,
+                gender: document.getElementById('lp-gender').value,
+                age: parseInt(document.getElementById('lp-age').value, 10) || '',
+                goal: document.getElementById('lp-goal').value,
+                lookingFor: document.getElementById('lp-looking-for').value,
+                city: document.getElementById('lp-city').value.trim(),
+                interests: document.getElementById('lp-interests').value.trim(),
+                bio: document.getElementById('lp-bio').value.trim(),
+                prompt: document.getElementById('lp-prompt').value.trim(),
+                photo: draftDatingPhoto || '',
+                updatedAt: Date.now()
+            };
+            db.ref('loveProfiles/' + currentUser.uid).set(data).then(function() {
+                showToast('✨ Đã lưu hồ sơ hẹn hò!');
+            }).catch(function(err) {
+                showToast('Lỗi lưu hồ sơ: ' + err.message);
+            });
+        };
+
+        function attachLoveListeners(uid) {
+            db.ref('users').on('value', function(s) {
+                usersMap = s.val() || {};
+                if (currentTab === 'discover') renderDiscover();
+                if (currentTab === 'likes') renderIncomingLikes();
+                if (currentTab === 'matches') renderMatches();
+            });
+            db.ref('loveProfiles').on('value', function(s) {
+                loveProfiles = s.val() || {};
+                if (currentTab === 'discover') renderDiscover();
+                if (currentTab === 'likes') renderIncomingLikes();
+                if (currentTab === 'matches') renderMatches();
+                if (currentTab === 'profile') fillProfileForm();
+            });
+            db.ref('loveLikes/' + uid).on('value', function(s) {
+                myOutgoingLikes = s.val() || {};
+                if (currentTab === 'discover') renderDiscover();
+            });
+            db.ref('loveLikesIncoming/' + uid).on('value', function(s) {
+                incomingLikes = s.val() || {};
+                notifyParentBadges();
+                if (currentTab === 'likes') renderIncomingLikes();
+            });
+            db.ref('loveMatches/' + uid).on('value', function(s) {
+                matchesMap = s.val() || {};
+                notifyParentBadges();
+                if (currentTab === 'discover') renderDiscover();
+                if (currentTab === 'likes') renderIncomingLikes();
+                if (currentTab === 'matches') renderMatches();
+            });
+            db.ref('loveSkips/' + uid).on('value', function(s) {
+                skippedMap = s.val() || {};
+                if (currentTab === 'discover') renderDiscover();
+            });
+        }
+
+        auth.onAuthStateChanged(function(user) {
+            currentUser = user;
+            var loggedIn = Boolean(user);
+            document.getElementById('auth-gate').classList.toggle('hidden', loggedIn);
+            document.getElementById('love-app').classList.toggle('hidden', !loggedIn);
+            if (loggedIn) {
+                attachLoveListeners(user.uid);
+                fillProfileForm();
+            }
+        });
+    </script>
+</body>
+</html>
