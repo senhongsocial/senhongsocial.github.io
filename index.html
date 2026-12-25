@@ -561,249 +561,20 @@
             display: block;
         }
 
-        
-        /* ====== FRIEND GROUPING (PHÂN NHÓM BẠN BÈ) ====== */
-        .friend-group-toolbar {
-            display: flex;
-            gap: 6px;
-            flex-wrap: wrap;
-            align-items: center;
-            margin-bottom: 12px;
+
+        /* Friend Categories / Labels */
+        .friend-cat-bar { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+        .friend-cat-pill {
+            display: inline-flex; align-items: center; gap: 4px;
+            padding: 2px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 700;
+            background: #fdf2f8; color: #9d174d; border: 1px solid rgba(236,72,153,0.25);
         }
-        .friend-group-select {
-            padding: 6px 9px;
-            border-radius: 10px;
-            border: 1px solid rgba(255, 45, 149, 0.28);
-            background: #fff;
-            color: #831843;
-            font-size: 0.78rem;
-            font-weight: 600;
-            outline: none;
-            cursor: pointer;
-            max-width: 138px;
-        }
-        .friend-group-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 3px;
-            background: #f3e8ff;
-            color: #6b21a8;
-            border: 1px solid rgba(168, 85, 247, 0.25);
-            border-radius: 999px;
-            padding: 1px 8px;
-            font-size: 0.7rem;
-            font-weight: 700;
-            margin-left: 6px;
+        .friend-cat-select {
+            padding: 5px 8px; border-radius: 10px; border: 1px solid var(--border-color);
+            background: #fff; font-size: 0.78rem; color: var(--text-main); outline: none;
         }
 
-        /* ====== VIDEO POSTING (ĐĂNG VIDEO) ====== */
-        .post-video-wrap {
-            width: 100%;
-            border-radius: 16px;
-            overflow: hidden;
-            background: transparent;
-            margin-bottom: 10px;
-            border: 1px solid var(--border-color);
-        }
-        .post-video-wrap video {
-            width: 100%;
-            max-height: 440px;
-            display: block;
-            background: transparent;
-            object-fit: cover;
-        }
-        .post-video-wrap iframe {
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            border: none;
-            display: block;
-            background: transparent;
-        }
-        .video-preview-box {
-            position: relative;
-            border-radius: 14px;
-            overflow: hidden;
-            border: 1.5px solid var(--border-color);
-            background: transparent;
-            margin-bottom: 10px;
-        }
-        .video-preview-box video,
-        .video-preview-box iframe {
-            width: 100%;
-            max-height: 240px;
-            display: block;
-            border: none;
-            background: transparent;
-            object-fit: cover;
-        }
-        .video-url-row {
-            display: flex;
-            gap: 6px;
-            align-items: center;
-            margin-bottom: 10px;
-        }
-        .video-url-row input {
-            margin-bottom: 0 !important;
-            padding: 8px 12px !important;
-            font-size: 0.85rem !important;
-        }
-
-        
-        /* ====== TIKTOK 9:16 VIDEO + COVER PICKER + AUTO-COMPRESS ====== */
-        .post-video-wrap.tiktok-916 {
-            position: relative;
-            width: 100%;
-            max-width: 360px;
-            margin: 0 auto 10px;
-            aspect-ratio: 9 / 16;
-            border-radius: 20px;
-            overflow: hidden;
-            background: linear-gradient(135deg, #ffe4f1 0%, #f3e8ff 100%);
-            border: 1.5px solid rgba(255, 45, 149, 0.32);
-            box-shadow: 0 14px 34px rgba(15, 7, 24, 0.2);
-        }
-        .post-video-wrap.tiktok-916 video {
-            width: 100%;
-            height: 100%;
-            max-height: none;
-            object-fit: cover;
-            display: block;
-            background: transparent;
-        }
-        .post-video-wrap.is-pseudo-fullscreen {
-            position: fixed !important;
-            inset: 0 !important;
-            width: 100vw !important;
-            height: 100vh !important;
-            max-width: none !important;
-            max-height: none !important;
-            aspect-ratio: auto !important;
-            border-radius: 0 !important;
-            z-index: 9999 !important;
-            background: #000 !important;
-            margin: 0 !important;
-        }
-        .post-video-wrap.is-pseudo-fullscreen video {
-            width: 100% !important;
-            height: 100% !important;
-            object-fit: contain !important;
-            background: #000 !important;
-        }
-        .video-fs-btn {
-            position: absolute;
-            right: 58px;
-            bottom: 12px;
-            z-index: 12;
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            background: rgba(15, 7, 24, 0.65);
-            color: #fff;
-            border: 1.5px solid rgba(255, 255, 255, 0.45);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.92rem;
-            padding: 0;
-            backdrop-filter: blur(8px);
-        }
-        .video-fs-btn:hover {
-            background: rgba(255, 45, 149, 0.9);
-            transform: scale(1.06);
-        }
-        .video-sound-btn {
-            position: absolute;
-            right: 12px;
-            bottom: 12px;
-            z-index: 12;
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            background: rgba(15, 7, 24, 0.72);
-            color: #fff;
-            border: 1.5px solid rgba(255, 255, 255, 0.45);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.95rem;
-            padding: 0;
-            backdrop-filter: blur(8px);
-        }
-        .video-sound-btn:hover {
-            background: rgba(255, 45, 149, 0.9);
-            transform: scale(1.06);
-        }
-        .video-badge-916 {
-            position: absolute;
-            left: 10px;
-            top: 10px;
-            z-index: 12;
-            background: rgba(15, 7, 24, 0.68);
-            color: #fff;
-            font-size: 0.7rem;
-            font-weight: 700;
-            padding: 3px 9px;
-            border-radius: 999px;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-        }
-        .video-cover-picker {
-            background: rgba(253, 242, 248, 0.9);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 10px 12px;
-            margin-bottom: 10px;
-        }
-        .video-cover-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-            font-size: 0.82rem;
-            font-weight: 700;
-            color: #831843;
-            margin-bottom: 6px;
-        }
-        .video-cover-thumbs {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 6px;
-            margin-top: 8px;
-        }
-        .video-cover-thumb {
-            position: relative;
-            aspect-ratio: 9 / 16;
-            border-radius: 8px;
-            overflow: hidden;
-            border: 2px solid transparent;
-            cursor: pointer;
-            background: #140a1e;
-        }
-        .video-cover-thumb img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-        .video-cover-thumb.active {
-            border-color: #ff2d95;
-            box-shadow: 0 0 0 2px rgba(255, 45, 149, 0.28);
-        }
-        .video-process-bar {
-            width: 100%;
-            height: 7px;
-            border-radius: 999px;
-            background: rgba(236, 72, 153, 0.16);
-            overflow: hidden;
-            margin-bottom: 8px;
-        }
-        .video-process-fill {
-            height: 100%;
-            width: 0%;
-            background: var(--grad-brand);
-            transition: width 0.2s ease;
-        }
-.hidden { display: none !important; }
+        .hidden { display: none !important; }
         .loading-text { text-align: center; color: var(--text-muted); padding: 18px; }
     
         /* ====== FUTURISTIC NEON-PINK THEME (Trẻ trung, hiện đại, nổi bật & tương lai) ====== */
@@ -1396,7 +1167,6 @@
             <div class="feed-toolbar">
                 <button type="button" class="btn-soft active" id="filter-all">Tất cả</button>
                 <button type="button" class="btn-soft" id="filter-media">Có ảnh</button>
-                <button type="button" class="btn-soft" id="filter-video">🎬 Có video</button>
                 <button type="button" class="btn-soft" id="filter-friends">Bạn bè</button>
                 <button type="button" class="btn-soft" id="filter-hidden">Đã ẩn</button>
             </div>
@@ -1448,9 +1218,12 @@
             <div class="card">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
                     <h3 style="margin:0;">Danh sách bạn bè</h3>
-                    <button type="button" class="btn-soft" id="add-friend-group-btn" style="padding:5px 10px;font-size:0.78rem;">+ Thêm nhóm bạn bè</button>
+                    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                        <input type="text" id="new-category-input" placeholder="Tên nhóm mới (VD: Bạn thân)..." style="width:185px;margin-bottom:0;padding:6px 10px;font-size:0.8rem;">
+                        <button type="button" class="btn-soft" id="add-category-btn" style="padding:6px 10px;font-size:0.78rem;">+ Thêm nhóm</button>
+                    </div>
                 </div>
-                <div id="friend-group-toolbar" class="friend-group-toolbar"></div>
+                <div id="friend-category-bar" class="friend-cat-bar"></div>
                 <div id="friends-list" class="friend-grid-list"><div class="loading-text">Chưa có bạn bè.</div></div>
             </div>
             <div class="card">
@@ -1502,8 +1275,15 @@
 
         <!-- Love Connection View -->
         <div id="view-love" class="hidden">
-            <div class="love-frame-wrap">
+            <div class="love-frame-wrap" id="love-frame-wrap">
                 <iframe id="love-iframe" src="love.html" title="Senhong Love — Kết Nối Tình Yêu"></iframe>
+                <div id="love-fallback" class="card hidden" style="text-align:center;padding:28px 20px;">
+                    <h3 style="margin-bottom:8px;color:#be185d;">💗 Kết nối tình yêu Senhong</h3>
+                    <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:16px;">
+                        Không tìm thấy file <code>love.html</code> trên máy chủ/ứng dụng của bạn. Bạn vẫn có thể khám phá và ghép đôi nhanh ngay tại đây:
+                    </p>
+                    <div id="love-profiles-list" class="friend-grid-list" style="text-align:left;"></div>
+                </div>
             </div>
         </div>
     </div>
@@ -1535,36 +1315,11 @@
                 </div>
             </div>
             <div id="preview-grid" class="preview-grid hidden"></div>
-            <div id="video-preview-box" class="video-preview-box hidden"></div>
-            <div id="video-process-wrap" class="hidden">
-                <div class="video-process-bar"><div id="video-process-fill" class="video-process-fill"></div></div>
-            </div>
-            <div id="video-cover-picker" class="video-cover-picker hidden">
-                <div class="video-cover-header">
-                    <span>🖼️ Chọn ảnh bìa video (9:16)</span>
-                    <label class="btn-soft" style="padding:4px 9px;font-size:0.75rem;cursor:pointer;">
-                        Tải ảnh bìa
-                        <input type="file" id="video-cover-input" accept="image/*" class="hidden">
-                    </label>
-                </div>
-                <input type="range" id="video-cover-scrubber" min="0" max="100" value="0" style="width:100%;accent-color:#ff2d95;">
-                <div id="video-cover-thumbs" class="video-cover-thumbs"></div>
-            </div>
-            <div class="video-url-row">
-                <input type="text" id="video-url-input" placeholder="🔗 Hoặc dán link video (YouTube, MP4, WebM...)">
-                <button type="button" class="btn-soft" id="video-url-clear-btn" style="padding:7px 10px;font-size:0.8rem;">✕</button>
-            </div>
             <div class="post-actions-bar">
-                <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                    <label class="file-label">
-                        🖼️ Thêm ảnh
-                        <input type="file" id="image-input" accept="image/*" multiple class="hidden">
-                    </label>
-                    <label class="file-label">
-                        🎬 Thêm video
-                        <input type="file" id="video-input" accept="video/mp4,video/webm,video/quicktime,video/*" class="hidden">
-                    </label>
-                </div>
+                <label class="file-label">
+                    🖼️ Thêm ảnh
+                    <input type="file" id="image-input" accept="image/*" multiple class="hidden">
+                </label>
                 <div style="display:flex;gap:8px;">
                     <button type="button" class="btn-soft" id="composer-cancel-btn">Huỷ</button>
                     <button type="button" class="btn-primary" id="publish-btn">Đăng bài</button>
@@ -1714,16 +1469,6 @@
         var reqOutgoing = {};
 
         var selectedImages = [];
-        var selectedVideoData = '';
-        var selectedVideoUrl = '';
-        var selectedVideoCover = '';
-        var selectedVideoIs916 = false;
-        var videoAutoplayObserver = null;
-        var userMutedPreference = true;
-        var DEFAULT_FRIEND_GROUPS = ['Bạn thân', 'Gia đình', 'Công việc', 'Đồng hương'];
-        var friendGroupNames = DEFAULT_FRIEND_GROUPS.slice();
-        var friendCategories = {}; // { friendUid: groupName }
-        var activeFriendGroupFilter = 'all';
         var draftAvatar = null;
         var draftCover = null;
         var draftChatImage = null;
@@ -1733,6 +1478,10 @@
         var DEFAULT_GROUP_AVATAR = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ff5ca8"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient></defs><rect width="120" height="120" rx="28" fill="url(#gg)"/><circle cx="44" cy="46" r="14" fill="#fff" fill-opacity="0.92"/><circle cx="76" cy="46" r="14" fill="#fff" fill-opacity="0.92"/><ellipse cx="44" cy="84" rx="20" ry="15" fill="#fff" fill-opacity="0.88"/><ellipse cx="76" cy="84" rx="20" ry="15" fill="#fff" fill-opacity="0.88"/></svg>');
         var chatMode = 'direct'; // 'direct' | 'group'
         var groupsMap = {};
+        var friendCategories = {}; // { catId: { name: '...' } }
+        var friendCategoryMap = {}; // { friendUid: catId }
+        var activeFriendCategory = 'all';
+        var feedObserver = null;
         var selectedGroupId = null;
         var draftNewGroupAvatar = null;
         var groupChatRef = null;
@@ -1972,6 +1721,57 @@
             var u = usersMap[uid];
             return (u && u.avatar) ? u.avatar : DEFAULT_AVATAR;
         }
+        function syncRelationBadgesForUser(targetUid) {
+            if (!targetUid) return;
+            var isPending = Boolean(reqOutgoing[targetUid]);
+            var badges = document.querySelectorAll('.rel-icon-add[data-rel-uid="' + targetUid + '"]');
+            badges.forEach(function(btn) {
+                if (btn.getAttribute('data-rel-type') === 'incoming') return;
+                if (isPending) {
+                    btn.classList.add('pending');
+                    btn.title = 'Đã gửi lời mời — Bấm để hủy gửi kết bạn';
+                    btn.textContent = '−';
+                } else {
+                    btn.classList.remove('pending');
+                    btn.title = 'Chưa kết bạn — Bấm để gửi yêu cầu kết bạn';
+                    btn.textContent = '+';
+                }
+            });
+            if (currentTab === 'friends') renderFriends();
+            if (currentTab === 'profile' && viewingUid === targetUid) renderProfile();
+        }
+
+        function toggleFriendRequestOptimistic(targetUid) {
+            if (!currentUser || !targetUid || targetUid === currentUser.uid) return;
+            if (friendsMap[targetUid]) return;
+            var isCurrentlyPending = Boolean(reqOutgoing[targetUid]);
+            if (isCurrentlyPending) {
+                // Cập nhật lạc quan (Optimistic UI): chuyển ngay thành '+' trên toàn trang
+                delete reqOutgoing[targetUid];
+                syncRelationBadgesForUser(targetUid);
+                db.ref('friendRequests/' + targetUid + '/' + currentUser.uid).remove().then(function() {
+                    showToast('Đã hủy lời mời kết bạn với ' + getUserName(targetUid));
+                }).catch(function(err) {
+                    // Hoàn tác nếu lỗi mạng/quyền
+                    reqOutgoing[targetUid] = true;
+                    syncRelationBadgesForUser(targetUid);
+                    showToast('Không thể hủy lời mời: ' + (err && err.message ? err.message : 'Lỗi kết nối'));
+                });
+            } else {
+                // Cập nhật lạc quan (Optimistic UI): chuyển ngay thành '−' trên toàn trang
+                reqOutgoing[targetUid] = true;
+                syncRelationBadgesForUser(targetUid);
+                db.ref('friendRequests/' + targetUid + '/' + currentUser.uid).set({ from: currentUser.uid, createdAt: Date.now() }).then(function() {
+                    showToast('➕ Đã gửi lời mời kết bạn tới ' + getUserName(targetUid));
+                }).catch(function(err) {
+                    // Hoàn tác nếu lỗi mạng/quyền
+                    delete reqOutgoing[targetUid];
+                    syncRelationBadgesForUser(targetUid);
+                    showToast('Không thể gửi lời mời: ' + (err && err.message ? err.message : 'Lỗi kết nối'));
+                });
+            }
+        }
+
         function createRelationBadge(targetUid) {
             if (!currentUser || !targetUid || targetUid === currentUser.uid) return null;
             if (friendsMap[targetUid]) {
@@ -1981,24 +1781,12 @@
                 fIcon.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M4.5 19.5c0-3.8 3.4-6.5 7.5-6.5s7.5 2.7 7.5 6.5a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1z"/></svg>';
                 return fIcon;
             }
-            if (reqOutgoing[targetUid]) {
-                var pBtn = document.createElement('button');
-                pBtn.type = 'button';
-                pBtn.className = 'rel-icon-add pending';
-                pBtn.title = 'Đã gửi lời mời — Bấm để hủy gửi kết bạn';
-                pBtn.textContent = '−';
-                pBtn.onclick = function(e) {
-                    e.stopPropagation();
-                    db.ref('friendRequests/' + targetUid + '/' + currentUser.uid).remove().then(function() {
-                        showToast('Đã hủy lời mời kết bạn với ' + getUserName(targetUid));
-                    });
-                };
-                return pBtn;
-            }
             if (reqIncoming[targetUid]) {
                 var incBtn = document.createElement('button');
                 incBtn.type = 'button';
                 incBtn.className = 'rel-icon-add';
+                incBtn.setAttribute('data-rel-uid', targetUid);
+                incBtn.setAttribute('data-rel-type', 'incoming');
                 incBtn.title = 'Đồng ý lời mời kết bạn';
                 incBtn.textContent = '✓';
                 incBtn.onclick = function(e) {
@@ -2008,18 +1796,24 @@
                 };
                 return incBtn;
             }
-            var addBtn = document.createElement('button');
-            addBtn.type = 'button';
-            addBtn.className = 'rel-icon-add';
-            addBtn.title = 'Chưa kết bạn — Bấm để gửi yêu cầu kết bạn';
-            addBtn.textContent = '+';
-            addBtn.onclick = function(e) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.setAttribute('data-rel-uid', targetUid);
+            btn.setAttribute('data-rel-type', 'toggle');
+            if (reqOutgoing[targetUid]) {
+                btn.className = 'rel-icon-add pending';
+                btn.title = 'Đã gửi lời mời — Bấm để hủy gửi kết bạn';
+                btn.textContent = '−';
+            } else {
+                btn.className = 'rel-icon-add';
+                btn.title = 'Chưa kết bạn — Bấm để gửi yêu cầu kết bạn';
+                btn.textContent = '+';
+            }
+            btn.onclick = function(e) {
                 e.stopPropagation();
-                db.ref('friendRequests/' + targetUid + '/' + currentUser.uid).set({ from: currentUser.uid, createdAt: Date.now() }).then(function() {
-                    showToast('➕ Đã gửi lời mời kết bạn tới ' + getUserName(targetUid));
-                });
+                toggleFriendRequestOptimistic(targetUid);
             };
-            return addBtn;
+            return btn;
         }
         function chatIdFor(a, b) { return a < b ? a + '_' + b : b + '_' + a; }
 
@@ -2167,6 +1961,8 @@
         function switchTab(tab, uid) {
             currentTab = tab;
             openPostMenuId = null;
+            openComments = {};
+            activeReplyBox = {};
             if (tab === 'profile') viewingUid = uid || (currentUser && currentUser.uid);
             updateNavActive(tab);
             document.getElementById('view-feed').classList.toggle('hidden', tab !== 'feed');
@@ -2282,369 +2078,11 @@
             });
         }
 
-        function getYouTubeEmbedUrl(url) {
-            if (!url) return '';
-            var m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-            return m ? ('https://www.youtube.com/embed/' + m[1]) : '';
-        }
-
-        var activePreviewBlobUrl = '';
-        function dataUrlToBlobUrl(dataUrl) {
-            try {
-                if (!dataUrl || dataUrl.indexOf('data:') !== 0) return dataUrl;
-                var parts = dataUrl.split(',');
-                var mime = (parts[0].match(/:(.*?);/) || [])[1] || 'video/webm';
-                var bin = atob(parts[1]);
-                var arr = new Uint8Array(bin.length);
-                for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-                return URL.createObjectURL(new Blob([arr], { type: mime }));
-            } catch (e) {
-                return dataUrl;
-            }
-        }
-        function renderVideoPreview() {
-            var box = document.getElementById('video-preview-box');
-            if (!box) return;
-            box.innerHTML = '';
-            var rawSrc = selectedVideoData || selectedVideoUrl;
-            if (!rawSrc) {
-                if (activePreviewBlobUrl) { URL.revokeObjectURL(activePreviewBlobUrl); activePreviewBlobUrl = ''; }
-                box.classList.add('hidden');
-                return;
-            }
-            box.classList.remove('hidden');
-            var yt = getYouTubeEmbedUrl(rawSrc);
-            if (yt) {
-                var ifr = document.createElement('iframe');
-                ifr.src = yt;
-                ifr.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-                ifr.allowFullscreen = true;
-                box.appendChild(ifr);
-            } else {
-                if (activePreviewBlobUrl) { URL.revokeObjectURL(activePreviewBlobUrl); activePreviewBlobUrl = ''; }
-                var playSrc = rawSrc;
-                if (rawSrc.indexOf('data:') === 0) {
-                    activePreviewBlobUrl = dataUrlToBlobUrl(rawSrc);
-                    playSrc = activePreviewBlobUrl;
-                }
-                var vid = document.createElement('video');
-                vid.src = playSrc;
-                vid.controls = true;
-                vid.muted = true;
-                vid.playsInline = true;
-                vid.preload = 'metadata';
-                if (selectedVideoCover) vid.poster = selectedVideoCover;
-                vid.onerror = function() {
-                    if (rawSrc.indexOf('data:') === 0 && vid.src !== rawSrc) {
-                        vid.src = rawSrc;
-                    }
-                };
-                box.appendChild(vid);
-            }
-            var rm = document.createElement('button');
-            rm.type = 'button';
-            rm.className = 'remove-preview';
-            rm.textContent = '✕';
-            rm.onclick = function() {
-                selectedVideoData = '';
-                selectedVideoUrl = '';
-                selectedVideoCover = '';
-                if (activePreviewBlobUrl) { URL.revokeObjectURL(activePreviewBlobUrl); activePreviewBlobUrl = ''; }
-                document.getElementById('video-url-input').value = '';
-                document.getElementById('video-cover-picker').classList.add('hidden');
-                renderVideoPreview();
-            };
-            box.appendChild(rm);
-        }
-
-        function setVideoProgress(pct) {
-            var wrap = document.getElementById('video-process-wrap');
-            var fill = document.getElementById('video-process-fill');
-            if (!wrap || !fill) return;
-            if (pct <= 0 || pct >= 100) {
-                if (pct >= 100) {
-                    fill.style.width = '100%';
-                    setTimeout(function() { wrap.classList.add('hidden'); fill.style.width = '0%'; }, 600);
-                } else {
-                    wrap.classList.add('hidden');
-                    fill.style.width = '0%';
-                }
-                return;
-            }
-            wrap.classList.remove('hidden');
-            fill.style.width = Math.min(100, Math.round(pct)) + '%';
-        }
-
-        function captureFrameDataUrl(videoEl, outW, outH, quality) {
-            var c = document.createElement('canvas');
-            c.width = outW;
-            c.height = outH;
-            var ctx = c.getContext('2d');
-            var vw = videoEl.videoWidth || outW;
-            var vh = videoEl.videoHeight || outH;
-            var targetRatio = outW / outH;
-            var srcRatio = vw / vh;
-            var sx = 0, sy = 0, sw = vw, sh = vh;
-            if (srcRatio > targetRatio) {
-                sw = vh * targetRatio;
-                sx = (vw - sw) / 2;
-            } else {
-                sh = vw / targetRatio;
-                sy = (vh - sh) / 2;
-            }
-            ctx.drawImage(videoEl, sx, sy, sw, sh, 0, 0, outW, outH);
-            return c.toDataURL('image/jpeg', quality || 0.72);
-        }
-
-        function seekVideoTo(videoEl, sec) {
-            return new Promise(function(resolve) {
-                var target = Math.max(0, Math.min(sec, (videoEl.duration || 30) - 0.05));
-                if (Math.abs(videoEl.currentTime - target) < 0.05) { resolve(); return; }
-                var onSeeked = function() {
-                    videoEl.removeEventListener('seeked', onSeeked);
-                    resolve();
-                };
-                videoEl.addEventListener('seeked', onSeeked);
-                videoEl.currentTime = target;
-            });
-        }
-
-        function generateCoverThumbnailsFromDataUrl(videoDataUrl) {
-            var picker = document.getElementById('video-cover-picker');
-            var thumbsEl = document.getElementById('video-cover-thumbs');
-            var scrubber = document.getElementById('video-cover-scrubber');
-            if (!picker || !thumbsEl) return;
-            var tempVid = document.createElement('video');
-            tempVid.muted = true;
-            tempVid.playsInline = true;
-            tempVid.src = videoDataUrl;
-            tempVid.onloadedmetadata = async function() {
-                var dur = Math.min(30, tempVid.duration || 1);
-                var count = 5;
-                thumbsEl.innerHTML = '';
-                var frames = [];
-                for (var i = 0; i < count; i++) {
-                    var t = (dur * i) / Math.max(1, count - 1);
-                    await seekVideoTo(tempVid, t);
-                    var frame = captureFrameDataUrl(tempVid, 270, 480, 0.7);
-                    frames.push(frame);
-                }
-                if (frames.length) {
-                    selectedVideoCover = frames[0];
-                    frames.forEach(function(fr, idx) {
-                        var div = document.createElement('div');
-                        div.className = 'video-cover-thumb' + (idx === 0 ? ' active' : '');
-                        var im = document.createElement('img');
-                        im.src = fr;
-                        div.appendChild(im);
-                        div.onclick = function() {
-                            selectedVideoCover = fr;
-                            Array.prototype.forEach.call(thumbsEl.children, function(ch, k) {
-                                ch.classList.toggle('active', k === idx);
-                            });
-                            if (scrubber) scrubber.value = Math.round((idx / Math.max(1, count - 1)) * 100);
-                        };
-                        thumbsEl.appendChild(div);
-                    });
-                    if (scrubber) {
-                        scrubber.oninput = async function() {
-                            var pct = parseFloat(scrubber.value || '0') / 100;
-                            await seekVideoTo(tempVid, pct * dur);
-                            selectedVideoCover = captureFrameDataUrl(tempVid, 360, 640, 0.76);
-                            Array.prototype.forEach.call(thumbsEl.children, function(ch) { ch.classList.remove('active'); });
-                        };
-                    }
-                    picker.classList.remove('hidden');
-                }
-            };
-        }
-
-        function processVideoTo916Under30s5MB(file) {
-            return new Promise(function(resolve, reject) {
-                var url = URL.createObjectURL(file);
-                var vid = document.createElement('video');
-                vid.muted = true;
-                vid.playsInline = true;
-                vid.preload = 'auto';
-                vid.src = url;
-
-                vid.onloadedmetadata = function() {
-                    var rawDur = vid.duration || 10;
-                    var maxDur = Math.min(30, rawDur);
-                    var outW = 360, outH = 640;
-                    var canvas = document.createElement('canvas');
-                    canvas.width = outW;
-                    canvas.height = outH;
-                    var ctx = canvas.getContext('2d');
-
-                    var mimeTypes = [
-                        'video/webm;codecs=vp8,opus',
-                        'video/webm;codecs=vp8',
-                        'video/webm',
-                        'video/mp4'
-                    ];
-                    var chosenMime = '';
-                    if (typeof MediaRecorder !== 'undefined') {
-                        for (var i = 0; i < mimeTypes.length; i++) {
-                            if (MediaRecorder.isTypeSupported(mimeTypes[i])) { chosenMime = mimeTypes[i]; break; }
-                        }
-                    }
-                    if (!chosenMime || typeof canvas.captureStream !== 'function') {
-                        URL.revokeObjectURL(url);
-                        reject(new Error('Trình duyệt không hỗ trợ nén video trực tiếp.'));
-                        return;
-                    }
-
-                    var targetBytes = 4.6 * 1024 * 1024;
-                    var bitrate = Math.max(320000, Math.min(1400000, Math.floor((targetBytes * 8) / maxDur)));
-                    var stream = canvas.captureStream(24);
-                    var audioCtx = null;
-                    try {
-                        var AudioCtx = window.AudioContext || window.webkitAudioContext;
-                        if (AudioCtx) {
-                            audioCtx = new AudioCtx();
-                            var srcNode = audioCtx.createMediaElementSource(vid);
-                            var dest = audioCtx.createMediaStreamDestination();
-                            srcNode.connect(dest);
-                            dest.stream.getAudioTracks().forEach(function(t) { stream.addTrack(t); });
-                        }
-                    } catch (e) {}
-
-                    var recorder;
-                    try {
-                        recorder = new MediaRecorder(stream, { mimeType: chosenMime, videoBitsPerSecond: bitrate });
-                    } catch (e) {
-                        recorder = new MediaRecorder(stream);
-                    }
-                    var chunks = [];
-                    recorder.ondataavailable = function(ev) {
-                        if (ev.data && ev.data.size > 0) chunks.push(ev.data);
-                    };
-
-                    var stopped = false;
-                    var safetyTimer = setTimeout(function() { finishRecord(); }, (maxDur + 2) * 1000);
-                    function finishRecord() {
-                        if (stopped) return;
-                        stopped = true;
-                        clearTimeout(safetyTimer);
-                        if (rafId) cancelAnimationFrame(rafId);
-                        try { vid.pause(); } catch (e) {}
-                        try { if (recorder.state !== 'inactive') recorder.stop(); } catch (e) {}
-                        try { stream.getTracks().forEach(function(t) { t.stop(); }); } catch (e) {}
-                        try { if (audioCtx && audioCtx.state !== 'closed') audioCtx.close(); } catch (e) {}
-                    }
-
-                    recorder.onstop = function() {
-                        URL.revokeObjectURL(url);
-                        var blob = new Blob(chunks, { type: chosenMime || 'video/webm' });
-                        var reader = new FileReader();
-                        reader.onload = function(ev) {
-                            resolve({ dataUrl: ev.target.result, sizeMB: (blob.size / (1024 * 1024)).toFixed(2), trimmed: rawDur > 30 });
-                        };
-                        reader.onerror = function() { reject(new Error('Không thể đọc video sau nén.')); };
-                        reader.readAsDataURL(blob);
-                    };
-
-                    var vw = vid.videoWidth || outW;
-                    var vh = vid.videoHeight || outH;
-                    var targetRatio = outW / outH;
-                    var srcRatio = vw / vh;
-                    var sx = 0, sy = 0, sw = vw, sh = vh;
-                    if (srcRatio > targetRatio) {
-                        sw = vh * targetRatio;
-                        sx = (vw - sw) / 2;
-                    } else {
-                        sh = vw / targetRatio;
-                        sy = (vh - sh) / 2;
-                    }
-
-                    var rafId = null;
-                    function drawLoop() {
-                        if (stopped) return;
-                        ctx.drawImage(vid, sx, sy, sw, sh, 0, 0, outW, outH);
-                        var elapsed = vid.currentTime || 0;
-                        setVideoProgress(15 + (elapsed / maxDur) * 75);
-                        if (elapsed >= maxDur || vid.ended) {
-                            cancelAnimationFrame(rafId);
-                            finishRecord();
-                            return;
-                        }
-                        rafId = requestAnimationFrame(drawLoop);
-                    }
-
-                    recorder.start(250);
-                    vid.currentTime = 0;
-                    vid.play().then(function() {
-                        drawLoop();
-                    }).catch(function() {
-                        finishRecord();
-                    });
-                };
-                vid.onerror = function() {
-                    URL.revokeObjectURL(url);
-                    reject(new Error('Không thể mở file video này.'));
-                };
-            });
-        }
-
-        document.getElementById('video-cover-input').onchange = function(e) {
-            var file = e.target.files[0];
-            if (!file) return;
-            compressImage(file, 540, 0.78, function(dataUrl) {
-                selectedVideoCover = dataUrl;
-                var thumbsEl = document.getElementById('video-cover-thumbs');
-                if (thumbsEl) Array.prototype.forEach.call(thumbsEl.children, function(ch) { ch.classList.remove('active'); });
-                showToast('✅ Đã chọn ảnh bìa video!');
-            });
-            e.target.value = '';
-        };
-
-        document.getElementById('video-input').onchange = function(e) {
-            var file = e.target.files[0];
-            if (!file) return;
-            setPostFeedback('⚙️ Đang cắt 9:16, giới hạn ≤30s và nén ≤5MB...', '');
-            setVideoProgress(12);
-            processVideoTo916Under30s5MB(file).then(function(res) {
-                selectedVideoData = res.dataUrl;
-                selectedVideoUrl = '';
-                selectedVideoIs916 = true;
-                document.getElementById('video-url-input').value = '';
-                renderVideoPreview();
-                generateCoverThumbnailsFromDataUrl(res.dataUrl);
-                setVideoProgress(100);
-                setPostFeedback('✅ Đã xử lý 9:16 (≤30s, ' + res.sizeMB + 'MB)' + (res.trimmed ? ' · đã cắt 30s đầu' : '') + '!', '');
-            }).catch(function(err) {
-                setVideoProgress(0);
-                setPostFeedback('', 'Không thể nén video tự động: ' + (err && err.message ? err.message : 'Thử link YouTube/MP4.'));
-            });
-            e.target.value = '';
-        };
-
-        document.getElementById('video-url-input').addEventListener('input', function(e) {
-            var val = e.target.value.trim();
-            if (val) {
-                selectedVideoData = '';
-                selectedVideoUrl = val;
-            } else {
-                selectedVideoUrl = '';
-            }
-            renderVideoPreview();
-        });
-
-        document.getElementById('video-url-clear-btn').onclick = function() {
-            selectedVideoData = '';
-            selectedVideoUrl = '';
-            document.getElementById('video-url-input').value = '';
-            renderVideoPreview();
-        };
-
         document.getElementById('publish-btn').onclick = function() {
             setPostFeedback('', '');
             if (!currentUser) return;
             var text = document.getElementById('post-text').value.trim();
-            var finalVideo = selectedVideoData || '';
-            var finalVideoUrl = selectedVideoUrl || '';
-            if (!text && !selectedImages.length && !finalVideo && !finalVideoUrl) return setPostFeedback('', 'Hãy nhập nội dung, chọn ảnh hoặc thêm video!');
+            if (!text && !selectedImages.length) return setPostFeedback('', 'Hãy nhập nội dung hoặc chọn ảnh!');
             var privacy = document.getElementById('post-privacy-select').value || 'public';
             var schedVal = document.getElementById('post-schedule-input').value;
             var hideVal = document.getElementById('post-autohide-input').value;
@@ -2659,10 +2097,6 @@
                 text: text, images: selectedImages.slice(), createdAt: Date.now(),
                 privacy: privacy
             };
-            if (finalVideo) postData.video = finalVideo;
-            if (finalVideoUrl) postData.videoUrl = finalVideoUrl;
-            if (selectedVideoCover) postData.videoCover = selectedVideoCover;
-            if (selectedVideoIs916 || finalVideo) postData.videoIs916 = true;
             if (scheduledAt) postData.scheduledAt = scheduledAt;
             if (autoHideAt) postData.autoHideAt = autoHideAt;
             db.ref('posts').push().set(postData).then(function() {
@@ -2671,10 +2105,6 @@
                 document.getElementById('post-schedule-input').value = '';
                 document.getElementById('post-autohide-input').value = '';
                 selectedImages = []; renderPreviewGrid();
-                selectedVideoData = ''; selectedVideoUrl = ''; selectedVideoCover = ''; selectedVideoIs916 = false;
-                document.getElementById('video-url-input').value = '';
-                document.getElementById('video-cover-picker').classList.add('hidden');
-                renderVideoPreview();
                 closeComposerModal();
                 showToast(scheduledAt && scheduledAt > Date.now() ? '⏰ Đã hẹn giờ đăng bài!' : '✅ Đã đăng bài thành công!');
             }).catch(function(e) { setPostFeedback('', 'Lỗi đăng bài: ' + e.message); })
@@ -2750,11 +2180,11 @@
                 container.appendChild(acc);
             } else if (reqOutgoing[targetUid]) {
                 var cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'btn-soft'; cancel.textContent = 'Đã gửi lời mời';
-                cancel.onclick = function() { db.ref('friendRequests/' + targetUid + '/' + currentUser.uid).remove(); };
+                cancel.onclick = function() { toggleFriendRequestOptimistic(targetUid); };
                 container.appendChild(cancel);
             } else {
                 var add = document.createElement('button'); add.type = 'button'; add.className = 'btn-primary'; add.textContent = 'Kết bạn';
-                add.onclick = function() { db.ref('friendRequests/' + targetUid + '/' + currentUser.uid).set({ from: currentUser.uid, createdAt: Date.now() }); };
+                add.onclick = function() { toggleFriendRequestOptimistic(targetUid); };
                 container.appendChild(add);
             }
         }
@@ -2792,82 +2222,43 @@
                 });
             }
 
-            var fgToolbar = document.getElementById('friend-group-toolbar');
-            if (fgToolbar) {
-                fgToolbar.innerHTML = '';
-                var allBtn = document.createElement('button');
-                allBtn.type = 'button';
-                allBtn.className = 'btn-soft' + (activeFriendGroupFilter === 'all' ? ' active' : '');
-                allBtn.textContent = 'Tất cả (' + Object.keys(friendsMap).length + ')';
-                allBtn.onclick = function() { activeFriendGroupFilter = 'all'; renderFriends(); };
-                fgToolbar.appendChild(allBtn);
-
-                var uncatBtn = document.createElement('button');
-                uncatBtn.type = 'button';
-                uncatBtn.className = 'btn-soft' + (activeFriendGroupFilter === '__none__' ? ' active' : '');
-                uncatBtn.textContent = 'Chưa phân nhóm';
-                uncatBtn.onclick = function() { activeFriendGroupFilter = '__none__'; renderFriends(); };
-                fgToolbar.appendChild(uncatBtn);
-
-                friendGroupNames.forEach(function(gName) {
-                    var cnt = Object.keys(friendsMap).filter(function(u) { return friendCategories[u] === gName; }).length;
-                    var b = document.createElement('button');
-                    b.type = 'button';
-                    b.className = 'btn-soft' + (activeFriendGroupFilter === gName ? ' active' : '');
-                    b.textContent = gName + ' (' + cnt + ')';
-                    b.onclick = function() { activeFriendGroupFilter = gName; renderFriends(); };
-                    fgToolbar.appendChild(b);
-                });
-            }
-
+            renderFriendCategoryBar();
             var fKeys = Object.keys(friendsMap).filter(function(uid) {
-                if (activeFriendGroupFilter === 'all') return true;
-                if (activeFriendGroupFilter === '__none__') return !friendCategories[uid];
-                return friendCategories[uid] === activeFriendGroupFilter;
+                if (activeFriendCategory === 'all') return true;
+                if (activeFriendCategory === 'uncategorized') return !friendCategoryMap[uid];
+                return friendCategoryMap[uid] === activeFriendCategory;
             });
             var fBox = document.getElementById('friends-list');
-            fBox.innerHTML = fKeys.length ? '' : '<div class="loading-text">Không có bạn bè trong nhóm này.</div>';
+            fBox.innerHTML = fKeys.length ? '' : '<div class="loading-text">Chưa có bạn bè trong nhóm này.</div>';
             fKeys.forEach(function(uid) {
-                var cat = friendCategories[uid] || '';
-                var built = makeUserRow(uid, cat ? ('Nhóm: ' + cat) : 'Bạn bè · Chưa phân nhóm');
-                if (cat) {
-                    var nameEl = built.row.querySelector('.friend-name-text');
-                    if (nameEl) {
-                        var badge = document.createElement('span');
-                        badge.className = 'friend-group-badge';
-                        badge.textContent = cat;
-                        nameEl.appendChild(badge);
-                    }
-                }
+                var catId = friendCategoryMap[uid];
+                var catName = (catId && friendCategories[catId]) ? friendCategories[catId].name : 'Chưa phân nhóm';
+                var built = makeUserRow(uid, 'Bạn bè · ' + catName);
                 var sel = document.createElement('select');
-                sel.className = 'friend-group-select';
-                sel.title = 'Phân nhóm bạn bè';
-                var optNone = document.createElement('option');
-                optNone.value = '';
-                optNone.textContent = 'Chưa phân nhóm';
-                sel.appendChild(optNone);
-                friendGroupNames.forEach(function(gn) {
-                    var o = document.createElement('option');
-                    o.value = gn;
-                    o.textContent = gn;
-                    if (cat === gn) o.selected = true;
-                    sel.appendChild(o);
+                sel.className = 'friend-cat-select';
+                var defOpt = document.createElement('option'); defOpt.value = ''; defOpt.textContent = 'Phân nhóm...';
+                sel.appendChild(defOpt);
+                Object.keys(friendCategories).forEach(function(cid) {
+                    var opt = document.createElement('option');
+                    opt.value = cid;
+                    opt.textContent = friendCategories[cid].name;
+                    if (catId === cid) opt.selected = true;
+                    sel.appendChild(opt);
                 });
                 sel.onchange = function() {
-                    var chosen = sel.value;
                     if (!currentUser) return;
-                    if (chosen) {
-                        friendCategories[uid] = chosen;
-                        db.ref('friendCategories/' + currentUser.uid + '/' + uid).set(chosen).then(function() {
-                            showToast('Đã chuyển ' + getUserName(uid) + ' vào nhóm "' + chosen + '"');
-                        });
-                    } else {
-                        delete friendCategories[uid];
-                        db.ref('friendCategories/' + currentUser.uid + '/' + uid).remove().then(function() {
-                            showToast('Đã gỡ nhóm của ' + getUserName(uid));
-                        });
-                    }
+                    var chosen = sel.value;
+                    if (chosen) friendCategoryMap[uid] = chosen;
+                    else delete friendCategoryMap[uid];
+                    saveLocalFriendCategories(currentUser.uid);
                     renderFriends();
+                    var ref = db.ref('friendCategoryMap/' + currentUser.uid + '/' + uid);
+                    var req = chosen ? ref.set(chosen) : ref.remove();
+                    req.then(function() {
+                        showToast(chosen ? ('Đã thêm vào nhóm ' + ((friendCategories[chosen] && friendCategories[chosen].name) || '')) : 'Đã bỏ phân nhóm');
+                    }).catch(function(err) {
+                        showToast('Đã lưu tạm trên máy (Rules chặn ghi: ' + (err && err.code ? err.code : 'PERMISSION_DENIED') + ')');
+                    });
                 };
                 built.actions.appendChild(sel);
                 appendFriendButtons(built.actions, uid);
@@ -2885,6 +2276,63 @@
             });
             if (!uBox.innerHTML) uBox.innerHTML = '<div class="loading-text">Không tìm thấy người dùng phù hợp.</div>';
         }
+
+
+        function renderFriendCategoryBar() {
+            var bar = document.getElementById('friend-category-bar');
+            if (!bar) return;
+            bar.innerHTML = '';
+            var makePill = function(key, label) {
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'btn-soft' + (activeFriendCategory === key ? ' active' : '');
+                btn.style.padding = '5px 10px';
+                btn.style.fontSize = '0.78rem';
+                btn.textContent = label;
+                btn.onclick = function() { activeFriendCategory = key; renderFriends(); };
+                bar.appendChild(btn);
+            };
+            makePill('all', 'Tất cả (' + Object.keys(friendsMap).length + ')');
+            makePill('uncategorized', 'Chưa phân nhóm');
+            Object.keys(friendCategories).forEach(function(cid) {
+                var g = friendCategories[cid];
+                if (!g || !g.name) return;
+                var cnt = Object.keys(friendsMap).filter(function(uid) { return friendCategoryMap[uid] === cid; }).length;
+                makePill(cid, g.name + ' (' + cnt + ')');
+            });
+        }
+        function saveLocalFriendCategories(uid) {
+            if (!uid) return;
+            try {
+                localStorage.setItem('senhong_friend_cats_' + uid, JSON.stringify(friendCategories || {}));
+                localStorage.setItem('senhong_friend_cat_map_' + uid, JSON.stringify(friendCategoryMap || {}));
+            } catch (e) {}
+        }
+        function loadLocalFriendCategories(uid) {
+            if (!uid) return;
+            try {
+                var c = JSON.parse(localStorage.getItem('senhong_friend_cats_' + uid) || 'null');
+                var m = JSON.parse(localStorage.getItem('senhong_friend_cat_map_' + uid) || 'null');
+                if (c && typeof c === 'object') friendCategories = Object.assign({}, c, friendCategories);
+                if (m && typeof m === 'object') friendCategoryMap = Object.assign({}, m, friendCategoryMap);
+            } catch (e) {}
+        }
+        document.getElementById('add-category-btn').onclick = function() {
+            if (!currentUser) return;
+            var inp = document.getElementById('new-category-input');
+            var name = inp.value.trim();
+            if (!name) return showToast('Nhập tên nhóm bạn bè trước!');
+            var catId = 'cat_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+            friendCategories[catId] = { name: name, createdAt: Date.now() };
+            saveLocalFriendCategories(currentUser.uid);
+            inp.value = '';
+            renderFriends();
+            db.ref('friendCategories/' + currentUser.uid + '/' + catId).set(friendCategories[catId]).then(function() {
+                showToast('✅ Đã tạo nhóm "' + name + '"');
+            }).catch(function(err) {
+                showToast('Đã tạo nhóm trên máy (Rules chặn ghi: ' + (err && err.code ? err.code : 'PERMISSION_DENIED') + ')');
+            });
+        };
 
         function makeUserRow(uid, subText) {
             var row = document.createElement('div'); row.className = 'friend-row';
@@ -3430,14 +2878,12 @@
             feedFilter = f;
             document.getElementById('filter-all').classList.toggle('active', f === 'all');
             document.getElementById('filter-media').classList.toggle('active', f === 'media');
-            document.getElementById('filter-video').classList.toggle('active', f === 'video');
             document.getElementById('filter-friends').classList.toggle('active', f === 'friends');
             document.getElementById('filter-hidden').classList.toggle('active', f === 'hidden');
             renderAllPosts();
         }
         document.getElementById('filter-all').onclick = function() { setFeedFilter('all'); };
         document.getElementById('filter-media').onclick = function() { setFeedFilter('media'); };
-        document.getElementById('filter-video').onclick = function() { setFeedFilter('video'); };
         document.getElementById('filter-friends').onclick = function() { setFeedFilter('friends'); };
         document.getElementById('filter-hidden').onclick = function() { setFeedFilter('hidden'); };
         document.getElementById('user-search-input').addEventListener('input', function(e) {
@@ -3469,7 +2915,6 @@
                     if (isScheduledFuture && !isOwner) return false;
                 }
                 if (feedFilter === 'media' && !imgs.length) return false;
-                if (feedFilter === 'video' && !post.video && !post.videoUrl) return false;
                 if (feedFilter === 'friends' && !friendsMap[authorId] && authorId !== (currentUser && currentUser.uid)) return false;
                 if (feedQuery && text.indexOf(feedQuery) === -1 && authorName.indexOf(feedQuery) === -1) return false;
                 return true;
@@ -3522,7 +2967,7 @@
                 }
 
                 var card = document.createElement('div');
-                card.id = 'post-' + post.id;
+                card.id = 'post-' + post.id; card.setAttribute('data-post-id', post.id);
                 card.className = 'card' + (isFeed ? ' feed-card' : '') + (isFeed && idx === 0 ? ' featured' : '') + (post.hidden ? ' is-hidden-post' : '') + (openPostMenuId === post.id ? ' menu-open' : '');
 
                 var header = document.createElement('div'); header.className = 'post-header';
@@ -3671,115 +3116,13 @@
                     card.appendChild(g);
                 }
 
-                if (post.video || post.videoUrl) {
-                    var vWrap = document.createElement('div');
-                    var is916 = Boolean(post.videoIs916 || post.videoCover);
-                    vWrap.className = 'post-video-wrap' + (is916 ? ' tiktok-916' : '');
-                    var vSrc = post.video || post.videoUrl;
-                    var ytEmbed = getYouTubeEmbedUrl(vSrc);
-                    if (ytEmbed) {
-                        var ifr = document.createElement('iframe');
-                        ifr.src = ytEmbed;
-                        ifr.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-                        ifr.allowFullscreen = true;
-                        vWrap.appendChild(ifr);
-                    } else {
-                        var vid = document.createElement('video');
-                        var playableSrc = (vSrc && vSrc.indexOf('data:') === 0) ? dataUrlToBlobUrl(vSrc) : vSrc;
-                        vid.src = playableSrc;
-                        vid.controls = true;
-                        vid.loop = true;
-                        vid.muted = userMutedPreference;
-                        vid.playsInline = true;
-                        vid.setAttribute('webkit-playsinline', '');
-                        vid.preload = 'auto';
-                        vid.dataset.autoplayVideo = '1';
-                        if (post.videoCover && post.videoCover.indexOf('data:image') === 0) {
-                            vid.poster = post.videoCover;
-                        }
-                        var fallbackShown = false;
-                        vid.onerror = function() {
-                            if (vSrc && vid.src !== vSrc && !fallbackShown) {
-                                fallbackShown = true;
-                                vid.src = vSrc;
-                                vid.load();
-                                return;
-                            }
-                            if (!vWrap.querySelector('.video-err-banner')) {
-                                var errEl = document.createElement('div');
-                                errEl.className = 'video-err-banner';
-                                errEl.style.cssText = 'position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px;background:rgba(255,240,248,0.92);color:#831843;font-size:0.84rem;font-weight:700;text-align:center;z-index:9;';
-                                errEl.innerHTML = '<div>Không phát được video trên trình duyệt này</div>';
-                                if (post.videoUrl) {
-                                    var linkA = document.createElement('a');
-                                    linkA.href = post.videoUrl;
-                                    linkA.target = '_blank';
-                                    linkA.rel = 'noopener noreferrer';
-                                    linkA.className = 'auto-link';
-                                    linkA.textContent = 'Mở video ngoài';
-                                    errEl.appendChild(linkA);
-                                }
-                                vWrap.appendChild(errEl);
-                            }
-                        };
-                        if (is916) {
-                            vid.onclick = function(ev) {
-                                ev.stopPropagation();
-                                if (vid.paused) vid.play().catch(function(){});
-                                else vid.pause();
-                            };
-                            var badge916 = document.createElement('span');
-                            badge916.className = 'video-badge-916';
-                            badge916.textContent = '9:16 · ≤30s';
-                            vWrap.appendChild(badge916);
-
-                            var fsBtn = document.createElement('button');
-                            fsBtn.type = 'button';
-                            fsBtn.className = 'video-fs-btn';
-                            fsBtn.title = 'Toàn màn hình';
-                            fsBtn.textContent = '⛶';
-                            fsBtn.onclick = function(ev) {
-                                ev.stopPropagation();
-                                var isExpanded = vWrap.classList.contains('is-pseudo-fullscreen');
-                                if (isExpanded) {
-                                    vWrap.classList.remove('is-pseudo-fullscreen');
-                                    document.body.style.overflow = '';
-                                    fsBtn.textContent = '⛶';
-                                    return;
-                                }
-                                vWrap.classList.add('is-pseudo-fullscreen');
-                                document.body.style.overflow = 'hidden';
-                                fsBtn.textContent = '✕';
-                                vid.controls = true;
-                                vid.play().catch(function(){});
-                            };
-                            vWrap.appendChild(fsBtn);
-
-                            var soundBtn = document.createElement('button');
-                            soundBtn.type = 'button';
-                            soundBtn.className = 'video-sound-btn';
-                            soundBtn.title = 'Bật/Tắt tiếng';
-                            soundBtn.textContent = vid.muted ? '🔇' : '🔊';
-                            soundBtn.onclick = function(ev) {
-                                ev.stopPropagation();
-                                vid.muted = !vid.muted;
-                                userMutedPreference = vid.muted;
-                                soundBtn.textContent = vid.muted ? '🔇' : '🔊';
-                            };
-                            vWrap.appendChild(soundBtn);
-                        }
-                        vWrap.appendChild(vid);
-                    }
-                    card.appendChild(vWrap);
-                }
-
                 var footer = document.createElement('div'); footer.className = 'post-footer';
                 var likeBtn = document.createElement('button'); likeBtn.type = 'button'; likeBtn.className = 'like-btn' + (isLiked ? ' liked' : '');
                 likeBtn.textContent = (isLiked ? '❤️ ' : '🤍 ') + Object.keys(likes).length;
                 likeBtn.onclick = function() { var ref = db.ref('posts/' + post.id + '/likes/' + currentUser.uid); ref.once('value', function(s) { s.exists() ? ref.remove() : ref.set(true); }); };
                 var cToggle = document.createElement('button'); cToggle.type = 'button'; cToggle.className = 'comment-toggle-btn'; cToggle.textContent = '💬 ' + comments.length;
                 var cBox = document.createElement('div'); cBox.className = 'comments-box';
-                if (!openComments[post.id] && !comments.length) cBox.classList.add('hidden');
+                if (!openComments[post.id]) cBox.classList.add('hidden');
                 cToggle.onclick = function() { if (cBox.classList.contains('hidden')) { openComments[post.id] = true; cBox.classList.remove('hidden'); } else { delete openComments[post.id]; cBox.classList.add('hidden'); } };
                 footer.appendChild(likeBtn); footer.appendChild(cToggle); card.appendChild(footer);
 
@@ -3866,6 +3209,32 @@
                 cSend.onclick = doComment; cInp.onkeydown = function(e) { if (e.key === 'Enter') doComment(); };
                 cForm.appendChild(cInp); cForm.appendChild(cSend); cBox.appendChild(cList); cBox.appendChild(cForm); card.appendChild(cBox);
                 container.appendChild(card);
+            });
+            attachCommentScrollCollapse(container);
+        }
+
+        function attachCommentScrollCollapse(container) {
+            if (!container || typeof IntersectionObserver === 'undefined') return;
+            if (!feedObserver) {
+                feedObserver = new IntersectionObserver(function(entries) {
+                    var changed = false;
+                    entries.forEach(function(entry) {
+                        if (!entry.isIntersecting) {
+                            var pid = entry.target.getAttribute('data-post-id');
+                            if (pid && openComments[pid]) {
+                                delete openComments[pid];
+                                var cb = entry.target.querySelector('.comments-box');
+                                if (cb) cb.classList.add('hidden');
+                                changed = true;
+                            }
+                        }
+                    });
+                    if (changed) activeReplyBox = {};
+                }, { threshold: 0.12 });
+            }
+            var cards = container.querySelectorAll('.card[data-post-id]');
+            cards.forEach(function(el) {
+                feedObserver.observe(el);
             });
         }
 
@@ -3961,16 +3330,24 @@
                 Object.keys(all).forEach(function(targetUid) { if (all[targetUid] && all[targetUid][uid]) reqOutgoing[targetUid] = true; });
                 if (currentTab === 'friends') renderFriends();
             });
+            loadLocalFriendCategories(uid);
             db.ref('friendCategories/' + uid).on('value', function(s) {
-                friendCategories = s.val() || {};
+                var remote = s.val();
+                if (remote && typeof remote === 'object') {
+                    friendCategories = remote;
+                    saveLocalFriendCategories(uid);
+                } else {
+                    loadLocalFriendCategories(uid);
+                }
                 if (currentTab === 'friends') renderFriends();
             });
-            db.ref('friendCategoryNames/' + uid).on('value', function(s) {
-                var saved = s.val();
-                if (Array.isArray(saved) && saved.length) {
-                    friendGroupNames = saved;
+            db.ref('friendCategoryMap/' + uid).on('value', function(s) {
+                var remote = s.val();
+                if (remote && typeof remote === 'object') {
+                    friendCategoryMap = remote;
+                    saveLocalFriendCategories(uid);
                 } else {
-                    friendGroupNames = DEFAULT_FRIEND_GROUPS.slice();
+                    loadLocalFriendCategories(uid);
                 }
                 if (currentTab === 'friends') renderFriends();
             });
@@ -4208,6 +3585,68 @@
             }
         });
 
+        function renderLoveFallback() {
+            var iframe = document.getElementById('love-iframe');
+            var fallback = document.getElementById('love-fallback');
+            var list = document.getElementById('love-profiles-list');
+            if (!fallback || !list) return;
+            if (iframe) iframe.classList.add('hidden');
+            fallback.classList.remove('hidden');
+            var uids = Object.keys(usersMap).filter(function(u) { return currentUser && u !== currentUser.uid; });
+            if (!uids.length) {
+                list.innerHTML = '<div class="loading-text">Chưa có hồ sơ hẹn hò nào khác.</div>';
+                return;
+            }
+            list.innerHTML = '';
+            uids.slice(0, 12).forEach(function(u) {
+                var built = makeUserRow(u, 'Thành viên Senhong · Sẵn sàng kết nối');
+                var loveBtn = document.createElement('button');
+                loveBtn.type = 'button';
+                loveBtn.className = 'btn-primary';
+                loveBtn.textContent = '💗 Thích';
+                loveBtn.onclick = function() {
+                    if (!currentUser) return;
+                    db.ref('loveLikes/' + currentUser.uid + '/' + u).set(Date.now()).catch(function() {});
+                    db.ref('loveLikesIncoming/' + u + '/' + currentUser.uid).set(Date.now()).catch(function() {});
+                    showToast('💗 Đã gửi thích tới ' + getUserName(u));
+                };
+                var chatBtn = document.createElement('button');
+                chatBtn.type = 'button';
+                chatBtn.className = 'btn-soft';
+                chatBtn.textContent = 'Nhắn tin';
+                chatBtn.onclick = function() {
+                    selectedChatUid = u;
+                    chatMode = 'direct';
+                    switchTab('chat');
+                };
+                built.actions.appendChild(loveBtn);
+                built.actions.appendChild(chatBtn);
+                list.appendChild(built.row);
+            });
+        }
+        (function() {
+            var iframe = document.getElementById('love-iframe');
+            if (!iframe) return;
+            var loadedMessage = false;
+            window.addEventListener('message', function(e) {
+                if (e.data && e.data.type === 'SENHONG_LOVE_READY') loadedMessage = true;
+            });
+            iframe.addEventListener('load', function() {
+                try {
+                    var doc = iframe.contentDocument || (iframe.contentWindow && iframe.contentWindow.document);
+                    var txt = (doc && doc.body && doc.body.innerText || '').trim();
+                    if (!txt || /file not found/i.test(txt) || /404/i.test(txt)) {
+                        renderLoveFallback();
+                    }
+                } catch (err) {
+                    setTimeout(function() {
+                        if (!loadedMessage) renderLoveFallback();
+                    }, 1200);
+                }
+            });
+            iframe.addEventListener('error', renderLoveFallback);
+        })();
+
         // ========================
         // LOVE CONNECTION BRIDGE (nhận sự kiện từ love.html)
         // ========================
@@ -4224,50 +3663,6 @@
             }
         });
 
-        document.getElementById('add-friend-group-btn').onclick = function() {
-            if (!currentUser) return;
-            var name = prompt('Nhập tên nhóm bạn bè mới (VD: Lớp 12A, Team Game, Hội Cà Phê...):');
-            if (!name) return;
-            name = name.trim();
-            if (!name) return;
-            if (friendGroupNames.indexOf(name) !== -1) {
-                showToast('Nhóm "' + name + '" đã tồn tại!');
-                return;
-            }
-            friendGroupNames.push(name);
-            db.ref('friendCategoryNames/' + currentUser.uid).set(friendGroupNames).then(function() {
-                showToast('✅ Đã thêm nhóm "' + name + '"!');
-                renderFriends();
-            });
-        };
-
-        function setupVideoAutoplayObserver() {
-            if (typeof IntersectionObserver === 'undefined') return;
-            if (videoAutoplayObserver) videoAutoplayObserver.disconnect();
-            videoAutoplayObserver = new IntersectionObserver(function(entries) {
-                entries.forEach(function(entry) {
-                    var vid = entry.target;
-                    if (!vid || vid.tagName !== 'VIDEO') return;
-                    if (document.fullscreenElement || document.webkitFullscreenElement) return;
-                    if (entry.isIntersecting && entry.intersectionRatio >= 0.6) {
-                        vid.muted = userMutedPreference;
-                        var sBtn = vid.parentElement && vid.parentElement.querySelector('.video-sound-btn');
-                        if (sBtn) sBtn.textContent = vid.muted ? '🔇' : '🔊';
-                        vid.play().catch(function() {});
-                    } else {
-                        vid.pause();
-                    }
-                });
-            }, { threshold: [0, 0.6, 0.85] });
-            document.querySelectorAll('video[data-autoplay-video="1"]').forEach(function(v) {
-                videoAutoplayObserver.observe(v);
-            });
-        }
-        var _origRenderPostsInto = renderPostsInto;
-        renderPostsInto = function(container, list, isFeed) {
-            _origRenderPostsInto(container, list, isFeed);
-            setTimeout(setupVideoAutoplayObserver, 40);
-        };
     </script>
 </body>
 </html>
