@@ -1475,6 +1475,13 @@
         var openComments = {};
         var activeReplyBox = {};
         var openPostMenuId = null;
+        var tabScrollPositions = {
+            feed: 0,
+            profile: 0,
+            friends: 0,
+            chat: 0,
+            love: 0
+        };
         var DEFAULT_GROUP_AVATAR = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ff5ca8"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient></defs><rect width="120" height="120" rx="28" fill="url(#gg)"/><circle cx="44" cy="46" r="14" fill="#fff" fill-opacity="0.92"/><circle cx="76" cy="46" r="14" fill="#fff" fill-opacity="0.92"/><ellipse cx="44" cy="84" rx="20" ry="15" fill="#fff" fill-opacity="0.88"/><ellipse cx="76" cy="84" rx="20" ry="15" fill="#fff" fill-opacity="0.88"/></svg>');
         var chatMode = 'direct'; // 'direct' | 'group'
         var groupsMap = {};
@@ -1630,10 +1637,20 @@
         }
         function markChatAsRead(chatKey) {
             if (!chatKey) return;
-            notifState.lastSeenChatTs[chatKey] = Date.now();
+            notifState.lastSeenChatTs[chatKey] = Math.max(notifState.lastSeenChatTs[chatKey] || 0, Date.now() + 2000);
             notifState.unreadByChat[chatKey] = 0;
             try { localStorage.setItem(getNotifStorageKey('chat_ts'), JSON.stringify(notifState.lastSeenChatTs)); } catch (e) {}
             recalcTotalUnreadMessages();
+        }
+        function markAllChatsAsRead() {
+            var nowTs = Date.now() + 2000;
+            Object.keys(notifState.unreadByChat).forEach(function(k) {
+                notifState.lastSeenChatTs[k] = Math.max(notifState.lastSeenChatTs[k] || 0, nowTs);
+                notifState.unreadByChat[k] = 0;
+            });
+            notifState.unreadMsgCount = 0;
+            try { localStorage.setItem(getNotifStorageKey('chat_ts'), JSON.stringify(notifState.lastSeenChatTs)); } catch (e) {}
+            updateChatBadge();
         }
         function watchFriendMessages(friendUid) {
             if (!currentUser || !friendUid || notifState.msgListenersMap[friendUid]) return;
@@ -1655,7 +1672,7 @@
                     }
                 });
                 if (isViewingThis) {
-                    notifState.lastSeenChatTs[friendUid] = Math.max(lastSeen, Date.now());
+                    notifState.lastSeenChatTs[friendUid] = Math.max(lastSeen, Date.now() + 2000);
                     notifState.unreadByChat[friendUid] = 0;
                     try { localStorage.setItem(getNotifStorageKey('chat_ts'), JSON.stringify(notifState.lastSeenChatTs)); } catch (e) {}
                 } else {
@@ -1684,7 +1701,7 @@
                     }
                 });
                 if (isViewingThis) {
-                    notifState.lastSeenChatTs[key] = Math.max(lastSeen, Date.now());
+                    notifState.lastSeenChatTs[key] = Math.max(lastSeen, Date.now() + 2000);
                     notifState.unreadByChat[key] = 0;
                     try { localStorage.setItem(getNotifStorageKey('chat_ts'), JSON.stringify(notifState.lastSeenChatTs)); } catch (e) {}
                 } else {
@@ -1958,11 +1975,24 @@
             document.getElementById('tab-my-profile').classList.toggle('active', tab === 'profile' && currentUser && viewingUid === currentUser.uid);
         }
 
+        function getTabScrollKey(tab, uid) {
+            if (tab === 'profile') return 'profile_' + (uid || viewingUid || (currentUser && currentUser.uid) || 'me');
+            return tab;
+        }
+
         function switchTab(tab, uid) {
+            // Lưu vị trí cuộn của tab hiện tại trước khi chuyển
+            if (currentTab) {
+                var prevKey = getTabScrollKey(currentTab, viewingUid);
+                tabScrollPositions[prevKey] = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+            }
+            var prevTab = currentTab;
             currentTab = tab;
             openPostMenuId = null;
-            openComments = {};
-            activeReplyBox = {};
+            if (tab !== prevTab) {
+                openComments = {};
+                activeReplyBox = {};
+            }
             if (tab === 'profile') viewingUid = uid || (currentUser && currentUser.uid);
             updateNavActive(tab);
             document.getElementById('view-feed').classList.toggle('hidden', tab !== 'feed');
@@ -1991,6 +2021,14 @@
             }
             
             renderAllPosts();
+
+            // Khôi phục vị trí cuộn của tab đích sau khi render xong
+            var targetKey = getTabScrollKey(tab, viewingUid);
+            var targetY = tabScrollPositions[targetKey] || 0;
+            requestAnimationFrame(function() {
+                window.scrollTo(0, targetY);
+                setTimeout(function() { window.scrollTo(0, targetY); }, 40);
+            });
         }
 
         document.getElementById('tab-feed').onclick = function() { closeSearchPopover(); switchTab('feed'); };
@@ -3289,8 +3327,10 @@
                 } else {
                     notifState.initializedPosts = true;
                     if (currentTab === 'feed') {
-                        notifState.lastSeenFeedTs = Date.now();
+                        notifState.newPostsCount = 0;
+                        notifState.lastSeenFeedTs = Math.max(notifState.lastSeenFeedTs || 0, Date.now() + 2000);
                         try { localStorage.setItem(getNotifStorageKey('feed_ts'), String(notifState.lastSeenFeedTs)); } catch (e) {}
+                        updateFeedBadge();
                     }
                 }
                 renderAllPosts();
