@@ -1269,6 +1269,34 @@
         .menu-row img { width: 46px; height: 46px; object-fit: cover; border-radius: 10px; }
         .menu-row input { width: 20px; height: 20px; accent-color: #e6006f; }
         .menu-row b { padding: 4px 8px; }
+        .lib-bar, .lib-selects { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
+        .lib-selects select { flex: 1; min-width: 0; }
+        .lib-pub { font-size: 0.82rem; font-weight: 700; }
+        #lib-list .menu-row { flex-wrap: wrap; }
+        #lib-list .menu-row > span { flex-basis: 100%; }
+        .lib-tools { display: flex; gap: 6px; margin-left: auto; }
+        .lib-tools button { min-width: 36px; height: 32px; border-radius: 10px; border: 1px solid #eadcfd; background: #fff; color: #48307a; }
+        .post-footer .like-btn, .post-footer .like-btn.liked, .post-footer .comment-toggle-btn { min-width: 0; gap: 6px; padding: 7px 11px; }
+        .carousel-slide, .stk-frame { position: relative; container-type: inline-size; }
+        .stk { position: absolute; transform: translate(-50%,-50%); white-space: nowrap; font-weight: 900; color: #fff; line-height: 1.2; text-shadow: 0 0 4px #000, 0 2px 6px rgba(0,0,0,0.6); pointer-events: none; }
+        .stk-frame { width: 100%; aspect-ratio: 1; overflow: hidden; border-radius: 14px; }
+        .stk-frame img { width: 100%; height: 100%; object-fit: cover; }
+        .stk-frame .stk { pointer-events: auto; cursor: move; }
+        .stk-frame .stk.sel { outline: 2px dashed #ff4fa3; }
+        .ask-box.wide { width: min(360px, 92vw); max-height: 90vh; overflow-y: auto; box-sizing: border-box; }
+        .ask-box.wide input[type=range] { width: 100%; }
+        .ask-box.wide div.stk-frame { display: block; }
+        .ask-box .stat-row { display: flex; justify-content: space-between; margin: 0; padding: 6px 2px; border-bottom: 1px solid #f0e6fd; font-size: 0.86rem; }
+        .ask-box.wide > div:not(.stk-frame) { margin-bottom: 10px; }
+        .ask-box.wide > div:first-of-type:not(.stk-frame) { display: block; }
+
+        #shout-layer { position: absolute; top: 0; left: 0; width: 100%; aspect-ratio: 36 / 19; z-index: 5; pointer-events: none; }
+        #shout { position: absolute; max-width: 80%; width: max-content; text-align: center; font: italic 900 1.25rem/1.3 "Exo 2", sans-serif; cursor: move; user-select: none; -webkit-user-select: none; }
+        #shout:empty { display: none; }
+        .shout-neon { color: #fff; text-shadow: 0 0 6px #ff2d95, 0 0 14px #ff2d95, 0 0 26px #8b5cf6; }
+        .shout-candy { color: #ff2d7a; text-shadow: 2px 0 #fff, -2px 0 #fff, 0 2px #fff, 0 -2px #fff, 0 5px 8px rgba(0,0,0,0.35); }
+        .shout-bubble { color: #2a1247; background: #fff; padding: 6px 14px; border-radius: 18px 18px 18px 4px; box-shadow: 0 6px 16px rgba(0,0,0,0.3); }
+        .shout-gold { color: #ffd766; text-shadow: 0 1px #8a5a00, 0 2px #6b4500, 0 5px 10px rgba(0,0,0,0.6); }
     </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,900&display=swap" rel="stylesheet">
@@ -1439,8 +1467,8 @@
 </div>
 <div id="view-feed">
             <div class="feed-toolbar">
-                <button type="button" class="btn-soft active" id="filter-all">Tất cả</button>
-                <button type="button" class="btn-soft" id="filter-media">Có ảnh</button>
+                <button type="button" class="btn-soft active" id="filter-all">Nổi bật</button>
+                <button type="button" class="btn-soft" id="filter-media">Mới nhất</button>
                 <button type="button" class="btn-soft" id="filter-friends">Bạn bè</button>
                 <button type="button" class="btn-soft" id="filter-hidden">Đã ẩn</button>
             </div>
@@ -1452,6 +1480,7 @@
             <div id="profile-bg" class="hidden"></div>
             <div class="card profile-wrap">
                 <button type="button" id="profile-menu-btn" class="hidden" aria-label="Mở menu"><span></span></button>
+                <div id="shout-layer"><span id="shout"></span></div>
                 <div id="full-bg" class="hidden"><canvas id="full-canvas" width="720" height="900"></canvas><div id="full-dim"></div></div>
                 <div class="cover-box"><img id="profile-cover" class="cover-img hidden" src="" alt="cover"><button type="button" class="music-btn cover-cd hidden" id="cover-cd" data-music-id=""><span class="cd"></span></button></div>
                 <div class="profile-body">
@@ -1500,6 +1529,13 @@
                             <button type="button" class="btn-soft" id="panel-remove-btn">Gỡ nền thông tin</button>
                         </div>
                         <label class="x-range">Độ phủ mờ nền thông tin <b id="panel-dim-val"></b><input type="range" id="panel-dim-input" min="0" max="80" step="5"></label>
+                        <fieldset class="x-full"><legend>💥 Câu cảm thán trên ảnh bìa</legend>
+                            <input type="text" id="shout-text" class="x-field" maxlength="60" placeholder="Wow, yêu đời quá!">
+                            <select id="shout-style" class="x-field" aria-label="Phong cách chữ"><option value="neon">Neon</option><option value="candy">Kẹo ngọt</option><option value="bubble">Bong bóng thoại</option><option value="gold">Ánh kim</option></select>
+                            <label class="x-range">Xoay<input type="range" id="shout-rot" min="-45" max="45"></label>
+                            <label class="x-range">Phóng to<input type="range" id="shout-zoom" min="0.6" max="2.4" step="0.1"></label>
+                            <small>Kéo câu chữ trên ảnh bìa để đổi vị trí, xong bấm "Lưu hồ sơ".</small>
+                        </fieldset>
                         <fieldset class="x-full"><legend>🌌 Ảnh nền toàn vùng (tối đa 20)</legend>
                             <div class="edit-row">
                                 <label class="file-label">Chọn ảnh <input type="file" id="full-input" accept="image/*" multiple class="hidden"></label>
@@ -3380,6 +3416,7 @@
         }
         function saveExtras(updates) {
             updates.nickname = el('edit-nick-input').value.trim() || null;
+            if (shoutDraft) updates.shout = shoutDraft.t.trim() ? shoutDraft : null;
             if (panelDim != null) updates.panelDim = panelDim;
             if (fullSet) { updates.fullDim = fullSet.dim; updates.fullOpacity = fullSet.opacity; updates.fullFx = fullSet.fx; updates.fullSpeed = fullSet.speed; }
             if (!fullDraft) return Promise.resolve();
@@ -3388,7 +3425,7 @@
             if (list.length) fullCache[currentUser.uid + ':' + updates.fullVer] = Promise.resolve(list);
             return list.length ? ref.set({ authorId: currentUser.uid, data: JSON.stringify(list) }) : ref.remove();
         }
-        function resetExtras() { fullDraft = null; fullSet = null; panelDim = null; fullKey = ''; renderFullStrip(); }
+        function resetExtras() { shoutDraft = null; fullDraft = null; fullSet = null; panelDim = null; fullKey = ''; renderFullStrip(); }
         el('id-toggle').onclick = function() {
             var open = document.querySelector('.profile-body').classList.toggle('info-open');
             this.setAttribute('aria-expanded', String(open));
@@ -3409,7 +3446,7 @@
         function prefs() {
             var p = {};
             try { p = JSON.parse(localStorage.getItem('sh_prefs_' + (currentUser && currentUser.uid)) || '{}'); } catch (e) {}
-            return { slide: p.slide !== false, featured: p.featured !== false };
+            return { slide: p.slide !== false, sound: p.sound !== false };
         }
         function setPref(k, v) {
             var p = prefs(); p[k] = v;
@@ -3502,7 +3539,7 @@
             }
             if (tab === 'settings') {
                 var p = prefs();
-                [['slide', 'Tự động vuốt ảnh bài đăng', p.slide], ['featured', 'Ưu tiên bài nổi bật trên trang chủ', p.featured]].forEach(function(o) {
+                [['slide', 'Tự động vuốt ảnh bài đăng', p.slide], ['sound', 'Âm thanh thông báo và tin nhắn', p.sound]].forEach(function(o) {
                     var l = document.createElement('label'); l.className = 'menu-row';
                     var t = document.createElement('span'); t.textContent = o[1];
                     var c = document.createElement('input'); c.type = 'checkbox'; c.checked = o[2];
@@ -3510,37 +3547,15 @@
                     l.appendChild(t); l.appendChild(c); body.appendChild(l);
                 });
                 row('Sửa hồ sơ', '', null, function() { closeMenu(); if (document.getElementById('edit-profile-box').classList.contains('hidden')) document.querySelector('.profile-body').classList.add('info-open'), editProfileFromMenu(); });
+                accounts().filter(function(x) { return x !== currentUser.email; }).forEach(function(email) { row('🔁 Chuyển sang ' + email, '', null, function() { switchAccount(email); }); });
+                row('➕ Thêm tài khoản khác', '', null, function() { switchAccount(''); });
                 row('Xoá lịch sử đã xem', '', null, function() {
                     askConfirm('Xoá toàn bộ lịch sử bài viết đã xem?', function() { try { localStorage.removeItem(viewedKey()); } catch (e) {} showToast('Đã xoá lịch sử.'); });
                 });
                 row('Đăng xuất', '', null, function() { closeMenu(); logoutBtn.onclick(); });
                 return;
             }
-            if (tab === 'music') {
-                var saved = (usersMap[currentUser.uid] || {}).savedMusic || {};
-                var ids = Object.keys(saved);
-                if (!ids.length) return empty('Chưa lưu bài nhạc nào. Bấm ⋮ trên bài đăng có nhạc rồi chọn "Lưu nhạc".');
-                ids.forEach(function(id) {
-                    var wrap = row((menuPlaying === id ? '⏸ ' : '▶ ') + saved[id], '', null, function() {
-                        if (menuPlaying === id) { stopMenuAudio(); return renderMenu('music'); }
-                        menuPlaying = id; renderMenu('music');
-                        db.ref('postMusic/' + id).once('value').then(function(s) {
-                            if (menuPlaying !== id) return;
-                            menuAudio.src = s.val().data; return menuAudio.play();
-                        }).catch(function() { stopMenuAudio(); renderMenu('music'); showToast('Không phát được bài nhạc này.'); });
-                    });
-                    var x = document.createElement('b'); x.textContent = '✕'; x.setAttribute('aria-label', 'Bỏ lưu');
-                    x.onclick = function(e) {
-                        e.stopPropagation();
-                        askConfirm('Bỏ lưu bài nhạc này?', function() {
-                            if (menuPlaying === id) stopMenuAudio();
-                            db.ref('users/' + currentUser.uid + '/savedMusic/' + id).remove().then(function() { setTimeout(function() { renderMenu('music'); }, 100); });
-                        });
-                    };
-                    wrap.appendChild(x);
-                });
-                return;
-            }
+            if (tab === 'music') return renderMusic(body, currentUser.uid);
             var order = viewedList();
             var list = postsList.filter(function(p) {
                 if (!canSee(p)) return false;
@@ -3565,6 +3580,339 @@
         document.querySelectorAll('#menu-tabs button').forEach(function(b) {
             b.onclick = function() { stopMenuAudio(); renderMenu(b.getAttribute('data-tab')); };
         });
+
+                // ====== Kho nhạc, chuyển tài khoản, âm thanh ======
+        var libOwner = null, libQuery = '', libGroup = '', libSort = 'added';
+        function h(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+        function libItems(uid) {
+            var m = (usersMap[uid] || {}).savedMusic || {};
+            return Object.keys(m).map(function(id) {
+                var v = typeof m[id] === 'string' ? { name: m[id] } : m[id];
+                return { id: id, name: v.name || 'Nhạc nền', group: v.group || '', added: v.added || 0, dur: v.dur || 0, size: v.size || 0 };
+            });
+        }
+        function libRef(id) { return db.ref('users/' + currentUser.uid + '/savedMusic/' + id); }
+        function fmtDur(s) { return s ? Math.floor(s / 60) + ':' + ('0' + Math.round(s % 60) % 60).slice(-2) : '--:--'; }
+        function fmtSize(b) { return b ? (b / 1048576).toFixed(1) + ' MB' : '? MB'; }
+        function shareLib(id) {
+            var link = location.href.split('#')[0] + '#music-' + libOwner + (id ? '~' + id : '');
+            if (navigator.share) return navigator.share({ title: 'Kho nhạc Senhong', url: link }).catch(function() {});
+            copyText(link).then(function() { showToast('Đã sao chép link.'); });
+        }
+        function playLib(item) {
+            if (menuPlaying === item.id) { stopMenuAudio(); return drawLib(); }
+            menuPlaying = item.id; drawLib();
+            db.ref('postMusic/' + item.id).once('value').then(function(s) {
+                if (menuPlaying !== item.id) return;
+                var data = s.val().data;
+                menuAudio.onloadedmetadata = function() {
+                    // Bài lưu từ trước chưa có độ dài, dung lượng: bổ sung khi phát
+                    if (libOwner === currentUser.uid && !item.dur && isFinite(menuAudio.duration))
+                        libRef(item.id).set({ name: item.name, group: item.group, added: item.added || Date.now(), dur: menuAudio.duration, size: Math.round(data.length * 0.75) });
+                };
+                menuAudio.src = data; return menuAudio.play();
+            }).catch(function() { stopMenuAudio(); drawLib(); showToast('Không phát được bài này.'); });
+        }
+        function uploadLib(file) {
+            if (file.size > MAX_MUSIC_BYTES) return showToast('File nhạc quá 4 MB.');
+            var reader = new FileReader();
+            reader.onload = function() {
+                var probe = new Audio(), key = db.ref('postMusic').push().key, me = currentUser.uid;
+                var save = function() {
+                    var dur = isFinite(probe.duration) ? probe.duration : 0;
+                    probe.onloadedmetadata = probe.onerror = null;
+                    db.ref('postMusic/' + key).set({ authorId: me, data: reader.result }).then(function() {
+                        return libRef(key).set({ name: file.name.replace(/\.[^.]+$/, '').slice(0, 80), group: libGroup, added: Date.now(), dur: dur, size: file.size });
+                    }).then(function() { showToast('Đã tải nhạc lên.'); setTimeout(drawLib, 150); }, function() { showToast('Chưa tải lên được.'); });
+                };
+                probe.onloadedmetadata = probe.onerror = save; probe.src = reader.result;
+            };
+            reader.readAsDataURL(file);
+        }
+        function renderMusic(body, owner, only) {
+            libOwner = owner; libQuery = ''; libGroup = '';
+            var mine = owner === currentUser.uid, u = usersMap[owner] || {};
+            if (!mine && !u.musicPublic) return body.appendChild(h('div', 'loading-text', 'Kho nhạc này đang đóng.'));
+            var bar = h('div', 'lib-bar');
+            if (mine) {
+                var up = h('label', 'file-label', '⬆️ Tải nhạc lên'), input = h('input', 'hidden');
+                input.type = 'file'; input.accept = 'audio/*';
+                input.onchange = function() { if (input.files[0]) uploadLib(input.files[0]); input.value = ''; };
+                up.appendChild(input); bar.appendChild(up);
+                var pub = h('label', 'lib-pub', 'Công khai '), box = h('input'); box.type = 'checkbox'; box.checked = Boolean(u.musicPublic);
+                box.onchange = function() { db.ref('users/' + owner).update({ musicPublic: box.checked }).catch(function() { box.checked = !box.checked; showToast('Chưa đổi được.'); }); };
+                pub.appendChild(box); bar.appendChild(pub);
+            }
+            var share = h('button', 'btn-soft', '🔗 Chia sẻ kho'); share.type = 'button';
+            share.onclick = function() { if (mine && !(usersMap[owner] || {}).musicPublic) return showToast('Bật "Công khai" trước khi chia sẻ.'); shareLib(); };
+            bar.appendChild(share); body.appendChild(bar);
+            var q = h('input', 'x-field'); q.type = 'search'; q.placeholder = 'Tìm tên bài nhạc...';
+            q.oninput = function() { libQuery = q.value.trim().toLowerCase(); drawLib(); };
+            var group = h('select', 'x-field'); group.id = 'lib-group';
+            group.onchange = function() { libGroup = group.value; drawLib(); };
+            var sort = h('select', 'x-field');
+            [['added', 'Mới thêm'], ['name', 'Tên A–Z'], ['dur', 'Độ dài'], ['size', 'Dung lượng']].forEach(function(o) { sort.add(new Option('Sắp xếp: ' + o[1], o[0])); });
+            sort.value = libSort; sort.onchange = function() { libSort = sort.value; drawLib(); };
+            var list = h('div'); list.id = 'lib-list';
+            var row = h('div', 'lib-selects'); row.appendChild(group); row.appendChild(sort);
+            body.appendChild(q); body.appendChild(row); body.appendChild(list);
+            drawLib();
+            if (only) { var item = libItems(owner).filter(function(i) { return i.id === only; })[0]; if (item) { q.value = item.name; libQuery = item.name.toLowerCase(); drawLib(); } }
+        }
+        function drawLib() {
+            var list = document.getElementById('lib-list'), sel = document.getElementById('lib-group');
+            if (!list) return;
+            var mine = libOwner === currentUser.uid, all = libItems(libOwner);
+            var groups = all.map(function(i) { return i.group; }).filter(function(g, i, a) { return g && a.indexOf(g) === i; }).sort();
+            sel.innerHTML = ''; sel.add(new Option('Nhóm: tất cả', ''));
+            groups.forEach(function(g) { sel.add(new Option(g, g)); });
+            if (groups.indexOf(libGroup) === -1) libGroup = '';
+            sel.value = libGroup;
+            var shown = all.filter(function(i) { return (!libGroup || i.group === libGroup) && i.name.toLowerCase().indexOf(libQuery) !== -1; });
+            shown.sort(function(a, b) { return libSort === 'name' ? a.name.localeCompare(b.name, 'vi') : b[libSort] - a[libSort]; });
+            list.innerHTML = '';
+            list.appendChild(h('small', '', shown.length + ' bài · ' + fmtSize(shown.reduce(function(t, i) { return t + i.size; }, 0))));
+            shown.forEach(function(item) {
+                var row = h('div', 'menu-row'), info = h('span', '', item.name), tools = h('div', 'lib-tools');
+                info.appendChild(h('small', '', fmtDur(item.dur) + ' · ' + fmtSize(item.size) + ' · ' + (item.added ? new Date(item.added).toLocaleDateString('vi-VN') : 'chưa rõ ngày') + (item.group ? ' · 📁 ' + item.group : '')));
+                function tool(icon, label, fn) { var b = h('button', '', icon); b.type = 'button'; b.setAttribute('aria-label', label); b.onclick = fn; tools.appendChild(b); }
+                tool(menuPlaying === item.id ? '⏸' : '▶', 'Phát hoặc dừng', function() { playLib(item); });
+                tool('🔗', 'Chia sẻ bài nhạc', function() { if (mine && !(usersMap[libOwner] || {}).musicPublic) return showToast('Bật "Công khai" trước khi chia sẻ.'); shareLib(item.id); });
+                if (mine) {
+                    tool('📁', 'Xếp vào nhóm', function() {
+                        var g = prompt('Tên nhóm (để trống để bỏ nhóm):', item.group);
+                        if (g !== null) libRef(item.id).set({ name: item.name, group: g.trim().slice(0, 30), added: item.added, dur: item.dur, size: item.size }).then(function() { setTimeout(drawLib, 150); });
+                    });
+                    tool('✕', 'Bỏ khỏi kho', function() {
+                        askConfirm('Bỏ "' + item.name + '" khỏi kho nhạc?', function() {
+                            if (menuPlaying === item.id) stopMenuAudio();
+                            libRef(item.id).remove().then(function() { setTimeout(drawLib, 150); });
+                        });
+                    });
+                }
+                row.appendChild(info); row.appendChild(tools); list.appendChild(row);
+            });
+        }
+        // Mở link kho nhạc / bài nhạc sau khi đã đăng nhập và tải xong dữ liệu
+        var libLink = location.hash.match(/^#music-([^~]+)(?:~(.+))?$/);
+        var libTimer = libLink && setInterval(function() {
+            if (!currentUser || !usersMap[libLink[1]]) return;
+            clearInterval(libTimer);
+            document.getElementById('menu-sheet').classList.remove('hidden');
+            var body = document.getElementById('menu-body'); body.innerHTML = '';
+            renderMusic(body, libLink[1], libLink[2]);
+        }, 500);
+
+        // ---- Chuyển tài khoản: chỉ nhớ email, không lưu mật khẩu ----
+        function accounts() { try { return JSON.parse(localStorage.getItem('sh_accounts') || '[]'); } catch (e) { return []; } }
+        function switchAccount(email) {
+            closeMenu();
+            auth.signOut().then(function() { document.getElementById('email-input').value = email; });
+        }
+
+        // ---- Âm thanh ----
+        var audioCtx = null, lastMsg = 0, lastNote = 0, soundFrom = 0;
+        document.addEventListener('click', function() {
+            var C = window.AudioContext || window.webkitAudioContext;
+            if (C && !audioCtx) audioCtx = new C();
+            if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        }, true);
+        function chime(notes) {
+            if (!audioCtx || !prefs().sound) return;
+            notes.forEach(function(f, i) {
+                var o = audioCtx.createOscillator(), g = audioCtx.createGain(), t = audioCtx.currentTime + i * 0.09;
+                o.type = 'triangle'; o.frequency.setValueAtTime(f, t);
+                g.gain.setValueAtTime(0.001, t); g.gain.exponentialRampToValueAtTime(0.18, t + 0.015); g.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+                o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t + 0.3);
+            });
+        }
+        setInterval(function() {
+            if (!currentUser) { soundFrom = 0; return; }
+            var list = accounts();
+            if (currentUser.email && list[0] !== currentUser.email) {
+                list = [currentUser.email].concat(list.filter(function(x) { return x !== currentUser.email; })).slice(0, 5);
+                try { localStorage.setItem('sh_accounts', JSON.stringify(list)); } catch (e) {}
+            }
+            var msg = notifState.unreadMsgCount || 0, note = 0;
+            Object.keys(notifState).forEach(function(k) { if (/count/i.test(k) && k !== 'unreadMsgCount' && typeof notifState[k] === 'number') note += notifState[k]; });
+            if (!soundFrom) soundFrom = Date.now() + 8000; // bỏ qua số cũ lúc vừa tải trang
+            if (Date.now() > soundFrom) {
+                if (msg > lastMsg) chime([880, 1318, 1760]);
+                else if (note > lastNote) chime([1046, 784, 1568]);
+            }
+            lastMsg = msg; lastNote = note;
+        }, 1000);
+
+                // ====== Thống kê lượt xem, sticker/chữ trên ảnh, câu cảm thán ======
+        var STAT_KEYS = ['views', 'viewMs', 'plays', 'playMs', 'reads', 'readMs', 'downloads'];
+        var statCache = {}, pending = {}, watching = null, dwell = 0, played = false, readDone = false;
+        function addStat(id, key, n) { var p = pending[id] = pending[id] || {}; p[key] = (p[key] || 0) + n; }
+        // Mỗi người xem một mục riêng, lưu ngoài "posts" để bảng tin không bị vẽ lại
+        function flushStats() {
+            if (!currentUser) return;
+            Object.keys(pending).forEach(function(id) {
+                var add = pending[id], me = currentUser.uid; delete pending[id];
+                db.ref('postMusic/stat_' + id + '_' + me).transaction(function(cur) {
+                    var d = cur ? JSON.parse(cur.data) : {};
+                    STAT_KEYS.forEach(function(k) { d[k] = (d[k] || 0) + (add[k] || 0); });
+                    return { authorId: me, data: JSON.stringify(d) };
+                }).then(function() { delete statCache[id]; }, function() {});
+            });
+        }
+        function loadStats(id) {
+            statCache[id] = statCache[id] || Promise.all(Object.keys(usersMap).map(function(uid) {
+                return db.ref('postMusic/stat_' + id + '_' + uid).once('value').then(function(s) {
+                    var v = s.val(); return v ? { uid: uid, d: JSON.parse(v.data) } : null;
+                }, function() { return null; });
+            })).then(function(rows) {
+                var sum = { male: 0, female: 0, other: 0, people: 0 };
+                STAT_KEYS.forEach(function(k) { sum[k] = 0; });
+                rows.filter(Boolean).forEach(function(r) {
+                    STAT_KEYS.forEach(function(k) { sum[k] += r.d[k] || 0; });
+                    var g = (usersMap[r.uid] || {}).gender; sum[g === 'male' || g === 'female' ? g : 'other']++; sum.people++;
+                });
+                return sum;
+            });
+            return statCache[id];
+        }
+        function paintViews(id) {
+            loadStats(id).then(function(s) {
+                document.querySelectorAll('.card[data-post-id="' + id + '"] .eye-btn span').forEach(function(e) { e.textContent = s.views; });
+            });
+        }
+        setInterval(function() {
+            if (!currentUser) return;
+            var mid = window.innerHeight / 2, card = null;
+            if (!document.hidden && !document.querySelector('.modal-backdrop:not(.hidden)')) {
+                document.querySelectorAll('.card[data-post-id]').forEach(function(c) {
+                    var r = c.getBoundingClientRect();
+                    if (r.height && r.top < mid && r.bottom > mid) card = c;
+                });
+            }
+            var id = card && card.getAttribute('data-post-id');
+            if (id !== watching) { flushStats(); watching = id; dwell = 0; played = false; readDone = false; if (id) paintViews(id); }
+            if (!id) return;
+            dwell++;
+            if (dwell === 2) { addStat(id, 'views', 1); addStat(id, 'viewMs', 1000); }
+            addStat(id, 'viewMs', dwell > 1 ? 1000 : 0);
+            if (!bgm.paused && loadedMusic === id) { if (!played) { played = true; addStat(id, 'plays', 1); } addStat(id, 'playMs', 1000); }
+            var text = card.querySelector('.post-content, .post-title'), r = text && text.getBoundingClientRect();
+            if (r && r.top < window.innerHeight && r.bottom > 0 && dwell >= 3) {
+                if (!readDone) { readDone = true; addStat(id, 'reads', 1); addStat(id, 'readMs', 3000); } else addStat(id, 'readMs', 1000);
+            }
+            if (dwell % 20 === 0) flushStats();
+        }, 1000);
+        document.addEventListener('visibilitychange', function() { if (document.hidden) flushStats(); });
+
+        function sheet(title) {
+            var back = h('div', 'modal-backdrop ask-back'), box = h('div', 'ask-box wide'), x = h('button', 'btn-soft', '✕ Đóng');
+            x.type = 'button'; x.onclick = function() { back.remove(); };
+            box.appendChild(h('p', '', title)); back.appendChild(box); document.body.appendChild(back);
+            return { back: back, box: box, close: x };
+        }
+        function showStats(id) {
+            flushStats(); delete statCache[id];
+            var m = sheet('📊 Thống kê bài viết'), body = h('div', '', 'Đang tải...');
+            m.box.appendChild(body); m.box.appendChild(m.close);
+            setTimeout(function() {
+                loadStats(id).then(function(s) {
+                    var time = function(ms) { var t = Math.round(ms / 1000); return t < 60 ? t + ' giây' : Math.floor(t / 60) + ' phút ' + (t % 60) + ' giây'; };
+                    var pct = function(n) { return s.people ? Math.round(n / s.people * 100) + '%' : '0%'; };
+                    body.textContent = '';
+                    [['Lượt xem', s.views], ['Thời lượng xem', time(s.viewMs)], ['Lượt phát nhạc', s.plays], ['Thời lượng phát nhạc', time(s.playMs)],
+                     ['Lượt đọc bài', s.reads], ['Thời lượng đọc', time(s.readMs)], ['Lượt tải ảnh', s.downloads],
+                     ['Người xem', s.people], ['♂ Nam', pct(s.male)], ['♀ Nữ', pct(s.female)], ['Khác / chưa chọn', pct(s.other)]].forEach(function(row) {
+                        var line = h('div', 'stat-row', row[0]); line.appendChild(h('b', '', String(row[1]))); body.appendChild(line);
+                    });
+                });
+            }, 600);
+        }
+        function downloadImage(post) {
+            var imgs = Array.isArray(post.images) ? post.images : [post.image], a = h('a');
+            a.href = imgs[(slideIndex[post.id] || 0) % imgs.length]; a.download = 'senhong-' + post.id + '.jpg';
+            document.body.appendChild(a); a.click(); a.remove();
+            addStat(post.id, 'downloads', 1); flushStats();
+        }
+
+        function paintStickers(slide, post, i) {
+            slide.querySelectorAll('.stk').forEach(function(e) { e.remove(); });
+            (post.stickers || []).forEach(function(k) {
+                if (k.i !== i) return;
+                var e = h('span', 'stk', k.t); e.style.left = k.x + '%'; e.style.top = k.y + '%'; e.style.fontSize = k.s + 'cqw';
+                slide.appendChild(e);
+            });
+        }
+        // Kéo một phần tử trong khung, trả về vị trí theo phần trăm
+        function draggable(e, frame, onMove) {
+            e.style.touchAction = 'none';
+            e.onpointerdown = function(ev) { ev.preventDefault(); e.setPointerCapture(ev.pointerId); e.dragging = true; };
+            e.onpointerup = e.onpointercancel = function() { e.dragging = false; };
+            e.onpointermove = function(ev) {
+                if (!e.dragging) return;
+                var r = frame.getBoundingClientRect(), c = function(v) { return Math.round(Math.max(4, Math.min(96, v)) * 10) / 10; };
+                onMove(c((ev.clientX - r.left) / r.width * 100), c((ev.clientY - r.top) / r.height * 100));
+            };
+        }
+        function editStickers(post) {
+            var imgs = Array.isArray(post.images) ? post.images : [post.image];
+            var list = (post.stickers || []).map(function(k) { return Object.assign({}, k); }), i = 0, sel = null;
+            var m = sheet('Sticker / chữ trên ảnh'), frame = h('div', 'stk-frame'), img = h('img');
+            var input = h('input', 'x-field'); input.placeholder = 'Nhập chữ hoặc emoji 😍✨'; input.maxLength = 40;
+            var size = h('input'); size.type = 'range'; size.min = 4; size.max = 30; size.value = 9;
+            function draw() {
+                frame.textContent = ''; img.src = imgs[i]; img.style.objectPosition = objectPos((post.crops || [])[i]); frame.appendChild(img);
+                list.forEach(function(k) {
+                    if (k.i !== i) return;
+                    var e = h('span', 'stk' + (k === sel ? ' sel' : ''), k.t); e.style.left = k.x + '%'; e.style.top = k.y + '%'; e.style.fontSize = k.s + 'cqw';
+                    draggable(e, frame, function(x, y) { k.x = x; k.y = y; e.style.left = x + '%'; e.style.top = y + '%'; });
+                    e.addEventListener('pointerdown', function() {
+                        sel = k; size.value = k.s;
+                        frame.querySelectorAll('.stk').forEach(function(o) { o.classList.toggle('sel', o === e); });
+                    });
+                    frame.appendChild(e);
+                });
+            }
+            size.oninput = function() { if (sel) { sel.s = +size.value; draw(); } };
+            function btn(text, cls, fn, parent) { var b = h('button', cls, text); b.type = 'button'; b.onclick = fn; parent.appendChild(b); }
+            var tools = h('div');
+            btn('➕ Thêm', 'btn-soft', function() {
+                var t = input.value.trim(); if (!t || list.length >= 20) return;
+                sel = { i: i, t: t, x: 50, y: 50, s: +size.value }; list.push(sel); input.value = ''; draw();
+            }, tools);
+            btn('🗑 Xoá', 'btn-soft', function() { list = list.filter(function(k) { return k !== sel; }); sel = null; draw(); }, tools);
+            if (imgs.length > 1) btn('Ảnh kế ›', 'btn-soft', function() { i = (i + 1) % imgs.length; sel = null; draw(); }, tools);
+            [frame, input, size, tools].forEach(function(e) { m.box.appendChild(e); });
+            var end = h('div'); end.appendChild(m.close);
+            btn('Lưu', 'btn-primary', function() {
+                db.ref('posts/' + post.id).update({ stickers: list }).then(function() { m.back.remove(); showToast('Đã lưu.'); }, function() { showToast('Chưa lưu được.'); });
+            }, end);
+            m.box.appendChild(end); draw();
+        }
+
+        var shoutDraft = null; // null = chưa sửa
+        function paintShout(uid, u) {
+            var mine = uid === currentUser.uid, k = (mine && shoutDraft) || u.shout || {}, e = el('shout');
+            e.textContent = k.t || ''; e.className = 'shout-' + (k.style || 'neon');
+            e.style.left = (k.x || 50) + '%'; e.style.top = (k.y || 35) + '%';
+            e.style.transform = 'translate(-50%,-50%) rotate(' + (k.r || 0) + 'deg) scale(' + (k.z || 1) + ')';
+            var editing = mine && !el('edit-profile-box').classList.contains('hidden');
+            e.style.pointerEvents = editing ? 'auto' : 'none';
+        }
+        function changeShout(change) {
+            var u = usersMap[currentUser.uid] || {};
+            shoutDraft = Object.assign({ t: '', style: 'neon', x: 50, y: 35, r: 0, z: 1 }, u.shout, shoutDraft, change);
+            paintShout(currentUser.uid, u);
+        }
+        function fillShout(u) {
+            var k = shoutDraft || u.shout || {};
+            el('shout-text').value = k.t || ''; el('shout-style').value = k.style || 'neon';
+            el('shout-rot').value = k.r || 0; el('shout-zoom').value = k.z || 1;
+        }
+        el('shout-text').oninput = function() { changeShout({ t: this.value }); };
+        el('shout-style').onchange = function() { changeShout({ style: this.value }); };
+        el('shout-rot').oninput = function() { changeShout({ r: +this.value }); };
+        el('shout-zoom').oninput = function() { changeShout({ z: +this.value }); };
+        draggable(el('shout'), el('shout-layer'), function(x, y) { changeShout({ x: x, y: y }); });
 
         // ====== Hiệu ứng chuyển ảnh bìa ======
         var coverFxRun = 0, coverFxNo = 0;
@@ -3733,7 +4081,7 @@
             gEl.textContent = genders[u.gender] || '';
             gEl.className = 'gender-chip ' + (genders[u.gender] ? u.gender : 'hidden');
             document.getElementById('profile-handle').textContent = userHandle(uid);
-            pageBg.paint(uid, u); panelBg.paint(uid, u); paintPanel(); paintExtras(uid, u);
+            pageBg.paint(uid, u); panelBg.paint(uid, u); paintPanel(); paintExtras(uid, u); paintShout(uid, u);
             var bioBox = document.getElementById('bio-toggle');
             if (bioBox.getAttribute('data-uid') !== uid) { bioBox.setAttribute('data-uid', uid); bioBox.open = false; }
             var bioEl = document.getElementById('profile-bio'); var bioStr = (u.bio && u.bio.trim()) ? u.bio.trim() : ''; if (bioStr) renderTextWithLinks(bioEl, bioStr); else bioEl.textContent = 'Chưa có lời giới thiệu bản thân.';
@@ -3749,7 +4097,7 @@
                     document.getElementById('edit-name-input').value = getUserName(uid, currentUser.email);
                     document.getElementById('edit-bio-input').value = u.bio || '';
                     document.getElementById('edit-gender-input').value = u.gender || '';
-                    fillExtras(u);
+                    fillExtras(u); fillShout(u); paintShout(currentUser.uid, u);
                     document.getElementById('profile-msg').textContent = '';
                 };
                 var logoutBtn = document.createElement('button'); logoutBtn.type = 'button'; logoutBtn.className = 'btn-danger'; logoutBtn.textContent = 'Đăng xuất';
@@ -4475,6 +4823,7 @@
         });
         function setFeedFilter(f) {
             feedFilter = f;
+            if (f === 'all') postScore = {};
             document.getElementById('filter-all').classList.toggle('active', f === 'all');
             document.getElementById('filter-media').classList.toggle('active', f === 'media');
             document.getElementById('filter-friends').classList.toggle('active', f === 'friends');
@@ -4518,13 +4867,13 @@
                     if (isHidden) return false;
                     if (isScheduledFuture && !isOwner) return false;
                 }
-                if (feedFilter === 'media' && !imgs.length) return false;
+                
                 if (tagFilter && text.indexOf(tagFilter) === -1) return false;
                 if (feedFilter === 'friends' && !friendsMap[authorId] && authorId !== (currentUser && currentUser.uid)) return false;
                 if (feedQuery && text.indexOf(feedQuery) === -1 && authorName.indexOf(feedQuery) === -1) return false;
                 return true;
             });
-            if (prefs().featured && feedFilter !== 'hidden') filteredFeed.sort(function(a, b) { return featuredScore(b) - featuredScore(a); });
+            if (feedFilter === 'all') filteredFeed.sort(function(a, b) { return featuredScore(b) - featuredScore(a); });
             renderPostsInto(document.getElementById('feed-container'), filteredFeed, true);
             if (currentTab === 'profile') {
                 var uid = viewingUid || currentUser.uid;
@@ -4640,13 +4989,22 @@
                     shareItem.textContent = '🔗 Chia sẻ link bài viết';
                     shareItem.onclick = function() { openPostMenuId = null; sharePost(post); renderAllPosts(); };
                     dropdown.appendChild(shareItem);
+                    var extra = function(text, fn) {
+                        var b = document.createElement('button'); b.type = 'button'; b.className = shareItem.className; b.textContent = text;
+                        b.onclick = function() { openPostMenuId = null; renderAllPosts(); fn(post); };
+                        dropdown.appendChild(b);
+                    };
+                    if (post.image || (post.images && post.images.length)) {
+                        extra('⬇️ Tải ảnh', downloadImage);
+                        if (isOwner) extra('✨ Sticker / chữ', editStickers);
+                    }
                     if (post.hasMusic && currentUser) {
                         var saveMusic = document.createElement('button'); saveMusic.type = 'button'; saveMusic.className = shareItem.className;
                         saveMusic.textContent = '💾 Lưu nhạc';
                         saveMusic.onclick = function() {
                             openPostMenuId = null;
                             db.ref('users/' + currentUser.uid + '/savedMusic/' + (post.musicSource || post.id))
-                                .set((post.musicName || 'Nhạc nền') + ' · @' + getUserName(post.authorId, post.authorEmail))
+                                .set({ name: (post.musicName || 'Nhạc nền') + ' · @' + getUserName(post.authorId, post.authorEmail), added: Date.now() })
                                 .then(function() { showToast('Đã lưu vào kho nhạc.'); }, function() { showToast('Chưa lưu được nhạc.'); });
                             renderAllPosts();
                         };
@@ -4761,7 +5119,12 @@
                 shareBtn.innerHTML = ICONS.share + '<span>' + Object.keys(post.shares || {}).length + '</span>';
                 shareBtn.setAttribute('aria-label', 'Chia sẻ bài viết');
                 shareBtn.onclick = function() { sharePost(post); };
-                footer.appendChild(likeBtn); footer.appendChild(cToggle); footer.appendChild(shareBtn); card.appendChild(footer);
+                footer.appendChild(likeBtn); footer.appendChild(cToggle); footer.appendChild(shareBtn);
+                var eyeBtn = document.createElement('button'); eyeBtn.type = 'button'; eyeBtn.className = 'comment-toggle-btn eye-btn';
+                eyeBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.500 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>·</span>';
+                eyeBtn.setAttribute('aria-label', 'Thống kê lượt xem'); eyeBtn.onclick = function() { showStats(post.id); };
+                if (statCache[post.id]) statCache[post.id].then(function(v) { eyeBtn.querySelector('span').textContent = v.views; });
+                footer.appendChild(eyeBtn); card.appendChild(footer);
 
                 var cList = document.createElement('div'); cList.className = 'comment-list';
                 comments.forEach(function(c) {
@@ -4975,6 +5338,7 @@
                 slide.dataset.i = i;
                 im.src = imgs[i]; im.alt = 'Ảnh ' + (i + 1) + '/' + n;
                 im.style.objectPosition = objectPos(crops[i]);
+                paintStickers(slide, post, i);
             }
             function makeSlide(i) {
                 var slide = document.createElement('div'); slide.className = 'carousel-slide';
