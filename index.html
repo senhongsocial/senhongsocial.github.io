@@ -1234,6 +1234,41 @@
         .x-full { min-width: 0; margin: 8px 0; padding: 10px; border: 1px solid var(--border-color); border-radius: 14px; }
         .x-full legend { font-weight: 800; font-size: 0.86rem; }
         #full-strip .cover-thumb > img { aspect-ratio: 4 / 5; }
+
+        .post-footer .comment-toggle-btn.c-toggle.active { background: #ffe3f1; border-color: #e6006f; color: #e6006f; }
+        .post-footer .c-toggle.active svg { stroke: #e6006f; }
+        .carousel-track { backface-visibility: hidden; }
+        .carousel-slide img { transform: translateZ(0); }
+
+        .ask-back, #menu-sheet { z-index: 1200; }
+        .ask-box { width: min(300px, 86vw); padding: 20px; border-radius: 20px; background: #fff; text-align: center; font-weight: 600; color: #2a1247; }
+        .ask-box div { display: flex; gap: 10px; }
+        .ask-box button { flex: 1; }
+
+        /* Thu gọn thông tin vào mũi tên */
+        .profile-body:not(.info-open) .profile-meta, .profile-body:not(.info-open) .profile-actions, .profile-body:not(.info-open) .bio-toggle, .profile-body:not(.info-open) #id-pop { display: none; }
+        /* Giữ đúng tỷ lệ 4:5 của ảnh toàn vùng dù đang thu hay mở */
+        #profile-menu-btn { position: absolute; top: 12px; right: 12px; z-index: 6; width: 36px; height: 36px; border-radius: 12px; box-shadow: 0 3px 10px rgba(40,10,80,0.25); }
+        #profile-menu-btn { flex-shrink: 0; width: 28px; height: 28px; min-height: 0; padding: 0; border-radius: 9px; border: 1px solid rgba(139,92,246,0.35); background: #fff; cursor: pointer; }
+        #profile-menu-btn#profile-menu-btn { width: 36px; height: 36px; }
+        #profile-menu-btn.hidden { display: none; }
+        #profile-menu-btn span, #profile-menu-btn span::before, #profile-menu-btn span::after { display: block; width: 14px; height: 2px; margin: 0 auto; border-radius: 2px; background: #6d28d9; }
+        #profile-menu-btn span::before, #profile-menu-btn span::after { content: ""; position: relative; }
+        #profile-menu-btn span::before { top: -5px; }
+        #profile-menu-btn span::after { top: 3px; }
+
+        .menu-box { width: min(420px, 94vw); height: 80vh; display: flex; flex-direction: column; padding: 14px; border-radius: 22px; background: #fff; }
+        .menu-head { display: flex; justify-content: space-between; align-items: center; font-size: 1.1rem; color: #2a1247; }
+        #menu-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+        #menu-tabs button { padding: 6px 11px; border-radius: 99px; border: 1px solid #eadcfd; background: #fff; color: #48307a; font: inherit; font-size: 0.8rem; font-weight: 700; }
+        #menu-tabs button.active { background: #e6006f; border-color: #e6006f; color: #fff; }
+        #menu-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; }
+        .menu-row { display: flex; align-items: center; gap: 10px; width: 100%; box-sizing: border-box; margin-bottom: 8px; padding: 10px; text-align: left; border-radius: 14px; border: 1px solid #f0e6fd; background: #fdfbff; font: inherit; font-size: 0.88rem; font-weight: 600; color: #2a1247; }
+        .menu-row > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+        .menu-row small { display: block; font-weight: 500; color: #7a6a95; }
+        .menu-row img { width: 46px; height: 46px; object-fit: cover; border-radius: 10px; }
+        .menu-row input { width: 20px; height: 20px; accent-color: #e6006f; }
+        .menu-row b { padding: 4px 8px; }
     </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,900&display=swap" rel="stylesheet">
@@ -1391,7 +1426,18 @@
 
     <div id="app-section" class="container hidden">
         <!-- Feed View -->
-        <div id="view-feed">
+        <div id="menu-sheet" class="modal-backdrop hidden">
+    <div class="menu-box" role="dialog" aria-modal="true" aria-label="Menu">
+        <div class="menu-head"><b>Menu</b><button type="button" id="menu-close" class="btn-soft" aria-label="Đóng">✕</button></div>
+        <div id="menu-tabs">
+            <button type="button" data-tab="settings">⚙️ Cài đặt</button><button type="button" data-tab="viewed">🕘 Đã xem</button>
+            <button type="button" data-tab="commented">💬 Đã bình luận</button><button type="button" data-tab="liked">❤️ Đã thích</button>
+            <button type="button" data-tab="music">🎵 Kho nhạc</button>
+        </div>
+        <div id="menu-body"></div>
+    </div>
+</div>
+<div id="view-feed">
             <div class="feed-toolbar">
                 <button type="button" class="btn-soft active" id="filter-all">Tất cả</button>
                 <button type="button" class="btn-soft" id="filter-media">Có ảnh</button>
@@ -1405,6 +1451,7 @@
         <div id="view-profile" class="hidden">
             <div id="profile-bg" class="hidden"></div>
             <div class="card profile-wrap">
+                <button type="button" id="profile-menu-btn" class="hidden" aria-label="Mở menu"><span></span></button>
                 <div id="full-bg" class="hidden"><canvas id="full-canvas" width="720" height="900"></canvas><div id="full-dim"></div></div>
                 <div class="cover-box"><img id="profile-cover" class="cover-img hidden" src="" alt="cover"><button type="button" class="music-btn cover-cd hidden" id="cover-cd" data-music-id=""><span class="cd"></span></button></div>
                 <div class="profile-body">
@@ -1412,9 +1459,9 @@
                         <div class="profile-id">
                             <img id="profile-avatar" class="avatar-lg" src="" alt="avatar">
                             <div class="profile-info">
-                                <div class="name-row"><div class="profile-name" id="profile-name"></div><button type="button" id="id-toggle" aria-label="Xem ID" aria-expanded="false"></button></div>
+                                <div class="name-row"><div class="profile-name" id="profile-name"></div><button type="button" id="id-toggle" aria-label="Xem thông tin" aria-expanded="false"></button></div>
                                 <div id="profile-nick"></div>
-                                <div id="id-pop" class="hidden"><button type="button" class="profile-handle" id="profile-handle" title="Chạm để sao chép ID"></button></div>
+                                <div id="id-pop"><button type="button" class="profile-handle" id="profile-handle" title="Chạm để sao chép ID"></button></div>
                             </div>
                         </div>
                         <div class="profile-meta"><span id="profile-gender" class="gender-chip hidden"></span><div class="profile-sub" id="profile-stats"></div></div>
@@ -2374,6 +2421,7 @@
                 tabScrollPositions[prevKey] = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
             }
             var prevTab = currentTab;
+            if (tab === 'feed' && prevTab === 'feed') postScore = {}; // bấm Trang chủ lần nữa để làm mới đề xuất
             currentTab = tab;
             openPostMenuId = null;
             if (tab !== prevTab) {
@@ -2762,7 +2810,7 @@
             });
         }
         function tickMusic() {
-            var goal = (wantedMusic && !musicPaused[wantedMusic] && loadedMusic === wantedMusic && !document.hidden) ? 1 : 0;
+            var goal = (wantedMusic && !musicPaused[wantedMusic] && loadedMusic === wantedMusic && !document.hidden && !menuPlaying) ? 1 : 0;
             var step = TICK / 800;
             musicGate = goal ? Math.min(1, musicGate + step) : Math.max(0, musicGate - step);
             if (goal) {
@@ -3215,6 +3263,12 @@
             };
             img.src = src;
         }
+        // Chiều cao tối thiểu = 5/4 chiều rộng để giữ tỷ lệ ảnh; mở thêm nội dung thì khung tự cao lên
+        function fitFull() {
+            var w = document.querySelector('.profile-wrap');
+            w.style.minHeight = w.classList.contains('has-full') && w.offsetWidth ? Math.round(w.offsetWidth * 1.25) + 'px' : '';
+        }
+        if (window.ResizeObserver) new ResizeObserver(fitFull).observe(document.querySelector('.profile-wrap'));
         function setFullList(list) {
             var first = list[fullIndex % (list.length || 1)] !== fullList[fullIndex % (fullList.length || 1)] || !fullList.length;
             fullList = list;
@@ -3224,10 +3278,12 @@
             // Có nền toàn vùng thì đĩa nhạc xuống góc phải dưới của vùng đó
             var home = on ? wrap : document.querySelector('.cover-box');
             if (cd.parentNode !== home) home.appendChild(cd);
+            fitFull();
             if (on && first) { fullAt = Date.now(); drawFull(false); }
         }
         function paintExtras(uid, u) {
-            if (el('id-pop').getAttribute('data-uid') !== uid) { el('id-pop').setAttribute('data-uid', uid); el('id-pop').classList.add('hidden'); el('id-toggle').setAttribute('aria-expanded', 'false'); }
+            if (el('id-pop').getAttribute('data-uid') !== uid) { el('id-pop').setAttribute('data-uid', uid); document.querySelector('.profile-body').classList.remove('info-open'); el('id-toggle').setAttribute('aria-expanded', 'false'); }
+            el('profile-menu-btn').classList.toggle('hidden', uid !== currentUser.uid);
             el('profile-nick').textContent = u.nickname || '';
             var mine = uid === currentUser.uid, o = fullOptions(uid, u);
             el('full-bg').style.opacity = o.opacity / 100;
@@ -3334,8 +3390,8 @@
         }
         function resetExtras() { fullDraft = null; fullSet = null; panelDim = null; fullKey = ''; renderFullStrip(); }
         el('id-toggle').onclick = function() {
-            var hidden = el('id-pop').classList.toggle('hidden');
-            this.setAttribute('aria-expanded', String(!hidden));
+            var open = document.querySelector('.profile-body').classList.toggle('info-open');
+            this.setAttribute('aria-expanded', String(open));
         };
 
         // Nền riêng của phần thông tin, độ phủ mờ chỉnh được
@@ -3347,6 +3403,168 @@
             body.style.backgroundImage = panelSrc ? 'linear-gradient(' + white + ',' + white + '), url("' + panelSrc + '")' : '';
             body.classList.toggle('has-panel', !!panelSrc);
         }
+
+                // ====== Cài đặt, xác nhận xoá, đề xuất nổi bật, menu trang cá nhân ======
+        var swipeHold = 0, renderQueued = false, renderedTab = null;
+        function prefs() {
+            var p = {};
+            try { p = JSON.parse(localStorage.getItem('sh_prefs_' + (currentUser && currentUser.uid)) || '{}'); } catch (e) {}
+            return { slide: p.slide !== false, featured: p.featured !== false };
+        }
+        function setPref(k, v) {
+            var p = prefs(); p[k] = v;
+            try { localStorage.setItem('sh_prefs_' + currentUser.uid, JSON.stringify(p)); } catch (e) {}
+        }
+        // Điểm nổi bật: tim + bình luận + chia sẻ, giảm dần theo thời gian.
+        // Giữ nguyên trong phiên để bài không nhảy chỗ khi có người thả tim.
+        var postScore = {};
+        function featuredScore(p) {
+            if (postScore[p.id] == null) {
+                var hours = Math.max(0, Date.now() - (p.createdAt || p.timestamp || 0)) / 36e5;
+                var n = function(o) { return Object.keys(o || {}).length; };
+                postScore[p.id] = currentUser && p.authorId === currentUser.uid && hours < 1 ? 1e9 - hours
+                    : (1 + n(p.likes) + 2 * n(p.comments) + 3 * n(p.shares)) / Math.pow(hours / 12 + 1, 1.2);
+            }
+            return postScore[p.id];
+        }
+
+        function askConfirm(text, onYes) {
+            var back = document.createElement('div'); back.className = 'modal-backdrop ask-back';
+            back.innerHTML = '<div class="ask-box" role="alertdialog" aria-modal="true"><p></p><div><button type="button" class="btn-soft">Huỷ</button><button type="button" class="btn-primary">Xoá</button></div></div>';
+            back.querySelector('p').textContent = text;
+            var b = back.querySelectorAll('button');
+            b[0].onclick = function() { back.remove(); };
+            b[1].onclick = function() { back.remove(); onYes(); };
+            back.onclick = function(e) { if (e.target === back) back.remove(); };
+            document.body.appendChild(back); b[0].focus();
+        }
+
+        // ---- Lịch sử bài đã xem (lưu trên máy này) ----
+        function viewedKey() { return 'sh_viewed_' + currentUser.uid; }
+        function viewedList() { try { return JSON.parse(localStorage.getItem(viewedKey()) || '[]'); } catch (e) { return []; } }
+        var lastCentered = null;
+        setInterval(function() {
+            if (!currentUser || document.hidden) return;
+            var mid = window.innerHeight / 2, found = null;
+            document.querySelectorAll('.card[data-post-id]').forEach(function(c) {
+                var r = c.getBoundingClientRect();
+                if (r.height && r.top < mid && r.bottom > mid) found = c.getAttribute('data-post-id');
+            });
+            if (found && found === lastCentered) {
+                var list = viewedList();
+                if (list[0] !== found) {
+                    list = [found].concat(list.filter(function(id) { return id !== found; })).slice(0, 100);
+                    try { localStorage.setItem(viewedKey(), JSON.stringify(list)); } catch (e) {}
+                }
+            }
+            lastCentered = found;
+        }, 1500);
+
+        // ---- Menu ☰ ----
+        var menuAudio = new Audio(), menuPlaying = null;
+        function stopMenuAudio() { menuAudio.pause(); menuPlaying = null; }
+        menuAudio.onended = function() { stopMenuAudio(); renderMenu('music'); };
+        function canSee(p) {
+            var a = p.authorId || p.uid, now = Date.now();
+            if (a === currentUser.uid) return true;
+            if (p.hidden || (p.autoHideAt && p.autoHideAt <= now) || (p.scheduledAt && p.scheduledAt > now)) return false;
+            return p.privacy !== 'private' && (p.privacy !== 'friends' || Boolean(friendsMap[a]));
+        }
+        function commentedByMe(p) {
+            var me = currentUser.uid;
+            return Object.keys(p.comments || {}).some(function(k) {
+                var c = p.comments[k] || {};
+                return c.authorId === me || Object.keys(c.replies || {}).some(function(r) { return c.replies[r].authorId === me; });
+            });
+        }
+        function closeMenu() { stopMenuAudio(); document.getElementById('menu-sheet').classList.add('hidden'); }
+        function openPost(p) {
+            closeMenu(); switchTab('feed');
+            setTimeout(function() {
+                var card = document.querySelector('#feed-container .card[data-post-id="' + p.id + '"]');
+                if (!card) {
+                    switchTab('profile', p.authorId || p.uid);
+                    card = document.querySelector('#profile-posts-container .card[data-post-id="' + p.id + '"]');
+                }
+                if (card) setTimeout(function() { card.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 120);
+            }, 120);
+        }
+        function renderMenu(tab) {
+            var body = document.getElementById('menu-body'); body.innerHTML = '';
+            document.querySelectorAll('#menu-tabs button').forEach(function(b) { b.classList.toggle('active', b.getAttribute('data-tab') === tab); });
+            function empty(t) { var d = document.createElement('div'); d.className = 'loading-text'; d.textContent = t; body.appendChild(d); }
+            function row(title, sub, img, onClick) {
+                var b = document.createElement('button'); b.type = 'button'; b.className = 'menu-row';
+                if (img) { var i = document.createElement('img'); i.src = img; i.alt = ''; b.appendChild(i); }
+                var t = document.createElement('span'); t.textContent = title;
+                if (sub) { var s = document.createElement('small'); s.textContent = sub; t.appendChild(s); }
+                b.appendChild(t); b.onclick = onClick; body.appendChild(b); return b;
+            }
+            if (tab === 'settings') {
+                var p = prefs();
+                [['slide', 'Tự động vuốt ảnh bài đăng', p.slide], ['featured', 'Ưu tiên bài nổi bật trên trang chủ', p.featured]].forEach(function(o) {
+                    var l = document.createElement('label'); l.className = 'menu-row';
+                    var t = document.createElement('span'); t.textContent = o[1];
+                    var c = document.createElement('input'); c.type = 'checkbox'; c.checked = o[2];
+                    c.onchange = function() { setPref(o[0], c.checked); postScore = {}; renderAllPosts(); };
+                    l.appendChild(t); l.appendChild(c); body.appendChild(l);
+                });
+                row('Sửa hồ sơ', '', null, function() { closeMenu(); if (document.getElementById('edit-profile-box').classList.contains('hidden')) document.querySelector('.profile-body').classList.add('info-open'), editProfileFromMenu(); });
+                row('Xoá lịch sử đã xem', '', null, function() {
+                    askConfirm('Xoá toàn bộ lịch sử bài viết đã xem?', function() { try { localStorage.removeItem(viewedKey()); } catch (e) {} showToast('Đã xoá lịch sử.'); });
+                });
+                row('Đăng xuất', '', null, function() { closeMenu(); logoutBtn.onclick(); });
+                return;
+            }
+            if (tab === 'music') {
+                var saved = (usersMap[currentUser.uid] || {}).savedMusic || {};
+                var ids = Object.keys(saved);
+                if (!ids.length) return empty('Chưa lưu bài nhạc nào. Bấm ⋮ trên bài đăng có nhạc rồi chọn "Lưu nhạc".');
+                ids.forEach(function(id) {
+                    var wrap = row((menuPlaying === id ? '⏸ ' : '▶ ') + saved[id], '', null, function() {
+                        if (menuPlaying === id) { stopMenuAudio(); return renderMenu('music'); }
+                        menuPlaying = id; renderMenu('music');
+                        db.ref('postMusic/' + id).once('value').then(function(s) {
+                            if (menuPlaying !== id) return;
+                            menuAudio.src = s.val().data; return menuAudio.play();
+                        }).catch(function() { stopMenuAudio(); renderMenu('music'); showToast('Không phát được bài nhạc này.'); });
+                    });
+                    var x = document.createElement('b'); x.textContent = '✕'; x.setAttribute('aria-label', 'Bỏ lưu');
+                    x.onclick = function(e) {
+                        e.stopPropagation();
+                        askConfirm('Bỏ lưu bài nhạc này?', function() {
+                            if (menuPlaying === id) stopMenuAudio();
+                            db.ref('users/' + currentUser.uid + '/savedMusic/' + id).remove().then(function() { setTimeout(function() { renderMenu('music'); }, 100); });
+                        });
+                    };
+                    wrap.appendChild(x);
+                });
+                return;
+            }
+            var order = viewedList();
+            var list = postsList.filter(function(p) {
+                if (!canSee(p)) return false;
+                if (tab === 'viewed') return order.indexOf(p.id) !== -1;
+                if (tab === 'commented') return commentedByMe(p);
+                return Boolean(p.likes && p.likes[currentUser.uid]);
+            });
+            if (tab === 'viewed') list.sort(function(a, b) { return order.indexOf(a.id) - order.indexOf(b.id); });
+            if (!list.length) return empty('Chưa có bài viết nào.');
+            list.forEach(function(p) {
+                var img = (Array.isArray(p.images) && p.images[0]) || p.image || '';
+                row(p.title || String(p.text || 'Bài viết ảnh').slice(0, 60), '@' + getUserName(p.authorId, p.authorEmail), img, function() { openPost(p); });
+            });
+        }
+        function editProfileFromMenu() { editBtnOpen && editBtnOpen(); }
+        var editBtnOpen = null;
+        document.getElementById('profile-menu-btn').onclick = function() {
+            document.getElementById('menu-sheet').classList.remove('hidden'); renderMenu('settings');
+        };
+        document.getElementById('menu-close').onclick = closeMenu;
+        document.getElementById('menu-sheet').onclick = function(e) { if (e.target === this) closeMenu(); };
+        document.querySelectorAll('#menu-tabs button').forEach(function(b) {
+            b.onclick = function() { stopMenuAudio(); renderMenu(b.getAttribute('data-tab')); };
+        });
 
         // ====== Hiệu ứng chuyển ảnh bìa ======
         var coverFxRun = 0, coverFxNo = 0;
@@ -3525,7 +3743,8 @@
             var actions = document.getElementById('profile-actions'); actions.innerHTML = '';
             if (uid === currentUser.uid) {
                 var editBtn = document.createElement('button'); editBtn.type = 'button'; editBtn.className = 'btn-outline'; editBtn.textContent = 'Sửa hồ sơ';
-                editBtn.onclick = function() {
+                editBtnOpen = function() { editBtn.onclick(); };
+                    editBtn.onclick = function() {
                     var box = document.getElementById('edit-profile-box'); box.classList.toggle('hidden');
                     document.getElementById('edit-name-input').value = getUserName(uid, currentUser.email);
                     document.getElementById('edit-bio-input').value = u.bio || '';
@@ -4272,6 +4491,11 @@
         });
 
         function renderAllPosts() {
+            if (Date.now() < swipeHold && renderedTab === currentTab) {
+                if (!renderQueued) { renderQueued = true; setTimeout(function() { renderQueued = false; renderAllPosts(); }, 250); }
+                return;
+            }
+            renderedTab = currentTab;
             var filteredFeed = postsList.filter(function(post) {
                 var authorId = post.authorId || post.uid || '';
                 var authorName = getUserName(authorId, post.authorEmail).toLowerCase();
@@ -4300,6 +4524,7 @@
                 if (feedQuery && text.indexOf(feedQuery) === -1 && authorName.indexOf(feedQuery) === -1) return false;
                 return true;
             });
+            if (prefs().featured && feedFilter !== 'hidden') filteredFeed.sort(function(a, b) { return featuredScore(b) - featuredScore(a); });
             renderPostsInto(document.getElementById('feed-container'), filteredFeed, true);
             if (currentTab === 'profile') {
                 var uid = viewingUid || currentUser.uid;
@@ -4415,6 +4640,18 @@
                     shareItem.textContent = '🔗 Chia sẻ link bài viết';
                     shareItem.onclick = function() { openPostMenuId = null; sharePost(post); renderAllPosts(); };
                     dropdown.appendChild(shareItem);
+                    if (post.hasMusic && currentUser) {
+                        var saveMusic = document.createElement('button'); saveMusic.type = 'button'; saveMusic.className = shareItem.className;
+                        saveMusic.textContent = '💾 Lưu nhạc';
+                        saveMusic.onclick = function() {
+                            openPostMenuId = null;
+                            db.ref('users/' + currentUser.uid + '/savedMusic/' + (post.musicSource || post.id))
+                                .set((post.musicName || 'Nhạc nền') + ' · @' + getUserName(post.authorId, post.authorEmail))
+                                .then(function() { showToast('Đã lưu vào kho nhạc.'); }, function() { showToast('Chưa lưu được nhạc.'); });
+                            renderAllPosts();
+                        };
+                        dropdown.appendChild(saveMusic);
+                    }
 
                     if (isOwner) {
                         var editItem = document.createElement('button');
@@ -4516,9 +4753,10 @@
                 likeBtn.onclick = function() { var ref = db.ref('posts/' + post.id + '/likes/' + currentUser.uid); ref.once('value', function(s) { s.exists() ? ref.remove() : ref.set(true); }); };
                 var cToggle = document.createElement('button'); cToggle.type = 'button'; cToggle.className = 'comment-toggle-btn'; cToggle.innerHTML = ICONS.comment + '<span>' + comments.length + '</span>';
                 cToggle.setAttribute('aria-label', 'Bình luận');
+                cToggle.classList.add('c-toggle'); cToggle.classList.toggle('active', Boolean(openComments[post.id]));
                 var cBox = document.createElement('div'); cBox.className = 'comments-box';
                 if (!openComments[post.id]) cBox.classList.add('hidden');
-                cToggle.onclick = function() { if (cBox.classList.contains('hidden')) { openComments[post.id] = true; cBox.classList.remove('hidden'); } else { delete openComments[post.id]; cBox.classList.add('hidden'); } };
+                cToggle.onclick = function() { this.classList.toggle('active', cBox.classList.contains('hidden')); if (cBox.classList.contains('hidden')) { openComments[post.id] = true; cBox.classList.remove('hidden'); } else { delete openComments[post.id]; cBox.classList.add('hidden'); } };
                 var shareBtn = document.createElement('button'); shareBtn.type = 'button'; shareBtn.className = 'comment-toggle-btn';
                 shareBtn.innerHTML = ICONS.share + '<span>' + Object.keys(post.shares || {}).length + '</span>';
                 shareBtn.setAttribute('aria-label', 'Chia sẻ bài viết');
@@ -4551,7 +4789,7 @@
 
                     if (currentUser && (c.authorId === currentUser.uid || authorId === currentUser.uid)) {
                         var cDel = document.createElement('button'); cDel.type = 'button'; cDel.className = 'comment-del'; cDel.textContent = '✕';
-                        cDel.onclick = function() { db.ref('posts/' + post.id + '/comments/' + c.id).remove(); };
+                        cDel.onclick = function() { askConfirm('Xoá bình luận này? Các câu trả lời bên dưới cũng bị xoá.', function() { db.ref('posts/' + post.id + '/comments/' + c.id).remove(); }); };
                         cTop.appendChild(cDel);
                     }
                     cItem.appendChild(cTop);
@@ -4572,7 +4810,7 @@
                             rMeta.appendChild(rTm); rMeta.appendChild(rLike); rBody.appendChild(rAuth); rBody.appendChild(rTxt); rBody.appendChild(rMeta); rItem.appendChild(rBody);
                             if (currentUser && (r.authorId === currentUser.uid || c.authorId === currentUser.uid || authorId === currentUser.uid)) {
                                 var rDel = document.createElement('button'); rDel.type = 'button'; rDel.className = 'comment-del'; rDel.textContent = '✕';
-                                rDel.onclick = function() { db.ref('posts/' + post.id + '/comments/' + c.id + '/replies/' + r.id).remove(); };
+                                rDel.onclick = function() { askConfirm('Xoá câu trả lời này?', function() { db.ref('posts/' + post.id + '/comments/' + c.id + '/replies/' + r.id).remove(); }); };
                                 rItem.appendChild(rDel);
                             }
                             rList.appendChild(rItem);
@@ -4756,23 +4994,32 @@
                 Array.prototype.forEach.call(dots.children, function(d, k) { d.classList.toggle('active', k === cur); });
             }
             function place(px, ms) {
-                track.style.transition = ms ? 'transform ' + ms + 'ms ease-in-out' : 'none';
-                track.style.transform = 'translateX(calc(-100% + ' + px + 'px))';
+                track.style.transition = ms ? 'transform ' + ms + 'ms cubic-bezier(.22,.8,.26,1)' : 'none';
+                track.style.transform = 'translate3d(calc(-100% + ' + px + 'px), 0, 0)';
             }
-            var busy = false, drag = null, swallowClick = false;
-            function go(dir, ms) {
+            var busy = false, drag = null, swallowClick = false, finish = null, frame = 0;
+            function go(dir, ms, soft) {
                 if (busy) return;
-                busy = true; viewedMs[post.id] = 0;
-                track.style.transition = 'transform ' + ms + 'ms ease-in-out';
-                track.style.transform = 'translateX(' + (dir > 0 ? '-200%' : '0%') + ')';
-                setTimeout(function() {
+                busy = true; viewedMs[post.id] = 0; swipeHold = Date.now() + ms + 100;
+                var timer;
+                finish = function(e) {
+                    if (e && (e.target !== track || e.propertyName !== 'transform')) return;
+                    clearTimeout(timer); track.removeEventListener('transitionend', finish); finish = null;
                     cur = (cur + dir + n) % n; slideIndex[post.id] = cur;
                     if (dir > 0) track.appendChild(track.firstChild);
                     else track.insertBefore(track.lastChild, track.firstChild);
                     place(0, 0);
-                    fill(track.children[0], cur - 1); fill(track.children[2], cur + 1);
-                    paint(); busy = false;
-                }, ms + 20);
+                    [0, 2].forEach(function(k) {
+                        fill(track.children[k], cur + k - 1);
+                        var im = track.children[k].firstChild;
+                        if (im.decode) im.decode().catch(function() {});   // giải mã sẵn để lần vuốt sau không khựng
+                    });
+                    paint(); busy = false; swipeHold = 0;
+                };
+                track.addEventListener('transitionend', finish);
+                timer = setTimeout(finish, ms + 120);
+                track.style.transition = 'transform ' + ms + 'ms ' + (soft ? 'cubic-bezier(.45,.05,.2,1)' : 'cubic-bezier(.22,.8,.26,1)');
+                track.style.transform = 'translate3d(' + (dir > 0 ? '-200%' : '0%') + ', 0, 0)';
             }
             var auto = document.createElement('button'); auto.type = 'button'; auto.className = 'carousel-auto';
             auto.innerHTML = '<svg viewBox="0 0 36 36"><circle class="track" cx="18" cy="18" r="16"/><circle class="ring" cx="18" cy="18" r="16" pathLength="100"/>' +
@@ -4802,26 +5049,34 @@
                 return true;
             }
             view.addEventListener('pointerdown', function(e) {
-                if (busy || e.button > 0) return;
+                if (e.button > 0) return;
+                if (finish) finish();   // vuốt liên tiếp không phải chờ ảnh trước dừng
                 swallowClick = false;
-                drag = { x: e.clientX, y: e.clientY, dx: 0, on: false };
+                drag = { x: e.clientX, y: e.clientY, dx: 0, on: false, lastX: e.clientX, t: e.timeStamp, v: 0 };
             });
             view.addEventListener('pointermove', function(e) {
                 if (!drag) return;
                 var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
                 if (!drag.on) {
-                    if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) return;
-                    drag.on = true; stopAuto(); view.setPointerCapture(e.pointerId);
+                    if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(dy)) return;
+                    drag.on = true; drag.x = e.clientX; dx = 0; stopAuto(); view.setPointerCapture(e.pointerId);
                 }
-                drag.dx = dx; place(dx, 0);
+                var dt = e.timeStamp - drag.t;
+                if (dt > 0) drag.v = (e.clientX - drag.lastX) / dt;
+                drag.lastX = e.clientX; drag.t = e.timeStamp; drag.dx = dx; swipeHold = Date.now() + 5000;
+                if (!frame) frame = requestAnimationFrame(function() { frame = 0; if (drag) place(drag.dx, 0); });
             });
             function release(cancelled) {
                 if (!drag) return;
                 var d = drag; drag = null;
+                if (frame) { cancelAnimationFrame(frame); frame = 0; }
                 if (!d.on) { if (!cancelled) swallowClick = stopAuto(); return; } // cuộn trang (cancelled) không tắt
-                swallowClick = true;
-                if (!cancelled && Math.abs(d.dx) > 40) go(d.dx < 0 ? 1 : -1, 260);
-                else place(0, 200);
+                swallowClick = true; place(d.dx, 0); void track.offsetWidth;
+                var flick = Math.abs(d.v) > 0.35 && d.v * d.dx > 0;
+                if (!cancelled && (flick || Math.abs(d.dx) > view.clientWidth * 0.2)) {
+                    var left = view.clientWidth - Math.abs(d.dx);
+                    go(d.dx < 0 ? 1 : -1, Math.round(Math.max(200, Math.min(380, left / Math.max(Math.abs(d.v), 1)))));
+                } else { place(0, 260); swipeHold = 0; }
             }
             view.addEventListener('pointerup', function() { release(false); });
             view.addEventListener('pointercancel', function() { release(true); });
@@ -4832,14 +5087,14 @@
             });
             // Mỗi 0,5 giây: ảnh hiện trên màn hình đủ 5 giây thì tự vuốt
             wrap._tick = function() {
-                if (autoStopped[post.id] || drag || document.hidden) return;
+                if (autoStopped[post.id] || drag || document.hidden || !prefs().slide) return;
                 if (!document.getElementById('lightbox-modal').classList.contains('hidden') ||
                     !document.getElementById('composer-modal').classList.contains('hidden')) return;
                 var r = view.getBoundingClientRect();
                 var seen = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0);
                 if (!r.height || seen < Math.min(r.height, window.innerHeight) * 0.5) { viewedMs[post.id] = 0; paintAuto(); return; }
                 viewedMs[post.id] = (viewedMs[post.id] || 0) + 500; paintAuto();
-                if (viewedMs[post.id] >= 5000) go(1, 800);
+                if (viewedMs[post.id] >= 5000) go(1, 700, true);
             };
             ['prev', 'next'].forEach(function(dir) {
                 var a = document.createElement('button'); a.type = 'button'; a.className = 'carousel-arrow ' + dir;
@@ -4875,6 +5130,7 @@
                                 delete openComments[pid];
                                 var cb = entry.target.querySelector('.comments-box');
                                 if (cb) cb.classList.add('hidden');
+                                var ct = entry.target.querySelector('.c-toggle'); if (ct) ct.classList.remove('active');
                                 changed = true;
                             }
                         }
