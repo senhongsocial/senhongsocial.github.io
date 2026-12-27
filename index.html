@@ -1421,7 +1421,7 @@
         @media (prefers-reduced-motion: reduce) { .feed-card.featured, .feed-card.featured::after { animation: none; } }
         .lib-cell .lib-fav { position: absolute; top: 0; left: 0; border: 0; border-radius: 50%; background: #fff; color: #e6a100; }
         /* Viền mảnh nổi khối cho mọi bài đăng */
-        .card[data-post-id], .feed-card[data-post-id], .card.ghost { border: 1px solid !important; border-color: #fff #b9a3e3 #a58bd8 #fff !important;
+        .card[data-post-id], .feed-card[data-post-id] { border: 1px solid !important; border-color: #fff #b9a3e3 #a58bd8 #fff !important;
             box-shadow: inset 1px 1px 0 rgba(255,255,255,0.9), inset -1px -1px 0 rgba(124,58,237,0.18), 0 2px 0 rgba(124,58,237,0.22), 0 10px 22px rgba(76,29,149,0.18); }
         .feed-card.featured[data-post-id] { border: 0 !important; }
         /* Icon thanh menu: viền nổi khối */
@@ -1448,11 +1448,6 @@
         .ask-box .lib-cell button.lib-fav { left: -10px; right: auto; }
         .ask-box .lib-cell button.lib-del { right: -10px; }
         .lib-hot { left: -6px; bottom: -10px; }
-        html.swiping, html.swiping body { overflow-x: clip; }
-        .card.swipe-on.dragging { overflow: visible !important; z-index: 20; }
-        .card.swipe-on > .card.ghost { position: absolute; top: -1px; width: calc(100% + 2px); margin: 0; box-sizing: border-box; pointer-events: none; }
-        .card.swipe-on > .card.ghost.left { right: calc(100% + 10px); }
-        .card.swipe-on > .card.ghost.right { left: calc(100% + 10px); }
     </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,900&display=swap" rel="stylesheet">
@@ -5899,23 +5894,7 @@
             }
             card.classList.add('swipe-on');
             wrap.appendChild(h('span', 'swipe-pos', (at + 1) + '/' + list.length));
-            var drag = null, swallow = false, ghosts = [];
-            function ghost(q, side) {
-                if (!q) return;
-                var box = document.createElement('div'), keep = swipeMode[q.id]; delete swipeMode[q.id];
-                renderPostsInto(box, [q], true);
-                if (keep) swipeMode[q.id] = keep;
-                var g = box.querySelector('.card'); if (!g) return;
-                g.classList.toggle('featured', card.classList.contains('featured'));
-                g.classList.remove('swipe-on'); g.classList.add('ghost', side);
-                // Bỏ mã bài để không bị tính lượt xem khi mới chỉ lướt ngang qua
-                g.removeAttribute('data-post-id'); g.removeAttribute('data-slot');
-                card.appendChild(g); ghosts.push(g);
-            }
-            function clearGhosts() {
-                ghosts.forEach(function(g) { g.remove(); }); ghosts = [];
-                card.classList.remove('dragging'); document.documentElement.classList.remove('swiping');
-            }
+            var drag = null, swallow = false;
             card.addEventListener('pointerdown', function(e) {
                 drag = null; swallow = false;
                 if (e.button > 0 || e.target.closest('input, select, textarea, .comments-box')) return;
@@ -5930,29 +5909,26 @@
                 if (!drag.mine) {
                     if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(dy)) return;
                     drag.mine = true; card.setPointerCapture(e.pointerId);
-                    clearGhosts(); card.classList.add('dragging'); document.documentElement.classList.add('swiping');
-                    ghost(list[at - 1], 'left'); ghost(list[at + 1], 'right');
                 }
                 e.stopPropagation();
                 var end = dx < 0 ? at === list.length - 1 : at === 0;
                 drag.dx = end ? dx / 4 : dx; drag.end = end;
-                card.style.transform = 'translateX(' + drag.dx + 'px)'; swipeHold = Date.now() + 5000;
+                card.style.transform = 'translateX(' + drag.dx + 'px)';
             }, true);
             function release(e) {
                 var d = drag; drag = null;
                 if (!d || !d.mine) return;
                 swallow = true;
                 var go = e.type === 'pointerup' && !d.end && (Math.abs(d.dx) > card.offsetWidth * 0.22 || (Math.abs(d.dx) > 30 && e.timeStamp - d.t < 250));
-                var dir = d.dx < 0 ? 1 : -1, w = card.offsetWidth + 10;
-                var move = card.animate([{ transform: 'translateX(' + d.dx + 'px)' }, { transform: 'translateX(' + (go ? -dir * w : 0) + 'px)' }], { duration: 280, easing: 'cubic-bezier(.22,.8,.26,1)', fill: 'forwards' });
+                var dir = d.dx < 0 ? 1 : -1, w = card.offsetWidth;
+                var move = card.animate([{ transform: 'translateX(' + d.dx + 'px)', opacity: 1 }, { transform: 'translateX(' + (go ? -dir * w : 0) + 'px)', opacity: go ? 0.3 : 1 }], { duration: 220, easing: 'ease-out', fill: 'forwards' });
                 card.style.transform = '';
                 move.onfinish = function() {
-                    swipeHold = 0;
-                    if (!go) { move.cancel(); return clearGhosts(); }
+                    if (!go) return move.cancel();
                     delete shownInfo[id]; delete shownInfo[list[at + dir].id];
                     swipeMode[slot] = { id: list[at + dir].id };
-                    document.documentElement.classList.remove('swiping');
-                    redraw();
+                    var next = redraw();
+                    if (next) next.animate([{ transform: 'translateX(' + dir * w + 'px)', opacity: 0.3 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.22,.8,.26,1)' });
                 };
             }
             card.addEventListener('pointerup', release, true);
