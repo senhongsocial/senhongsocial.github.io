@@ -1297,6 +1297,95 @@
         .shout-candy { color: #ff2d7a; text-shadow: 2px 0 #fff, -2px 0 #fff, 0 2px #fff, 0 -2px #fff, 0 5px 8px rgba(0,0,0,0.35); }
         .shout-bubble { color: #2a1247; background: #fff; padding: 6px 14px; border-radius: 18px 18px 18px 4px; box-shadow: 0 6px 16px rgba(0,0,0,0.3); }
         .shout-gold { color: #ffd766; text-shadow: 0 1px #8a5a00, 0 2px #6b4500, 0 5px 10px rgba(0,0,0,0.6); }
+
+        /* Bài đăng ảnh 3:4 tràn viền */
+        .card.has-imm { padding: 0 !important; }
+        .card.has-imm > :not(.imm) { margin-left: 12px; margin-right: 12px; }
+        .card.has-imm > .comments-box:not(.hidden) { margin-bottom: 12px; }
+        .card.has-imm > .edit-post-box { margin-top: 12px; }
+        .imm { position: relative; }
+        .imm .carousel { margin: 0; }
+        .imm .carousel-view { border-radius: 22px; }
+        .imm .carousel-slide, .stk-frame { aspect-ratio: 1 / 1; }
+        .imm .post-header, .imm-bottom { position: absolute; left: 8px; right: 8px; background: rgba(255,255,255,0.66); -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); border: 1px solid rgba(255,255,255,0.55); border-radius: 18px; }
+        .imm .post-header { top: 8px; z-index: 8; margin: 0; padding: 7px 10px; }
+        .imm-bottom { bottom: 8px; z-index: 7; max-height: calc(100% - 90px); overflow-y: auto; box-sizing: border-box; padding: 8px 10px; }
+        .imm.has-dots .imm-bottom { bottom: 24px; }
+        .imm .carousel-dots { position: absolute; left: 0; right: 0; bottom: 5px; padding: 0; }
+        .imm .carousel-dot { background: rgba(255,255,255,0.65); box-shadow: 0 0 3px rgba(0,0,0,0.4); }
+        .imm .carousel-dot.active { background: #fff; }
+        .imm .carousel-auto { top: 72px; right: 10px; }
+        .imm .media-box .music-ctl { top: 112px; bottom: auto; right: 10px; }
+        .imm .carousel-count { top: 72px; left: 10px; right: auto; }
+        .imm-bottom .post-title { margin: 0 0 2px; }
+        .imm-bottom .post-content { margin: 0; }
+        .imm-bottom .post-footer { margin: 7px 0 0; padding: 0; border: 0; gap: 8px; justify-content: flex-start; }
+        .imm-bottom .post-footer .like-btn, .imm-bottom .post-footer .comment-toggle-btn { background: rgba(255,255,255,0.6); border-color: rgba(255,255,255,0.8); padding: 5px 10px; }
+        .imm-bottom .post-footer .c-toggle.active { background: #ffe3f1; border-color: #e6006f; }
+        .imm-bottom .post-footer svg { width: 19px; height: 19px; }
+
+        /* Ẩn hết, chạm vào ảnh mới hiện trên nền trắng mờ */
+        .imm .post-header, .imm .imm-bottom, .imm .carousel-count, .imm .carousel-arrow { transition: opacity .22s; }
+        .imm:not(.show) .carousel-count, .imm:not(.show) .carousel-arrow { opacity: 0; visibility: hidden; }
+        .imm .clickable-img { cursor: pointer; }
+        .imm .post-header, .imm-bottom { left: 6px; right: 6px; background: rgba(255,255,255,0.86); border: 0; border-radius: 14px; }
+        .imm .post-header { top: 6px; padding: 5px 10px; }
+        .imm-bottom, .imm.has-dots .imm-bottom { bottom: 6px; padding: 7px 10px; max-height: calc(100% - 62px); }
+        .imm .avatar-sm { width: 30px; height: 30px; }
+        .imm .author-name { font-size: 0.86rem; }
+        .imm .post-time { font-size: 0.68rem; }
+        .imm-bottom .post-title { font-size: 0.88rem; }
+        .imm-bottom .post-content { font-size: 0.8rem; line-height: 1.4; }
+        .imm .imm-bottom .carousel-dots { position: static; padding: 0; margin: 5px 0 0; }
+        .imm .imm-bottom .carousel-dot { background: #d9c6f5; box-shadow: none; }
+        .imm .imm-bottom .carousel-dot.active { background: #e6006f; }
+        .imm-bottom .post-footer { margin-top: 5px; gap: 5px; }
+        .imm-bottom .post-footer .like-btn, .imm-bottom .post-footer .comment-toggle-btn { padding: 3px 9px; min-height: 0; gap: 4px; font-size: 0.78rem; background: #fff; border: 1px solid #eadcfd; }
+        .imm-bottom .post-footer .zoom-btn { margin-left: auto; }
+        .imm .carousel-auto, .imm .carousel-count { top: 56px; }
+        .imm .media-box .music-ctl { top: 94px; }
+        /* Lớp trắng 80%, chữ đen */
+        .imm .post-header, .imm-bottom { background: rgba(255,255,255,0.8); }
+        .imm .author-name, .imm .author-name *, .imm .post-time, .imm .post-menu-btn, .imm-bottom .post-title, .imm-bottom .post-content { color: #000 !important; -webkit-text-fill-color: #000; text-shadow: none; }
+        .imm-bottom, .imm.has-dots .imm-bottom { bottom: 12px; }
+        /* Hàng icon tương tác: nền trắng 80% ở cả hai chế độ */
+        .imm-bottom .post-footer .like-btn, .imm-bottom .post-footer .comment-toggle-btn { background: rgba(255,255,255,0.8); border: 1px solid #eadcfd; color: #000; text-shadow: none; }
+        .imm-bottom .post-footer svg { stroke: #1a1030; filter: none; }
+        .imm-bottom .post-footer .like-btn.liked { color: #e6006f; }
+        .imm-bottom .post-footer .like-btn.liked svg { fill: #e6006f; stroke: #e6006f; }
+        .imm-bottom .post-footer .c-toggle.active { background: #ffe3f1; border-color: #e6006f; color: #e6006f; }
+        .imm-bottom .post-footer .c-toggle.active svg { stroke: #e6006f; }
+        /* Dãy gạch tiến trình sát đáy */
+        .imm > .carousel-dots { position: absolute; left: 14px; right: 14px; bottom: 4px; z-index: 6; display: flex; gap: 3px; margin: 0; padding: 0; min-height: 0; pointer-events: none; }
+        .imm > .carousel-dots .carousel-dot { flex: 1; width: auto; min-width: 0; height: 3px; margin: 0; border-radius: 3px; transform: none; background: rgba(255,255,255,0.5); box-shadow: 0 0 3px rgba(0,0,0,0.5); }
+        .imm > .carousel-dots .carousel-dot.active { background: #fff; transform: none; }
+        /* Khi ẩn: avatar, hàng icon, dãy gạch (và play/pause, đĩa CD) */
+        .imm:not(.show) .post-header, .imm:not(.show) .imm-bottom { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; pointer-events: none; }
+        .imm:not(.show) .post-header * { visibility: hidden; }
+        .imm:not(.show) .post-header .avatar-sm { visibility: visible; box-shadow: 0 1px 6px rgba(0,0,0,0.45); }
+        .imm:not(.show) .imm-bottom > :not(.post-footer) { display: none; }
+        .imm:not(.show) .post-footer { pointer-events: auto; }
+        /* Nút tự vuốt và đĩa CD trong suốt 20% */
+        .imm .carousel-auto, .imm .media-box .music-ctl { opacity: 0.8 !important; }
+        .imm .carousel-auto:hover, .imm .music-btn { opacity: 1; }
+        /* Avatar bấm được cả khi thông tin đang ẩn */
+        .imm:not(.show) .post-header .avatar-sm { pointer-events: auto; }
+        /* Tự vuốt + đĩa CD trong hàng icon */
+        .imm-bottom .post-footer { flex-wrap: nowrap; align-items: center; gap: 4px; }
+        .imm-bottom .post-footer .like-btn, .imm-bottom .post-footer .comment-toggle-btn { flex: 0 0 auto; height: 28px; padding: 0 8px; }
+        .imm-bottom .post-footer svg { width: 17px; height: 17px; }
+        .imm-bottom .post-footer .carousel-auto, .imm-bottom .post-footer .music-btn { position: static; flex: 0 0 28px; width: 28px; height: 28px; margin: 0; padding: 0; box-sizing: border-box; border-radius: 50%; background: rgba(255,255,255,0.8); border: 1px solid #eadcfd; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; opacity: 1; }
+        .imm-bottom .post-footer .music-ctl { display: flex; margin: 0; opacity: 1 !important; }
+        .imm-bottom .post-footer .carousel-auto svg { width: 100%; height: 100%; stroke: #48307a; }
+        .imm-bottom .post-footer .carousel-auto .track { stroke: #eadcfd; }
+        .imm-bottom .post-footer .carousel-auto .ring { stroke: #e6006f; }
+        .imm-bottom .post-footer .carousel-auto .i-play { fill: #48307a; }
+        .imm-bottom .post-footer .music-btn .cd { width: 20px; height: 20px; border: 0; background: radial-gradient(circle, #fff 0 2px, #e6006f 2.5px 4.5px, transparent 5px), conic-gradient(#2a1247, #8b5cf6, #2a1247, #ff4fa3, #2a1247); }
+        .imm-bottom .post-footer .zoom-btn { margin-left: auto; padding: 0 7px; }
+        /* Thanh icon trên đỉnh: bỏ dải nền bao quanh, thanh phủ trắng 90% */
+        header#main-header { background: transparent !important; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+        header#main-header::before, header#main-header::after { display: none; }
+        header#main-header .top-nav-row { background: rgba(255,255,255,0.9) !important; box-shadow: 0 4px 14px rgba(76,29,149,0.14) !important; }
     </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,900&display=swap" rel="stylesheet">
@@ -1559,7 +1648,7 @@
                     </div>
                 </div>
             </div>
-            <div class="profile-section-label">Bài viết trên trang cá nhân</div>
+            
             <div id="profile-posts-container"></div>
         </div>
 
@@ -5125,6 +5214,9 @@
                 eyeBtn.setAttribute('aria-label', 'Thống kê lượt xem'); eyeBtn.onclick = function() { showStats(post.id); };
                 if (statCache[post.id]) statCache[post.id].then(function(v) { eyeBtn.querySelector('span').textContent = v.views; });
                 footer.appendChild(eyeBtn); card.appendChild(footer);
+                card.postImages = Array.isArray(post.images) && post.images.length ? post.images : (post.image ? [post.image] : null);
+                card.postAuthor = post.authorId || post.uid;
+                immersive(card);
 
                 var cList = document.createElement('div'); cList.className = 'comment-list';
                 comments.forEach(function(c) {
@@ -5277,6 +5369,62 @@
             navigator.share({ title: post.title || 'Senhong', url: link }).then(count, function(e) { if (!e || e.name !== 'AbortError') copy(); });
         }
 
+        // Bài có ảnh: tên, tiêu đề, nội dung và các nút nằm đè lên ảnh 3:4
+        var shownInfo = {}; // bài đang hiện thông tin, giữ nguyên khi bảng tin vẽ lại
+        function tapPost(view, zoom) {
+            var imm = view.closest('.imm');
+            if (!imm) return zoom();
+            shownInfo[imm.parentNode.getAttribute('data-post-id')] = imm.classList.toggle('show');
+        }
+        var hideQueued = false;
+        window.addEventListener('scroll', function() {
+            if (hideQueued) return;
+            hideQueued = true;
+            requestAnimationFrame(function() {
+                hideQueued = false;
+                document.querySelectorAll('.imm.show').forEach(function(imm) {
+                    var r = imm.getBoundingClientRect();
+                    if (Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0) >= r.height * 0.5) return;
+                    imm.classList.remove('show'); delete shownInfo[imm.parentNode.getAttribute('data-post-id')];
+                });
+            });
+        }, { passive: true, capture: true });
+        function immersive(card) {
+            var car = card.querySelector('.carousel');
+            if (!car) return;
+            var wrap = document.createElement('div'); wrap.className = 'imm';
+            var bottom = document.createElement('div'); bottom.className = 'imm-bottom';
+            card.insertBefore(wrap, car);
+            var header = card.querySelector('.post-header');
+            ['.post-title', '.post-content', '.read-more-btn', '.post-footer'].forEach(function(sel) {
+                var e = card.querySelector(sel); if (e) bottom.appendChild(e);
+            });
+            wrap.appendChild(car); wrap.appendChild(header); wrap.appendChild(bottom);
+            var dots = car.querySelector('.carousel-dots');
+            if (dots) wrap.appendChild(dots); // thanh gạch nằm sát đáy ảnh
+            if (car.querySelector('.carousel-dot')) wrap.classList.add('has-dots');
+            card.classList.add('has-imm');
+            var avatar = header.querySelector('.avatar-sm');
+            if (avatar && card.postAuthor) {
+                avatar.style.cursor = 'pointer';
+                avatar.onclick = function(e) { e.stopPropagation(); switchTab('profile', card.postAuthor); window.scrollTo(0, 0); };
+            }
+            if (shownInfo[card.getAttribute('data-post-id')]) wrap.classList.add('show');
+            var footer = bottom.querySelector('.post-footer');
+            if (footer) {
+                var zoom = document.createElement('button'); zoom.type = 'button'; zoom.className = 'comment-toggle-btn zoom-btn';
+                zoom.textContent = '⛶'; zoom.setAttribute('aria-label', 'Phóng to ảnh');
+                zoom.onclick = function() {
+                    var imgs = car.querySelectorAll('.carousel-slide img'), img = imgs.length > 1 ? imgs[1] : imgs[0];
+                    var all = card.postImages || [img.src];
+                    openLightbox(img.src, 'Ảnh bài viết', all, Math.max(0, all.indexOf(img.getAttribute('src'))));
+                };
+                // nút tự vuốt và đĩa CD nằm cạnh con mắt
+                [car.querySelector('.carousel-auto'), card.querySelector('.music-ctl')].forEach(function(b) { if (b) footer.appendChild(b); });
+                footer.appendChild(zoom);
+            }
+        }
+
         function appendPostText(card, post, text, media) {
             if (media) card.appendChild(media);
             if (post.title) {
@@ -5347,7 +5495,7 @@
             }
             if (n < 2) {
                 makeSlide(0);
-                view.onclick = function() { openLightbox(imgs[0], 'Ảnh bài viết', imgs, 0); };
+                view.onclick = function() { tapPost(view, function() { openLightbox(imgs[0], 'Ảnh bài viết', imgs, 0); }); };
                 return wrap;
             }
             // Chỉ giữ 3 khung: trước - hiện tại - sau, xoay vòng nên không bao giờ hết ảnh
@@ -5423,7 +5571,7 @@
                 var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
                 if (!drag.on) {
                     if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(dy)) return;
-                    drag.on = true; drag.x = e.clientX; dx = 0; stopAuto(); view.setPointerCapture(e.pointerId);
+                    drag.on = true; drag.x = e.clientX; dx = 0; view.setPointerCapture(e.pointerId);
                 }
                 var dt = e.timeStamp - drag.t;
                 if (dt > 0) drag.v = (e.clientX - drag.lastX) / dt;
@@ -5434,7 +5582,7 @@
                 if (!drag) return;
                 var d = drag; drag = null;
                 if (frame) { cancelAnimationFrame(frame); frame = 0; }
-                if (!d.on) { if (!cancelled) swallowClick = stopAuto(); return; } // cuộn trang (cancelled) không tắt
+                if (!d.on) { return; } // cuộn trang (cancelled) không tắt
                 swallowClick = true; place(d.dx, 0); void track.offsetWidth;
                 var flick = Math.abs(d.v) > 0.35 && d.v * d.dx > 0;
                 if (!cancelled && (flick || Math.abs(d.dx) > view.clientWidth * 0.2)) {
@@ -5447,7 +5595,7 @@
             view.addEventListener('click', function() {
                 if (swallowClick) { swallowClick = false; return; }
                 if (busy) return;
-                openLightbox(imgs[cur], 'Ảnh bài viết', imgs, cur);
+                tapPost(view, function() { openLightbox(imgs[cur], 'Ảnh bài viết', imgs, cur); });
             });
             // Mỗi 0,5 giây: ảnh hiện trên màn hình đủ 5 giây thì tự vuốt
             wrap._tick = function() {
@@ -5464,7 +5612,7 @@
                 var a = document.createElement('button'); a.type = 'button'; a.className = 'carousel-arrow ' + dir;
                 a.textContent = dir === 'prev' ? '‹' : '›';
                 a.setAttribute('aria-label', dir === 'prev' ? 'Ảnh trước' : 'Ảnh sau');
-                a.onclick = function(e) { e.stopPropagation(); stopAuto(); go(dir === 'prev' ? -1 : 1, 260); };
+                a.onclick = function(e) { e.stopPropagation(); go(dir === 'prev' ? -1 : 1, 260); };
                 wrap.appendChild(a);
             });
             place(0, 0); paint();
@@ -5472,7 +5620,14 @@
             return wrap;
         }
         setInterval(function() {
-            document.querySelectorAll('.carousel').forEach(function(c) { if (c._tick) c._tick(); });
+            var all = document.querySelectorAll('.carousel'), main = null, best = 1e9, mid = window.innerHeight / 2;
+            all.forEach(function(c) {
+                var r = c.querySelector('.carousel-view').getBoundingClientRect();
+                var seen = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0), far = Math.abs((r.top + r.bottom) / 2 - mid);
+                if (r.height && seen >= r.height * 0.5 && far < best) { best = far; main = c; }
+            });
+            // bài cùng id có thể nằm ở cả bảng tin lẫn trang cá nhân nên chỉ gọi đúng bài chính
+            if (main && main._tick) main._tick();
         }, 500);
 
         // Giữ nguyên ảnh đang xem và vị trí cuộn khi bảng tin vẽ lại
