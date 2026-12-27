@@ -1421,7 +1421,7 @@
         @media (prefers-reduced-motion: reduce) { .feed-card.featured, .feed-card.featured::after { animation: none; } }
         .lib-cell .lib-fav { position: absolute; top: 0; left: 0; border: 0; border-radius: 50%; background: #fff; color: #e6a100; }
         /* Viền mảnh nổi khối cho mọi bài đăng */
-        .card[data-post-id], .feed-card[data-post-id] { border: 1px solid !important; border-color: #fff #b9a3e3 #a58bd8 #fff !important;
+        .card[data-post-id], .feed-card[data-post-id], .card.ghost { border: 1px solid !important; border-color: #fff #b9a3e3 #a58bd8 #fff !important;
             box-shadow: inset 1px 1px 0 rgba(255,255,255,0.9), inset -1px -1px 0 rgba(124,58,237,0.18), 0 2px 0 rgba(124,58,237,0.22), 0 10px 22px rgba(76,29,149,0.18); }
         .feed-card.featured[data-post-id] { border: 0 !important; }
         /* Icon thanh menu: viền nổi khối */
@@ -1430,6 +1430,29 @@
             box-shadow: inset 1px 1px 1px #fff, inset -1px -2px 3px rgba(124,58,237,0.18), 0 2px 0 rgba(124,58,237,0.3), 0 5px 10px rgba(76,29,149,0.25) !important; }
         header#main-header .top-nav-row .nav-icon-btn:active, header#main-header .top-nav-row .nav-profile-btn:active {
             translate: 0 2px; box-shadow: inset 0 2px 4px rgba(76,29,149,0.3) !important; }
+        .imm .carousel { touch-action: pan-y pinch-zoom; }
+        .imm .carousel img { -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+        .swipe-pos { position: absolute; right: 10px; top: 56px; z-index: 9; padding: 2px 8px; border-radius: 10px; background: rgba(255,255,255,0.85); color: #48307a; font-size: 0.7rem; pointer-events: none; }
+        .card.swipe-on, .card.swipe-on .imm, .card.swipe-on .imm * { touch-action: pan-y pinch-zoom; }
+        .gif-size { display: inline-flex; gap: 4px; }
+        .gif-size button { flex: none; padding: 4px 10px; border: 1px solid #d9c6f5; border-radius: 14px; background: #fff; color: #48307a; font-size: 0.78rem; }
+        .gif-size button.on { background: #8b5cf6; color: #fff; }
+        .gif-tray { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: flex-start; }
+        .gif-tray:not(:empty) { padding: 10px 4px; }
+        .gif-wait { position: relative; line-height: 0; }
+        .gif-x { position: absolute; top: -9px; right: -9px; width: 18px; height: 18px; padding: 0; border: 1px solid #ccc; border-radius: 50%; background: #fff; font-size: 10px; line-height: 16px; }
+        .cmt-img { max-width: 100%; max-height: none; height: auto; }
+        .ask-box.wide div.lib-grid { gap: 16px; padding: 10px; }
+        .lib-cell.sel img { outline: 3px solid #ff4fa3; border-radius: 6px; }
+        .ask-box .lib-cell button.lib-fav, .ask-box .lib-cell button.lib-del { position: absolute; flex: none; width: 18px; height: 18px; min-height: 0; padding: 0; top: -10px; font-size: 11px; line-height: 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.3); }
+        .ask-box .lib-cell button.lib-fav { left: -10px; right: auto; }
+        .ask-box .lib-cell button.lib-del { right: -10px; }
+        .lib-hot { left: -6px; bottom: -10px; }
+        html.swiping, html.swiping body { overflow-x: clip; }
+        .card.swipe-on.dragging { overflow: visible !important; z-index: 20; }
+        .card.swipe-on > .card.ghost { position: absolute; top: -1px; width: calc(100% + 2px); margin: 0; box-sizing: border-box; pointer-events: none; }
+        .card.swipe-on > .card.ghost.left { right: calc(100% + 10px); }
+        .card.swipe-on > .card.ghost.right { left: calc(100% + 10px); }
     </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,900&display=swap" rel="stylesheet">
@@ -3970,6 +3993,17 @@
                 }).then(function() { delete statCache[id]; }, function() {});
             });
         }
+        var viewCount = {}, viewWatch = {};
+        function watchViews(id) {
+            if (viewWatch[id]) return;
+            viewWatch[id] = db.ref('postMusic').orderByKey().startAt('stat_' + id + '_').endAt('stat_' + id + '_\uf8ff');
+            viewWatch[id].on('value', function(snap) {
+                var n = 0;
+                snap.forEach(function(c) { try { n += JSON.parse(c.val().data).views || 0; } catch (e) {} });
+                viewCount[id] = n; delete statCache[id];
+                document.querySelectorAll('[data-eye="' + id + '"] span').forEach(function(e) { e.textContent = n; });
+            }, function() { delete viewWatch[id]; });
+        }
         function loadStats(id) {
             statCache[id] = statCache[id] || Promise.all(Object.keys(usersMap).map(function(uid) {
                 return db.ref('postMusic/stat_' + id + '_' + uid).once('value').then(function(s) {
@@ -4064,7 +4098,8 @@
             e.onclick = function(ev) { ev.stopPropagation(); window.open(k.link, '_blank', 'noopener,noreferrer'); };
             return e;
         }
-        function openStickerLib(onPick) {
+        function openStickerLib(onPick, multi) {
+            var picked = [], done = h('button', 'btn-primary', 'Thêm (0)'); done.type = 'button';
             var me = currentUser.uid, mu = usersMap[me] || {}, favs = Object.assign({}, mu.favStk), all = [], run = 0;
             var m = sheet('🧩 Kho sticker'), source = h('select', 'x-field'), group = h('select', 'x-field'), grid = h('div', 'lib-grid');
             source.add(new Option('🔥 Kho chung (hot nhất)', 'all'));
@@ -4080,7 +4115,15 @@
             var file = h('input'); file.type = 'file'; file.accept = 'image/*,.gif,.png,.webp'; file.hidden = true;
             var up = h('button', 'btn-soft', '⬆ Ảnh/GIF từ máy'); up.type = 'button'; up.onclick = function() { file.click(); };
             if (!onPick) share.style.display = 'none';
-            function choose(data) { m.back.remove(); onPick(data); }
+            function count() { done.textContent = 'Thêm (' + picked.length + ')'; }
+            function choose(data, cell) {
+                if (!multi) { m.back.remove(); return onPick(data); }
+                var n = picked.indexOf(data);
+                if (n >= 0 && cell) picked.splice(n, 1); else if (n < 0) { if (picked.length >= 6) return showToast('Tối đa 6 ảnh mỗi lần gửi.'); picked.push(data); }
+                if (cell) cell.classList.toggle('sel', picked.indexOf(data) >= 0);
+                count();
+            }
+            done.onclick = function() { m.back.remove(); onPick(picked); };
             function fav(x) {
                 if (favs[x.id]) delete favs[x.id]; else favs[x.id] = true;
                 db.ref('users/' + me + '/favStk/' + x.id).set(favs[x.id] || null).catch(function() { showToast('Chưa lưu được yêu thích.'); });
@@ -4091,11 +4134,11 @@
                 var list = all.filter(function(x) { return (!group.value || x.group === group.value) && (source.value !== 'fav' || favs[x.id]); });
                 if (!list.length) grid.textContent = 'Chưa có sticker nào ở đây.';
                 list.forEach(function(x, n) {
-                    var cell = h('div', 'lib-cell'), img = h('img'); img.src = x.data; img.alt = x.group;
+                    var cell = h('div', 'lib-cell' + (picked.indexOf(x.data) >= 0 ? ' sel' : '')), img = h('img'); img.src = x.data; img.alt = x.group;
                     img.onclick = function() {
                         if (!onPick) return fav(x);
                         db.ref('stickerLib/' + x.id + '/uses').transaction(function(v) { return v === null ? v : v + 1; });
-                        choose(x.data);
+                        choose(x.data, cell);
                     };
                     var star = h('button', 'lib-fav', favs[x.id] ? '★' : '☆'); star.type = 'button'; star.title = 'Yêu thích'; star.onclick = function() { fav(x); };
                     cell.appendChild(img); cell.appendChild(star);
@@ -4134,21 +4177,64 @@
                 }, function() { if (turn === run) grid.textContent = 'Chưa mở được kho, kiểm tra quyền đọc stickerLib.'; });
             }
             file.onchange = function() {
-                var f = file.files[0]; file.value = ''; if (!f) return;
-                readOverlay(f).then(function(data) {
+                var files = Array.from(file.files); file.value = '';
+                files.forEach(function(f) { readOverlay(f).then(function(data) {
                     if (data.length > 700000) return showToast('Sticker tối đa khoảng 500 KB.');
                     if (onPick && !share.box.checked) return choose(data);
                     db.ref('stickerLib').push().set({ authorId: me, data: data, group: name.value.trim() || 'Khác', uses: 0, createdAt: Date.now() })
                         .then(function() { if (onPick) choose(data); else { showToast('Đã tải lên.'); load(); } }, function() { showToast('Chưa tải lên được, kiểm tra quyền kho sticker.'); });
-                }).catch(function(e) { showToast((e && e.message) || 'Không đọc được ảnh này.'); });
+                }).catch(function(e) { showToast((e && e.message) || 'Không đọc được ảnh này.'); }); });
             };
+            file.multiple = Boolean(multi);
             source.onchange = load; group.onchange = draw;
-            [source, group, grid, mine, name, share, up, file, m.close].forEach(function(e) { m.box.appendChild(e); });
+            [source, group, grid, mine, name, share, up, file, done, m.close].forEach(function(e) { m.box.appendChild(e); });
+            if (!multi) done.style.display = 'none';
             load();
+        }
+        var pend = {};
+        function gifTray(key) {
+            var box = h('div', 'gif-tray');
+            box.paint = function() {
+                var p = pend[key]; box.textContent = '';
+                if (!p || !p.list.length) return;
+                p.list.forEach(function(src, n) {
+                    var c = h('span', 'gif-wait'), img = h('img'), x = h('button', 'gif-x', '✕'); img.src = src; img.style.width = p.size / 2 + 'px'; x.type = 'button';
+                    x.onclick = function() { p.list.splice(n, 1); box.paint(); };
+                    c.appendChild(img); c.appendChild(x); box.appendChild(c);
+                });
+                var bar = h('span', 'gif-size');
+                [[90, 'Nhỏ'], [140, 'Vừa'], [220, 'Lớn']].forEach(function(o) {
+                    var z = h('button', p.size === o[0] ? 'on' : '', o[1]); z.type = 'button';
+                    z.onclick = function(e) {
+                        e.stopPropagation(); p.size = o[0];
+                        Array.prototype.forEach.call(bar.children, function(c) { c.classList.toggle('on', c === z); });
+                        box.querySelectorAll('.gif-wait img').forEach(function(i) { i.style.width = p.size / 2 + 'px'; });
+                    };
+                    bar.appendChild(z);
+                });
+                box.appendChild(bar);
+            };
+            box.add = function(list) {
+                var p = pend[key] = pend[key] || { list: [], size: 140 };
+                list.forEach(function(d) {
+                    var total = p.list.reduce(function(n, x) { return n + x.length; }, d.length);
+                    if (p.list.length >= 6 || total > 2000000) return showToast('Tối đa 6 ảnh, tổng khoảng 1,5 MB.');
+                    p.list.push(d);
+                });
+                box.paint();
+            };
+            box.paint();
+            return box;
+        }
+        function addGifs(target, m) {
+            (Array.isArray(m.images) ? m.images : []).forEach(function(src) {
+                if (!/^data:image\//.test(src)) return;
+                var img = h('img', 'cmt-img'); img.src = src; img.style.width = (+m.imgSize || 140) + 'px'; target.appendChild(img);
+            });
         }
         function stickerButton(onPick) {
             var b = h('button', 'btn-soft', '🧩'); b.type = 'button'; b.title = 'Sticker / GIF';
-            b.onclick = function() { openStickerLib(onPick); };
+            b.onclick = function() { openStickerLib(onPick, true); };
             return b;
         }
         function stickerEl(k) {
@@ -5073,7 +5159,8 @@
                                 var im = document.createElement('img'); im.className = 'msg-img clickable-img'; im.src = m.image; im.onclick = function() { openLightbox(m.image, 'Ảnh trong nhóm'); };
                                 bubble.appendChild(im);
                             }
-                            if (m.text) {
+                            addGifs(bubble, m);
+                        if (m.text) {
                                 var txt = document.createElement('div'); renderTextWithLinks(txt, m.text);
                                 bubble.appendChild(txt);
                             }
@@ -5086,7 +5173,7 @@
                             var recBtn = document.createElement('button'); recBtn.type = 'button'; recBtn.className = 'msg-action-btn'; recBtn.textContent = 'Thu hồi';
                             recBtn.onclick = function() {
                                 if (!confirm('Thu hồi tin nhắn này?')) return;
-                                db.ref('groupMessages/' + selectedGroupId + '/' + c.key).update({ recalled: true, text: '', image: null });
+                                db.ref('groupMessages/' + selectedGroupId + '/' + c.key).update({ recalled: true, text: '', image: null, images: null });
                             };
                             meta.appendChild(recBtn);
                         }
@@ -5122,6 +5209,7 @@
                             var im = document.createElement('img'); im.className = 'msg-img clickable-img'; im.src = m.image; im.onclick = function() { openLightbox(m.image, 'Ảnh trong tin nhắn'); };
                             bubble.appendChild(im);
                         }
+                        addGifs(bubble, m);
                         if (m.text) {
                             var txt = document.createElement('div'); renderTextWithLinks(txt, m.text);
                             bubble.appendChild(txt);
@@ -5147,7 +5235,7 @@
                             var recBtn = document.createElement('button'); recBtn.type = 'button'; recBtn.className = 'msg-action-btn'; recBtn.textContent = 'Thu hồi';
                             recBtn.onclick = function() {
                                 if (!confirm('Thu hồi tin nhắn này?')) return;
-                                db.ref('messages/' + cid + '/' + c.key).update({ recalled: true, text: '', image: null });
+                                db.ref('messages/' + cid + '/' + c.key).update({ recalled: true, text: '', image: null, images: null });
                             };
                             meta.appendChild(recBtn);
                         }
@@ -5176,14 +5264,16 @@
             document.getElementById('chat-error').textContent = '';
             if (!currentUser) return;
             var input = document.getElementById('chat-input'); var text = input.value.trim();
-            if (!text && !draftChatImage) return;
+            var key = chatKey(), p = pend[key] || { list: [] };
+            if (!text && !draftChatImage && !p.list.length) return;
             var payload = { senderId: currentUser.uid, text: text, createdAt: Date.now() };
             if (draftChatImage) payload.image = draftChatImage;
+            if (p.list.length) { payload.images = p.list.slice(); payload.imgSize = p.size; }
 
             if (chatMode === 'group') {
                 if (!selectedGroupId) return (document.getElementById('chat-error').textContent = 'Hãy chọn hoặc tạo một nhóm trước.');
                 db.ref('groupMessages/' + selectedGroupId).push().set(payload).then(function() {
-                    input.value = ''; draftChatImage = null;
+                    input.value = ''; draftChatImage = null; delete pend[key]; paintChatTray();
                     document.getElementById('chat-attachment-preview').classList.add('hidden');
                 });
                 return;
@@ -5191,13 +5281,20 @@
 
             if (!selectedChatUid || !friendsMap[selectedChatUid]) return (document.getElementById('chat-error').textContent = 'Chỉ có thể nhắn tin với bạn bè.');
             db.ref('messages/' + chatIdFor(currentUser.uid, selectedChatUid)).push().set(payload).then(function() {
-                input.value = ''; draftChatImage = null;
+                input.value = ''; draftChatImage = null; delete pend[key]; paintChatTray();
                 document.getElementById('chat-attachment-preview').classList.add('hidden');
                 setTypingStatus(false);
             });
         }
         document.getElementById('chat-send-btn').onclick = sendMessage;
-        document.getElementById('chat-sticker-btn').onclick = function() { openStickerLib(function(data) { draftChatImage = data; sendMessage(); }); };
+        function chatKey() { return 'm:' + (chatMode === 'group' ? selectedGroupId : selectedChatUid); }
+        function paintChatTray() {
+            var old = document.getElementById('chat-gif-tray'); if (old) old.remove();
+            var row = document.getElementById('chat-input').parentNode, t = gifTray(chatKey()); t.id = 'chat-gif-tray';
+            row.parentNode.insertBefore(t, row); return t;
+        }
+        document.getElementById('view-chat').addEventListener('click', function(e) { if (!e.target.closest('.gif-tray, .gif-wait')) setTimeout(paintChatTray, 0); });
+        document.getElementById('chat-sticker-btn').onclick = function() { var key = chatKey(); openStickerLib(function(list) { if (key === chatKey()) paintChatTray().add(list); }, true); };
         document.getElementById('chat-input').onkeydown = function(e) { if (e.key === 'Enter') sendMessage(); };
 
         var searchScope = 'all-users';
@@ -5369,6 +5466,8 @@
             container.innerHTML = '';
             if (!list.length) { container.innerHTML = '<div class="loading-text">Chưa có bài viết nào.</div>'; return; }
             list.forEach(function(post, idx) {
+                var slot = isFeed ? post.id : '', st = swipeMode[slot];
+                if (st) post = authorPosts(post).filter(function(q) { return q.id === st.id; })[0] || post;
                 var authorId = post.authorId || post.uid || '';
                 var text = typeof post.text === 'string' ? post.text : '';
                 var imgs = Array.isArray(post.images) ? post.images : (post.image ? [post.image] : []);
@@ -5384,11 +5483,11 @@
                         if (item.replies && typeof item.replies === 'object') {
                             Object.keys(item.replies).forEach(function(rid) {
                                 var r = item.replies[rid];
-                                if (r && typeof r === 'object') replies.push({ id: rid, authorId: r.authorId || '', authorEmail: r.authorEmail || '', text: r.text || '', image: r.image || '', createdAt: r.createdAt || 0, likes: (r.likes && typeof r.likes === 'object') ? r.likes : {} });
+                                if (r && typeof r === 'object') replies.push({ id: rid, authorId: r.authorId || '', authorEmail: r.authorEmail || '', text: r.text || '', image: r.image || '', images: r.images, imgSize: r.imgSize, createdAt: r.createdAt || 0, likes: (r.likes && typeof r.likes === 'object') ? r.likes : {} });
                             });
                             replies.sort(function(a, b) { return a.createdAt - b.createdAt; });
                         }
-                        comments.push({ id: cid, authorId: item.authorId || '', authorEmail: item.authorEmail || '', text: item.text || '', image: item.image || '', createdAt: item.createdAt || 0, likes: (item.likes && typeof item.likes === 'object') ? item.likes : {}, replies: replies });
+                        comments.push({ id: cid, authorId: item.authorId || '', authorEmail: item.authorEmail || '', text: item.text || '', image: item.image || '', images: item.images, imgSize: item.imgSize, createdAt: item.createdAt || 0, likes: (item.likes && typeof item.likes === 'object') ? item.likes : {}, replies: replies });
                     });
                     comments.sort(function(a, b) { return a.createdAt - b.createdAt; });
                 }
@@ -5595,12 +5694,14 @@
                 var eyeBtn = document.createElement('button'); eyeBtn.type = 'button'; eyeBtn.className = 'comment-toggle-btn eye-btn';
                 eyeBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.500 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>·</span>';
                 eyeBtn.setAttribute('aria-label', 'Thống kê lượt xem'); eyeBtn.onclick = function() { showStats(post.id); };
-                if (statCache[post.id]) statCache[post.id].then(function(v) { eyeBtn.querySelector('span').textContent = v.views; });
+                eyeBtn.setAttribute('data-eye', post.id); if (post.id in viewCount) eyeBtn.querySelector('span').textContent = viewCount[post.id];
+                watchViews(post.id);
                 footer.appendChild(eyeBtn); card.appendChild(footer);
                 card.postImages = Array.isArray(post.images) && post.images.length ? post.images : (post.image ? [post.image] : null);
                 card.postAuthor = post.authorId || post.uid;
                 card.postStickers = post.stickers || [];
                 card.slideAt = slideIndex[post.id] || 0;
+                card.slotId = slot; if (slot) card.setAttribute('data-slot', slot);
                 immersive(card);
 
                 var cList = document.createElement('div'); cList.className = 'comment-list';
@@ -5616,7 +5717,7 @@
                     var cRel = createRelationBadge(c.authorId);
                     if (cRel) cAuth.appendChild(cRel);
                     cAuth.onclick = function() { if (c.authorId) switchTab('profile', c.authorId); };
-                    var cTxt = document.createElement('div'); cTxt.className = 'comment-text'; renderTextWithLinks(cTxt, c.text); if (/^data:image\//.test(c.image)) { var cPic = h('img', 'cmt-img'); cPic.src = c.image; cTxt.appendChild(cPic); }
+                    var cTxt = document.createElement('div'); cTxt.className = 'comment-text'; renderTextWithLinks(cTxt, c.text); if (/^data:image\//.test(c.image)) { var cPic = h('img', 'cmt-img'); cPic.src = c.image; cTxt.appendChild(cPic); } addGifs(cTxt, c);
                     var cMeta = document.createElement('div'); cMeta.className = 'comment-meta-row';
                     var cTm = document.createElement('span'); cTm.className = 'comment-time'; cTm.textContent = formatTime(c.createdAt);
                     var cLike = document.createElement('button'); cLike.type = 'button'; cLike.className = 'comment-like-btn' + (cLiked ? ' liked' : '');
@@ -5641,7 +5742,7 @@
                             var rItem = document.createElement('div'); rItem.className = 'reply-item';
                             var rBody = document.createElement('div');
                             var rAuth = document.createElement('div'); rAuth.className = 'comment-author'; rAuth.textContent = '@' + getUserName(r.authorId, r.authorEmail); rAuth.onclick = function(e) { e.stopPropagation(); if (r.authorId) switchTab('profile', r.authorId); };
-                            var rTxt = document.createElement('div'); rTxt.className = 'comment-text'; renderTextWithLinks(rTxt, r.text); if (/^data:image\//.test(r.image)) { var rPic = h('img', 'cmt-img'); rPic.src = r.image; rTxt.appendChild(rPic); }
+                            var rTxt = document.createElement('div'); rTxt.className = 'comment-text'; renderTextWithLinks(rTxt, r.text); if (/^data:image\//.test(r.image)) { var rPic = h('img', 'cmt-img'); rPic.src = r.image; rTxt.appendChild(rPic); } addGifs(rTxt, r);
                             var rMeta = document.createElement('div'); rMeta.className = 'comment-meta-row';
                             var rTm = document.createElement('span'); rTm.className = 'comment-time'; rTm.textContent = formatTime(r.createdAt);
                             var rLike = document.createElement('button'); rLike.type = 'button'; rLike.className = 'comment-like-btn' + (rLiked ? ' liked' : '');
@@ -5664,13 +5765,14 @@
                         var rSend = document.createElement('button'); rSend.type = 'button'; rSend.className = 'reply-send-btn'; rSend.textContent = 'Gửi';
                         var rCancel = document.createElement('button'); rCancel.type = 'button'; rCancel.className = 'btn-soft'; rCancel.textContent = '✕';
                         function doReply() {
-                            var v = rInp.value.trim(); if (!v) return;
+                            var v = rInp.value.trim(), key = 'r:' + post.id + ':' + c.id, p = pend[key] || { list: [] }; if (!v && !p.list.length) return;
+                                        delete pend[key];
                             openComments[post.id] = true; delete activeReplyBox[replyKey];
-                            db.ref('posts/' + post.id + '/comments/' + c.id + '/replies').push().set({ authorId: currentUser.uid, authorEmail: currentUser.email, text: v, createdAt: Date.now() });
+                            db.ref('posts/' + post.id + '/comments/' + c.id + '/replies').push().set({ authorId: currentUser.uid, authorEmail: currentUser.email, text: v, images: p.list, imgSize: p.size || 140, createdAt: Date.now() }).catch(function() { pend[key] = p; showToast('Chưa gửi được.'); });
                         }
                         rSend.onclick = doReply; rInp.onkeydown = function(e) { if (e.key === 'Enter') doReply(); };
                         rCancel.onclick = function() { delete activeReplyBox[replyKey]; renderAllPosts(); };
-                        rForm.appendChild(rInp); rForm.appendChild(stickerButton(function(data) { openComments[post.id] = true; delete activeReplyBox[replyKey]; db.ref('posts/' + post.id + '/comments/' + c.id + '/replies').push().set({ authorId: currentUser.uid, authorEmail: currentUser.email, text: '', image: data, createdAt: Date.now() }).catch(function() { showToast('Chưa gửi được.'); }); })); rForm.appendChild(rSend); rForm.appendChild(rCancel); cItem.appendChild(rForm);
+                        var rTray = gifTray('r:' + post.id + ':' + c.id); rForm.appendChild(stickerButton(rTray.add)); rForm.appendChild(rInp); rForm.appendChild(rSend); rForm.appendChild(rCancel); cItem.appendChild(rTray); cItem.appendChild(rForm);
                     }
                     cList.appendChild(cItem);
                 });
@@ -5679,12 +5781,12 @@
                 var cInp = document.createElement('input'); cInp.type = 'text'; cInp.placeholder = 'Viết bình luận...';
                 var cSend = document.createElement('button'); cSend.type = 'button'; cSend.className = 'comment-send-btn'; cSend.textContent = 'Gửi';
                 function doComment() {
-                    var v = cInp.value.trim(); if (!v) return;
+                    var v = cInp.value.trim(), key = 'c:' + post.id, p = pend[key] || { list: [] }; if (!v && !p.list.length) return;
                     openComments[post.id] = true;
-                    db.ref('posts/' + post.id + '/comments').push().set({ authorId: currentUser.uid, authorEmail: currentUser.email, text: v, createdAt: Date.now() }).then(function() { cInp.value = ''; });
+                    db.ref('posts/' + post.id + '/comments').push().set({ authorId: currentUser.uid, authorEmail: currentUser.email, text: v, images: p.list, imgSize: p.size || 140, createdAt: Date.now() }).then(function() { cInp.value = ''; delete pend[key]; cTray.paint(); }, function() { showToast('Chưa gửi được.'); });
                 }
                 cSend.onclick = doComment; cInp.onkeydown = function(e) { if (e.key === 'Enter') doComment(); };
-                cForm.appendChild(cInp); cForm.appendChild(stickerButton(function(data) { openComments[post.id] = true; db.ref('posts/' + post.id + '/comments').push().set({ authorId: currentUser.uid, authorEmail: currentUser.email, text: '', image: data, createdAt: Date.now() }).catch(function() { showToast('Chưa gửi được.'); }); })); cForm.appendChild(cSend); cBox.appendChild(cList); cBox.appendChild(cForm); card.appendChild(cBox);
+                cForm.appendChild(cInp); var cTray = gifTray('c:' + post.id); cForm.appendChild(stickerButton(cTray.add)); cForm.appendChild(cSend); cBox.appendChild(cList); cBox.appendChild(cTray); cBox.appendChild(cForm); card.appendChild(cBox);
                 container.appendChild(card);
             });
             attachCommentScrollCollapse(container);
@@ -5759,7 +5861,9 @@
         function tapPost(view, zoom) {
             var imm = view.closest('.imm');
             if (!imm) return zoom();
-            shownInfo[imm.parentNode.getAttribute('data-post-id')] = imm.classList.toggle('show');
+            var on = imm.classList.toggle('show');
+            if (on) document.querySelectorAll('.imm.show').forEach(function(o) { if (o !== imm) { o.classList.remove('show'); delete shownInfo[o.parentNode.getAttribute('data-post-id')]; } });
+            shownInfo[imm.parentNode.getAttribute('data-post-id')] = on;
         }
         var hideQueued = false;
         window.addEventListener('scroll', function() {
@@ -5769,11 +5873,92 @@
                 hideQueued = false;
                 document.querySelectorAll('.imm.show').forEach(function(imm) {
                     var r = imm.getBoundingClientRect();
-                    if (Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0) >= r.height * 0.5) return;
+                    if (Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0) >= r.height * 0.7) return;
                     imm.classList.remove('show'); delete shownInfo[imm.parentNode.getAttribute('data-post-id')];
                 });
             });
         }, { passive: true, capture: true });
+        var swipeMode = {}; // bài gốc trên bảng tin -> { on, id: bài đang xem }
+        function authorPosts(p) {
+            var who = p.authorId || p.uid;
+            return postsList.filter(function(q) { return (q.authorId || q.uid) === who && canSee(q); }).sort(function(x, y) { return (y.createdAt || 0) - (x.createdAt || 0); });
+        }
+        function swipeDoor(card, footer, zoom) {
+            var slot = card.slotId, id = card.getAttribute('data-post-id');
+            var post = postsList.filter(function(p) { return p.id === id; })[0];
+            var list = post ? authorPosts(post) : [];
+            if (!slot || list.length < 2 || !card.querySelector('.imm')) return footer.appendChild(zoom);
+            var at = list.indexOf(post), wrap = card.querySelector('.imm');
+            footer.appendChild(zoom);
+            function redraw() {
+                var top = card.getBoundingClientRect().top, box = card.parentNode;
+                renderAllPosts();
+                var next = box.querySelector('[data-slot="' + slot + '"]');
+                if (next) window.scrollBy({ top: next.getBoundingClientRect().top - top, behavior: 'instant' });
+                return next;
+            }
+            card.classList.add('swipe-on');
+            wrap.appendChild(h('span', 'swipe-pos', (at + 1) + '/' + list.length));
+            var drag = null, swallow = false, ghosts = [];
+            function ghost(q, side) {
+                if (!q) return;
+                var box = document.createElement('div'), keep = swipeMode[q.id]; delete swipeMode[q.id];
+                renderPostsInto(box, [q], true);
+                if (keep) swipeMode[q.id] = keep;
+                var g = box.querySelector('.card'); if (!g) return;
+                g.classList.toggle('featured', card.classList.contains('featured'));
+                g.classList.remove('swipe-on'); g.classList.add('ghost', side);
+                // Bỏ mã bài để không bị tính lượt xem khi mới chỉ lướt ngang qua
+                g.removeAttribute('data-post-id'); g.removeAttribute('data-slot');
+                card.appendChild(g); ghosts.push(g);
+            }
+            function clearGhosts() {
+                ghosts.forEach(function(g) { g.remove(); }); ghosts = [];
+                card.classList.remove('dragging'); document.documentElement.classList.remove('swiping');
+            }
+            card.addEventListener('pointerdown', function(e) {
+                drag = null; swallow = false;
+                if (e.button > 0 || e.target.closest('input, select, textarea, .comments-box')) return;
+                // Chỉ 1/4 trên và 1/4 dưới khung ảnh mới chuyển bài; phần giữa để vuốt ảnh
+                var r = wrap.getBoundingClientRect(), y = (e.clientY - r.top) / r.height;
+                if (y < 0 || y > 1 || (y > 0.25 && y < 0.75)) return;
+                drag = { x: e.clientX, y: e.clientY, dx: 0, mine: false, t: e.timeStamp };
+            }, true);
+            card.addEventListener('pointermove', function(e) {
+                if (!drag) return;
+                var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+                if (!drag.mine) {
+                    if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(dy)) return;
+                    drag.mine = true; card.setPointerCapture(e.pointerId);
+                    clearGhosts(); card.classList.add('dragging'); document.documentElement.classList.add('swiping');
+                    ghost(list[at - 1], 'left'); ghost(list[at + 1], 'right');
+                }
+                e.stopPropagation();
+                var end = dx < 0 ? at === list.length - 1 : at === 0;
+                drag.dx = end ? dx / 4 : dx; drag.end = end;
+                card.style.transform = 'translateX(' + drag.dx + 'px)'; swipeHold = Date.now() + 5000;
+            }, true);
+            function release(e) {
+                var d = drag; drag = null;
+                if (!d || !d.mine) return;
+                swallow = true;
+                var go = e.type === 'pointerup' && !d.end && (Math.abs(d.dx) > card.offsetWidth * 0.22 || (Math.abs(d.dx) > 30 && e.timeStamp - d.t < 250));
+                var dir = d.dx < 0 ? 1 : -1, w = card.offsetWidth + 10;
+                var move = card.animate([{ transform: 'translateX(' + d.dx + 'px)' }, { transform: 'translateX(' + (go ? -dir * w : 0) + 'px)' }], { duration: 280, easing: 'cubic-bezier(.22,.8,.26,1)', fill: 'forwards' });
+                card.style.transform = '';
+                move.onfinish = function() {
+                    swipeHold = 0;
+                    if (!go) { move.cancel(); return clearGhosts(); }
+                    delete shownInfo[id]; delete shownInfo[list[at + dir].id];
+                    swipeMode[slot] = { id: list[at + dir].id };
+                    document.documentElement.classList.remove('swiping');
+                    redraw();
+                };
+            }
+            card.addEventListener('pointerup', release, true);
+            card.addEventListener('pointercancel', release, true);
+            card.addEventListener('click', function(e) { if (swallow) { e.stopPropagation(); e.preventDefault(); } swallow = false; }, true);
+        }
         function immersive(card) {
             var car = card.querySelector('.carousel');
             if (!car) return;
@@ -5814,7 +5999,7 @@
                 };
                 // nút tự vuốt và đĩa CD nằm cạnh con mắt
                 [car.querySelector('.carousel-auto'), card.querySelector('.music-ctl')].forEach(function(b) { if (b) footer.appendChild(b); });
-                footer.appendChild(zoom);
+                swipeDoor(card, footer, zoom);
             }
         }
 
