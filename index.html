@@ -1041,7 +1041,7 @@
         .post-content { font-size: 15px; }
         #post-title::placeholder { color: #ff5cab; }
         .carousel-view { overflow: hidden; border-radius: 14px; touch-action: pan-y pinch-zoom; }
-        .carousel-track { display: flex; will-change: transform; user-select: none; -webkit-user-select: none; }
+        .carousel-track { display: flex; user-select: none; -webkit-user-select: none; }
         .carousel-slide { flex: 0 0 100%; min-width: 0; aspect-ratio: 1 / 1; overflow: hidden; background: #faf5f8; }
         .carousel-slide img { width: 100%; height: 100%; object-fit: cover; display: block; -webkit-touch-callout: none; }
         .music-library { max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
@@ -1237,8 +1237,8 @@
 
         .post-footer .comment-toggle-btn.c-toggle.active { background: #ffe3f1; border-color: #e6006f; color: #e6006f; }
         .post-footer .c-toggle.active svg { stroke: #e6006f; }
-        .carousel-track { backface-visibility: hidden; }
-        .carousel-slide img { transform: translateZ(0); }
+        
+        
 
         .ask-back, #menu-sheet { z-index: 1200; }
         .ask-box { width: min(300px, 86vw); padding: 20px; border-radius: 20px; background: #fff; text-align: center; font-weight: 600; color: #2a1247; }
@@ -5894,8 +5894,35 @@
             }
             card.classList.add('swipe-on');
             wrap.appendChild(h('span', 'swipe-pos', (at + 1) + '/' + list.length));
-            var drag = null, swallow = false;
+            var drag = null, swallow = false, side = null, moving = false;
+            // Dựng bài kế bên, đặt sát bài hiện tại, cách đúng bằng khoảng cách dọc giữa các bài
+            function gapPx() { return parseFloat(getComputedStyle(card).marginBottom) || 16; }
+            function dropSide() {
+                if (side) side.el.remove();
+                side = null;
+            }
+            function showSide(dir) {
+                if (side && side.dir === dir) return;
+                dropSide();
+                var target = list[at + dir];
+                var base = postsList.filter(function(p) { return p.id === slot; })[0];
+                if (!target || !base) return;
+                var tmp = document.createElement('div'), old = swipeMode[slot];
+                swipeMode[slot] = { id: target.id };
+                renderPostsInto(tmp, [base], true);
+                if (old) swipeMode[slot] = old; else delete swipeMode[slot];
+                var el = tmp.firstChild;
+                el.removeAttribute('id'); el.removeAttribute('data-slot');
+                el.classList.toggle('featured', card.classList.contains('featured'));
+                card.parentNode.style.position = 'relative';
+                el.style.cssText += ';position:absolute;margin:0;pointer-events:none;transition:none;width:' + card.offsetWidth + 'px;top:' +
+                    card.offsetTop + 'px;left:' + (card.offsetLeft + dir * (card.offsetWidth + gapPx())) + 'px';
+                card.parentNode.appendChild(el);
+                side = { el: el, dir: dir };
+            }
+            function clip(on) { document.documentElement.style.overflowX = document.body.style.overflowX = on ? 'clip' : ''; }
             card.addEventListener('pointerdown', function(e) {
+                if (moving) return;
                 drag = null; swallow = false;
                 if (e.button > 0 || e.target.closest('input, select, textarea, .comments-box')) return;
                 // Chỉ 1/4 trên và 1/4 dưới khung ảnh mới chuyển bài; phần giữa để vuốt ảnh
@@ -5913,22 +5940,36 @@
                 e.stopPropagation();
                 var end = dx < 0 ? at === list.length - 1 : at === 0;
                 drag.dx = end ? dx / 4 : dx; drag.end = end;
+                swipeHold = Date.now() + 5000;
+                clip(true);
+                if (end || !dx) dropSide(); else showSide(dx < 0 ? 1 : -1);
+                card.style.transition = 'none';
                 card.style.transform = 'translateX(' + drag.dx + 'px)';
+                if (side) side.el.style.transform = card.style.transform;
             }, true);
             function release(e) {
                 var d = drag; drag = null;
                 if (!d || !d.mine) return;
                 swallow = true;
                 var go = e.type === 'pointerup' && !d.end && (Math.abs(d.dx) > card.offsetWidth * 0.22 || (Math.abs(d.dx) > 30 && e.timeStamp - d.t < 250));
-                var dir = d.dx < 0 ? 1 : -1, w = card.offsetWidth;
-                var move = card.animate([{ transform: 'translateX(' + d.dx + 'px)', opacity: 1 }, { transform: 'translateX(' + (go ? -dir * w : 0) + 'px)', opacity: go ? 0.3 : 1 }], { duration: 220, easing: 'ease-out', fill: 'forwards' });
+                var dir = d.dx < 0 ? 1 : -1, w = card.offsetWidth + gapPx();
+                if (go) showSide(dir); // vuốt rất nhanh thì bài kế vẫn phải có sẵn
+                var frames = [{ transform: 'translateX(' + d.dx + 'px)' }, { transform: 'translateX(' + (go ? -dir * w : 0) + 'px)' }];
+                var timing = { duration: 240, easing: 'cubic-bezier(.22,.8,.26,1)', fill: 'forwards' };
+                var move = card.animate(frames, timing);
+                if (side) side.el.animate(frames, timing);
                 card.style.transform = '';
+                moving = true;
                 move.onfinish = function() {
-                    if (!go) return move.cancel();
-                    delete shownInfo[id]; delete shownInfo[list[at + dir].id];
-                    swipeMode[slot] = { id: list[at + dir].id };
-                    var next = redraw();
-                    if (next) next.animate([{ transform: 'translateX(' + dir * w + 'px)', opacity: 0.3 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.22,.8,.26,1)' });
+                    moving = false; swipeHold = 0;
+                    if (go) {
+                        delete shownInfo[id]; delete shownInfo[list[at + dir].id];
+                        swipeMode[slot] = { id: list[at + dir].id };
+                        redraw();
+                    } else {
+                        move.cancel(); card.style.transition = '';
+                    }
+                    dropSide(); clip(false);
                 };
             }
             card.addEventListener('pointerup', release, true);
@@ -6026,6 +6067,15 @@
         var autoStopped = {};
         var viewedMs = {};
         var ringPos = {}, ringLast = {};
+        // Carousel sắp vào màn hình thì giải mã sẵn ảnh trước, hiện tại, sau
+        var nearObserver = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver(function(entries) {
+            entries.forEach(function(en) {
+                if (!en.isIntersecting) return;
+                en.target.querySelectorAll('.carousel-slide img').forEach(function(im) {
+                    if (im.decode) im.decode().catch(function() {});
+                });
+            });
+        }, { rootMargin: '800px 0px' });
         function buildCarousel(post, imgs) {
             var crops = post.crops || [], n = imgs.length;
             var cur = (slideIndex[post.id] || 0) % n;
@@ -6060,7 +6110,7 @@
             }
             function place(px, ms) {
                 track.style.transition = ms ? 'transform ' + ms + 'ms cubic-bezier(.22,.8,.26,1)' : 'none';
-                track.style.transform = 'translate3d(calc(-100% + ' + px + 'px), 0, 0)';
+                track.style.transform = px || ms ? 'translate3d(calc(-100% + ' + px + 'px), 0, 0)' : 'translateX(-100%)';
             }
             var busy = false, drag = null, swallowClick = false, finish = null, frame = 0;
             function go(dir, ms, soft) {
@@ -6170,6 +6220,7 @@
                 wrap.appendChild(a);
             });
             place(0, 0); paint();
+            if (nearObserver) nearObserver.observe(wrap);
             wrap.appendChild(dots);
             return wrap;
         }
