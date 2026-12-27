@@ -5438,6 +5438,7 @@
                 return true;
             });
             if (feedFilter === 'all') filteredFeed.sort(function(a, b) { return featuredScore(b) - featuredScore(a); });
+            findRuns(filteredFeed);
             renderPostsInto(document.getElementById('feed-container'), filteredFeed, true);
             if (currentTab === 'profile') {
                 var uid = viewingUid || currentUser.uid;
@@ -5462,7 +5463,7 @@
             if (!list.length) { container.innerHTML = '<div class="loading-text">Chưa có bài viết nào.</div>'; return; }
             list.forEach(function(post, idx) {
                 var slot = isFeed ? post.id : '', st = swipeMode[slot];
-                if (st) post = authorPosts(post).filter(function(q) { return q.id === st.id; })[0] || post;
+                if (st) post = swipePosts(post, slot).filter(function(q) { return q.id === st.id; })[0] || post;
                 var authorId = post.authorId || post.uid || '';
                 var text = typeof post.text === 'string' ? post.text : '';
                 var imgs = Array.isArray(post.images) ? post.images : (post.image ? [post.image] : []);
@@ -5878,10 +5879,27 @@
             var who = p.authorId || p.uid;
             return postsList.filter(function(q) { return (q.authorId || q.uid) === who && canSee(q); }).sort(function(x, y) { return (y.createdAt || 0) - (x.createdAt || 0); });
         }
+        // Cụm 2–5 bài liền nhau của cùng một người trên trang chủ: id bài -> các bài còn lại trong cụm
+        var runMates = {};
+        function findRuns(list) {
+            runMates = {};
+            function who(p) { return p.authorId || p.uid || ''; }
+            for (var i = 0, j; i < list.length; i = j) {
+                for (j = i + 1; j < list.length && who(list[i]) && who(list[j]) === who(list[i]); j++);
+                if (j - i < 2 || j - i > 5) continue;
+                var ids = list.slice(i, j).map(function(p) { return p.id; });
+                ids.forEach(function(id) { runMates[id] = ids.filter(function(o) { return o !== id; }); });
+            }
+        }
+        // Danh sách vuốt ngang của một thẻ: bỏ các bài đang đứng sẵn ngay cạnh nó trên trang chủ
+        function swipePosts(p, slot) {
+            var skip = runMates[slot] || [];
+            return authorPosts(p).filter(function(q) { return skip.indexOf(q.id) === -1; });
+        }
         function swipeDoor(card, footer, zoom) {
             var slot = card.slotId, id = card.getAttribute('data-post-id');
             var post = postsList.filter(function(p) { return p.id === id; })[0];
-            var list = post ? authorPosts(post) : [];
+            var list = post ? swipePosts(post, slot) : [];
             if (!slot || list.length < 2 || !card.querySelector('.imm')) return footer.appendChild(zoom);
             var at = list.indexOf(post), wrap = card.querySelector('.imm');
             footer.appendChild(zoom);
@@ -5964,6 +5982,8 @@
                     moving = false; swipeHold = 0;
                     if (go) {
                         delete shownInfo[id]; delete shownInfo[list[at + dir].id];
+                        // Mỗi cụm chỉ một thẻ rời bài gốc, để hai thẻ cạnh nhau không hiện trùng một bài
+                        (runMates[slot] || []).forEach(function(o) { delete swipeMode[o]; });
                         swipeMode[slot] = { id: list[at + dir].id };
                         redraw();
                     } else {
