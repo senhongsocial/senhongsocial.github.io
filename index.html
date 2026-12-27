@@ -1385,7 +1385,51 @@
         /* Thanh icon trên đỉnh: bỏ dải nền bao quanh, thanh phủ trắng 90% */
         header#main-header { background: transparent !important; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
         header#main-header::before, header#main-header::after { display: none; }
-        header#main-header .top-nav-row { background: rgba(255,255,255,0.9) !important; box-shadow: 0 4px 14px rgba(76,29,149,0.14) !important; }
+        header#main-header .top-nav-row { background: rgba(255,255,255,0.5) !important; box-shadow: 0 4px 14px rgba(76,29,149,0.14) !important; }
+        .stk-layer { position: absolute; top: 0; left: 0; width: 100%; aspect-ratio: 1; container-type: inline-size; z-index: 6; pointer-events: none; overflow: hidden; border-radius: 22px; }
+        .ask-box.wide .stk-frame { display: block; width: calc(100% - 48px); margin: 12px auto; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+        .stk-frame img { border-radius: 14px; pointer-events: none; }
+        .stk-all { display: block; margin: 6px 0 12px; font-size: 0.84rem; }
+        .stk-img { line-height: 0; text-shadow: none; }
+        .stk img.stk-pic { display: block; width: 100%; height: auto; max-width: none; border-radius: 0; object-fit: fill; pointer-events: none; -webkit-touch-callout: none; }
+        .stk.stk-full img.stk-pic { height: 100%; object-fit: cover; }
+        .ask-box.wide div.stk-picks { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+        .stk-picks label { position: relative; width: 48px; height: 48px; }
+        .stk-picks img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; opacity: 0.45; }
+        .stk-picks input { position: absolute; right: 2px; bottom: 2px; margin: 0; z-index: 1; }
+        .stk-picks input:checked + img { opacity: 1; outline: 2px solid #ff4fa3; }
+        .ask-box.wide select.x-field { margin-bottom: 8px; }
+        .deco-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; container-type: inline-size; border-radius: inherit; }
+        .deco-cover { z-index: 3; }
+        .profile-wrap.has-full .deco-cover { display: none; }
+        .profile-body { position: relative; isolation: isolate; }
+        .deco-panel { z-index: -1; }
+        .lib-grid { max-height: 40vh; overflow-y: auto; flex-wrap: wrap; justify-content: center; }
+        .ask-box.wide div.lib-grid { display: flex; }
+        .ask-box div.lib-cell { display: block; position: relative; width: 70px; height: 70px; }
+        .lib-cell img { width: 100%; height: 100%; object-fit: contain; cursor: pointer; }
+        .lib-hot { position: absolute; left: 0; bottom: 0; font-size: 0.65rem; }
+        .lib-cell .lib-del { position: absolute; top: 0; right: 0; border: 0; border-radius: 50%; background: #fff; }
+        .cmt-img { display: block; max-width: 140px; max-height: 140px; margin-top: 4px; border-radius: 10px; }
+        .feed-card.featured { border: 0 !important; animation: neon-glow 6s linear infinite; }
+        .feed-card.featured::after { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none; z-index: 30;
+            background: linear-gradient(120deg, #00f0ff, #8b5cf6, #ff2bd6, #00f0ff);
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+            animation: neon-hue 6s linear infinite; }
+        @keyframes neon-hue { to { filter: hue-rotate(360deg); } }
+        @keyframes neon-glow { 0%, 100% { box-shadow: 0 0 10px rgba(0,240,255,0.6); } 33% { box-shadow: 0 0 10px rgba(139,92,246,0.6); } 66% { box-shadow: 0 0 10px rgba(255,43,214,0.6); } }
+        @media (prefers-reduced-motion: reduce) { .feed-card.featured, .feed-card.featured::after { animation: none; } }
+        .lib-cell .lib-fav { position: absolute; top: 0; left: 0; border: 0; border-radius: 50%; background: #fff; color: #e6a100; }
+        /* Viền mảnh nổi khối cho mọi bài đăng */
+        .card[data-post-id], .feed-card[data-post-id] { border: 1px solid !important; border-color: #fff #b9a3e3 #a58bd8 #fff !important;
+            box-shadow: inset 1px 1px 0 rgba(255,255,255,0.9), inset -1px -1px 0 rgba(124,58,237,0.18), 0 2px 0 rgba(124,58,237,0.22), 0 10px 22px rgba(76,29,149,0.18); }
+        .feed-card.featured[data-post-id] { border: 0 !important; }
+        /* Icon thanh menu: viền nổi khối */
+        header#main-header .top-nav-row .nav-icon-btn, header#main-header .top-nav-row .nav-profile-btn {
+            border: 1px solid !important; border-color: #fff #a58bd8 #8f6fd0 #fff !important; border-radius: 50%;
+            box-shadow: inset 1px 1px 1px #fff, inset -1px -2px 3px rgba(124,58,237,0.18), 0 2px 0 rgba(124,58,237,0.3), 0 5px 10px rgba(76,29,149,0.25) !important; }
+        header#main-header .top-nav-row .nav-icon-btn:active, header#main-header .top-nav-row .nav-profile-btn:active {
+            translate: 0 2px; box-shadow: inset 0 2px 4px rgba(76,29,149,0.3) !important; }
     </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,900&display=swap" rel="stylesheet">
@@ -1625,6 +1669,7 @@
                             <label class="x-range">Phóng to<input type="range" id="shout-zoom" min="0.6" max="2.4" step="0.1"></label>
                             <small>Kéo câu chữ trên ảnh bìa để đổi vị trí, xong bấm "Lưu hồ sơ".</small>
                         </fieldset>
+<fieldset class="x-full"><legend>✨ Lớp phủ trang cá nhân</legend><button type="button" class="btn-soft" data-deco="cover">Ảnh bìa</button> <button type="button" class="btn-soft" data-deco="full">Nền toàn vùng</button> <button type="button" class="btn-soft" data-deco="panel">Nền thông tin</button> </fieldset>
                         <fieldset class="x-full"><legend>🌌 Ảnh nền toàn vùng (tối đa 20)</legend>
                             <div class="edit-row">
                                 <label class="file-label">Chọn ảnh <input type="file" id="full-input" accept="image/*" multiple class="hidden"></label>
@@ -1714,7 +1759,7 @@
                         <input type="file" id="chat-image-input" accept="image/*" class="hidden">
                     </label>
                     <input type="text" id="chat-input" placeholder="Nhập tin nhắn...">
-                    <button type="button" class="comment-send-btn" id="chat-send-btn">Gửi</button>
+                    <button type="button" class="btn-soft" id="chat-sticker-btn" title="Sticker / GIF">🧩</button><button type="button" class="comment-send-btn" id="chat-send-btn">Gửi</button>
                 </div>
                 <div id="chat-error" class="error-msg"></div>
             </div>
@@ -1766,6 +1811,7 @@
             </div>
             <div id="preview-grid" class="preview-grid hidden"></div>
             <div id="image-count" class="image-count">Đã chọn 0/20 ảnh</div>
+            <button type="button" class="btn-soft hidden" id="composer-sticker-btn" style="margin-bottom:10px;">✨ Sticker / lớp phủ</button>
             <div class="music-picker">
                 <label class="file-label">🎵 Nhạc nền<input type="file" id="music-input" accept="audio/*" class="hidden"></label>
                 <span id="music-name">Tối đa 4 MB</span>
@@ -2591,7 +2637,11 @@
             });
         }
 
-        document.getElementById('tab-feed').onclick = function() { closeSearchPopover(); switchTab('feed'); };
+        document.getElementById('tab-feed').onclick = function() {
+            closeSearchPopover();
+            if (currentTab === 'feed') window.scrollTo({ top: 0, behavior: 'instant' });
+            switchTab('feed');
+        };
         document.getElementById('tab-friends').onclick = function() { closeSearchPopover(); switchTab('friends'); };
         document.getElementById('tab-chat').onclick = function() { closeSearchPopover(); switchTab('chat'); };
         document.getElementById('tab-love').onclick = function() { closeSearchPopover(); switchTab('love'); };
@@ -2760,7 +2810,34 @@
             })();
         };
 
+        // Sticker của bài đang soạn: nhớ theo đối tượng ảnh nên xoá ảnh không làm lệch sticker
+        var draftStickers = [];
+        function draftToList() {
+            return draftStickers.map(function(d) {
+                var on = d.items.map(function(it) { return selectedImages.indexOf(it); }).filter(function(n) { return n >= 0; });
+                if (!d.k.all && !on.length) return null;
+                var k = Object.assign({}, d.k);
+                k.i = on.length ? on[0] : 0;
+                if (k.on) k.on = on;
+                return k;
+            }).filter(Boolean);
+        }
+        function listToDraft(list) {
+            draftStickers = list.map(function(k) {
+                var idx = k.on || [k.i];
+                return { k: k, items: idx.map(function(n) { return selectedImages[n]; }).filter(Boolean) };
+            });
+        }
         function renderPreviewGrid() {
+            var sb = document.getElementById('composer-sticker-btn');
+            sb.classList.toggle('hidden', !selectedImages.length);
+            var count = draftToList().length;
+            sb.textContent = '✨ Sticker / lớp phủ' + (count ? ' (' + count + ')' : '');
+            sb.onclick = function() {
+                if (pendingImages) return showToast('Đang xử lý ảnh, đợi một chút nhé!');
+                editStickers({ images: selectedImages.map(function(i) { return i.src; }), crops: selectedImages, stickers: draftToList() },
+                    function(list) { listToDraft(list); renderPreviewGrid(); });
+            };
             var grid = document.getElementById('preview-grid'); grid.innerHTML = '';
             updateImagePicker();
             if (!selectedImages.length) { grid.classList.add('hidden'); return; }
@@ -3113,6 +3190,8 @@
             };
             if (scheduledAt) postData.scheduledAt = scheduledAt;
             if (autoHideAt) postData.autoHideAt = autoHideAt;
+            var stickers = draftToList();
+            if (stickers.length) postData.stickers = stickers;
             var newPost = db.ref('posts').push();
             var saved;
             if (draftMusic) {
@@ -3136,7 +3215,7 @@
                 document.getElementById('post-privacy-select').value = 'public';
                 document.getElementById('post-schedule-input').value = '';
                 document.getElementById('post-autohide-input').value = '';
-                selectedImages = []; renderPreviewGrid();
+                selectedImages = []; draftStickers = []; renderPreviewGrid();
                 closeComposerModal();
                 showToast(scheduledAt && scheduledAt > Date.now() ? '⏰ Đã hẹn giờ đăng bài!' : '✅ Đã đăng bài thành công!');
             }).catch(function(e) { setPostFeedback('', 'Lỗi đăng bài: ' + e.message); })
@@ -3318,6 +3397,7 @@
                 reset: function() { draft = null; orig = null; key = ''; }
             };
         }
+        document.querySelectorAll('[data-deco]').forEach(function(b) { b.onclick = function() { editDeco(b.getAttribute('data-deco')); }; });
         var pageBg = makeBackground('bg', 'bgimg_', 'bgVer', 'ảnh nền', function(src) {
             var el = document.getElementById('profile-bg');
             el.style.backgroundImage = src ? 'url("' + src + '")' : '';
@@ -3406,7 +3486,43 @@
             fitFull();
             if (on && first) { fullAt = Date.now(); drawFull(false); }
         }
+        // Lớp phủ trang cá nhân: ảnh bìa, nền toàn vùng, nền thông tin
+        var deco = {}, decoKey = '';
+        function paintDecoLayers() {
+            [['cover', document.querySelector('.cover-box')], ['full', el('full-bg')], ['panel', document.querySelector('.profile-body')]].forEach(function(p) {
+                var old = p[1].querySelector('.deco-' + p[0]); if (old) old.remove();
+                if (!deco[p[0]] || !deco[p[0]].length) return;
+                var layer = h('div', 'deco-layer deco-' + p[0]);
+                deco[p[0]].forEach(function(k) { layer.appendChild(linkSticker(stickerEl(k), k)); });
+                p[1].appendChild(layer);
+            });
+        }
+        function paintDeco(uid, u) {
+            var key = uid + ':' + (u.decoVer || '');
+            if (key === decoKey) return;
+            decoKey = key; deco = {}; paintDecoLayers();
+            if (u.decoVer) db.ref('postMusic/deco_' + uid).once('value').then(function(s) {
+                if (decoKey === key && s.val()) { deco = JSON.parse(s.val().data); paintDecoLayers(); }
+            }).catch(function() { decoKey = ''; });
+        }
+        function editDeco(part) {
+            var uid = currentUser.uid, u = usersMap[uid] || {};
+            if (decoKey !== uid + ':' + (u.decoVer || '') || (u.decoVer && !Object.keys(deco).length)) return showToast('Đang tải lớp phủ, thử lại sau giây lát.');
+            var box = document.querySelector(part === 'panel' ? '.profile-body' : '.profile-wrap');
+            var src = part === 'cover' ? (el('profile-cover').classList.contains('hidden') ? '' : el('profile-cover').src)
+                : part === 'full' ? fullList[fullIndex % (fullList.length || 1)] : panelSrc;
+            if (!src) return showToast('Hãy thêm ảnh cho phần này trước.');
+            editStickers({ images: [src], stickers: deco[part] || [], ratio: part === 'cover' ? '36 / 19' : box.offsetWidth + ' / ' + box.offsetHeight }, function(list) {
+                var next = Object.assign({}, deco), ver = Date.now();
+                next[part] = list;
+                db.ref('postMusic/deco_' + uid).set({ authorId: uid, data: JSON.stringify(next) })
+                    .then(function() { return db.ref('users/' + uid).update({ decoVer: ver }); })
+                    .then(function() { deco = next; decoKey = uid + ':' + ver; paintDecoLayers(); showToast('Đã lưu lớp phủ.'); },
+                        function() { showToast('Chưa lưu được lớp phủ.'); });
+            });
+        }
         function paintExtras(uid, u) {
+            paintDeco(uid, u);
             if (el('id-pop').getAttribute('data-uid') !== uid) { el('id-pop').setAttribute('data-uid', uid); document.querySelector('.profile-body').classList.remove('info-open'); el('id-toggle').setAttribute('aria-expanded', 'false'); }
             el('profile-menu-btn').classList.toggle('hidden', uid !== currentUser.uid);
             el('profile-nick').textContent = u.nickname || '';
@@ -3670,7 +3786,13 @@
             b.onclick = function() { stopMenuAudio(); renderMenu(b.getAttribute('data-tab')); };
         });
 
-                // ====== Kho nhạc, chuyển tài khoản, âm thanh ======
+                (function() {
+            var item = document.createElement('button'); item.type = 'button'; item.textContent = '🧩 Sticker';
+            item.onclick = function() { closeMenu(); openStickerLib(); };
+            document.getElementById('menu-tabs').appendChild(item);
+        })();
+
+        // ====== Kho nhạc, chuyển tài khoản, âm thanh ======
         var libOwner = null, libQuery = '', libGroup = '', libSort = 'added';
         function h(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
         function libItems(uid) {
@@ -3923,14 +4045,6 @@
             addStat(post.id, 'downloads', 1); flushStats();
         }
 
-        function paintStickers(slide, post, i) {
-            slide.querySelectorAll('.stk').forEach(function(e) { e.remove(); });
-            (post.stickers || []).forEach(function(k) {
-                if (k.i !== i) return;
-                var e = h('span', 'stk', k.t); e.style.left = k.x + '%'; e.style.top = k.y + '%'; e.style.fontSize = k.s + 'cqw';
-                slide.appendChild(e);
-            });
-        }
         // Kéo một phần tử trong khung, trả về vị trí theo phần trăm
         function draggable(e, frame, onMove) {
             e.style.touchAction = 'none';
@@ -3942,37 +4056,305 @@
                 onMove(c((ev.clientX - r.left) / r.width * 100), c((ev.clientY - r.top) / r.height * 100));
             };
         }
-        function editStickers(post) {
-            var imgs = Array.isArray(post.images) ? post.images : [post.image];
-            var list = (post.stickers || []).map(function(k) { return Object.assign({}, k); }), i = 0, sel = null;
-            var m = sheet('Sticker / chữ trên ảnh'), frame = h('div', 'stk-frame'), img = h('img');
-            var input = h('input', 'x-field'); input.placeholder = 'Nhập chữ hoặc emoji 😍✨'; input.maxLength = 40;
-            var size = h('input'); size.type = 'range'; size.min = 4; size.max = 30; size.value = 9;
+        // Sticker nằm ở một lớp riêng phủ trên ảnh nên không bị cắt ở viền và đứng yên khi vuốt
+        // ====== Kho sticker dùng chung ======
+        function linkSticker(e, k) {
+            if (!k.link || !/^https?:\/\//i.test(k.link)) return e;
+            e.style.pointerEvents = 'auto'; e.style.cursor = 'pointer'; e.title = k.link;
+            e.onclick = function(ev) { ev.stopPropagation(); window.open(k.link, '_blank', 'noopener,noreferrer'); };
+            return e;
+        }
+        function openStickerLib(onPick) {
+            var me = currentUser.uid, mu = usersMap[me] || {}, favs = Object.assign({}, mu.favStk), all = [], run = 0;
+            var m = sheet('🧩 Kho sticker'), source = h('select', 'x-field'), group = h('select', 'x-field'), grid = h('div', 'lib-grid');
+            source.add(new Option('🔥 Kho chung (hot nhất)', 'all'));
+            source.add(new Option('⭐ Yêu thích của tớ', 'fav'));
+            source.add(new Option('📁 Kho cá nhân của tớ', 'mine'));
+            Object.keys(usersMap).forEach(function(u) { if (u !== me && usersMap[u].stkShare) source.add(new Option('👤 Kho của ' + getUserName(u), u)); });
+            function toggle(text, on) {
+                var l = h('label', 'stk-all', ' ' + text), c = h('input'); c.type = 'checkbox'; c.checked = on; l.prepend(c); l.box = c; return l;
+            }
+            var mine = toggle('Cho người khác dùng kho cá nhân của tớ', Boolean(mu.stkShare)), share = toggle('Tải lên kho chung', true);
+            mine.box.onchange = function() { db.ref('users/' + me + '/stkShare').set(mine.box.checked || null).catch(function() { showToast('Chưa đổi được.'); }); };
+            var name = h('input', 'x-field'); name.placeholder = 'Nhóm khi tải lên (vd: Mèo, Vui)'; name.maxLength = 20;
+            var file = h('input'); file.type = 'file'; file.accept = 'image/*,.gif,.png,.webp'; file.hidden = true;
+            var up = h('button', 'btn-soft', '⬆ Ảnh/GIF từ máy'); up.type = 'button'; up.onclick = function() { file.click(); };
+            if (!onPick) share.style.display = 'none';
+            function choose(data) { m.back.remove(); onPick(data); }
+            function fav(x) {
+                if (favs[x.id]) delete favs[x.id]; else favs[x.id] = true;
+                db.ref('users/' + me + '/favStk/' + x.id).set(favs[x.id] || null).catch(function() { showToast('Chưa lưu được yêu thích.'); });
+                draw();
+            }
             function draw() {
-                frame.textContent = ''; img.src = imgs[i]; img.style.objectPosition = objectPos((post.crops || [])[i]); frame.appendChild(img);
-                list.forEach(function(k) {
-                    if (k.i !== i) return;
-                    var e = h('span', 'stk' + (k === sel ? ' sel' : ''), k.t); e.style.left = k.x + '%'; e.style.top = k.y + '%'; e.style.fontSize = k.s + 'cqw';
-                    draggable(e, frame, function(x, y) { k.x = x; k.y = y; e.style.left = x + '%'; e.style.top = y + '%'; });
-                    e.addEventListener('pointerdown', function() {
-                        sel = k; size.value = k.s;
-                        frame.querySelectorAll('.stk').forEach(function(o) { o.classList.toggle('sel', o === e); });
-                    });
-                    frame.appendChild(e);
+                grid.textContent = '';
+                var list = all.filter(function(x) { return (!group.value || x.group === group.value) && (source.value !== 'fav' || favs[x.id]); });
+                if (!list.length) grid.textContent = 'Chưa có sticker nào ở đây.';
+                list.forEach(function(x, n) {
+                    var cell = h('div', 'lib-cell'), img = h('img'); img.src = x.data; img.alt = x.group;
+                    img.onclick = function() {
+                        if (!onPick) return fav(x);
+                        db.ref('stickerLib/' + x.id + '/uses').transaction(function(v) { return v === null ? v : v + 1; });
+                        choose(x.data);
+                    };
+                    var star = h('button', 'lib-fav', favs[x.id] ? '★' : '☆'); star.type = 'button'; star.title = 'Yêu thích'; star.onclick = function() { fav(x); };
+                    cell.appendChild(img); cell.appendChild(star);
+                    if (source.value === 'all' && n < 6 && x.uses) cell.appendChild(h('span', 'lib-hot', '🔥' + x.uses));
+                    if (x.authorId === me) {
+                        var del = h('button', 'lib-del', '✕'); del.type = 'button';
+                        del.onclick = function() {
+                            if (!confirm('Xoá sticker này khỏi kho?')) return;
+                            db.ref('stickerLib/' + x.id).remove().then(function() { all.splice(all.indexOf(x), 1); draw(); }, function() { showToast('Chưa xoá được.'); });
+                        };
+                        cell.appendChild(del);
+                    }
+                    grid.appendChild(cell);
                 });
             }
-            size.oninput = function() { if (sel) { sel.s = +size.value; draw(); } };
+            function load() {
+                var turn = ++run, src = source.value, owner = src === 'fav' || src === 'mine' ? me : src, ref = db.ref('stickerLib'), jobs;
+                grid.textContent = 'Đang tải...';
+                if (src === 'all') jobs = [ref.orderByChild('uses').limitToLast(48).once('value')];
+                else {
+                    var ids = Object.keys(owner === me ? favs : (usersMap[owner] || {}).favStk || {});
+                    jobs = ids.map(function(id) { return db.ref('stickerLib/' + id).once('value'); });
+                    if (src !== 'fav') jobs.push(ref.orderByChild('authorId').equalTo(owner).once('value'));
+                }
+                Promise.all(jobs).then(function(snaps) {
+                    if (turn !== run) return;
+                    var found = {};
+                    snaps.forEach(function(snap) {
+                        var add = function(c) { var v = c.val(); if (v && /^data:image\//.test(v.data)) { v.id = c.key; found[c.key] = v; } };
+                        if (snap.key === 'stickerLib') snap.forEach(add); else add(snap);
+                    });
+                    all = Object.keys(found).map(function(k) { return found[k]; }).sort(function(x, y) { return (y.uses || 0) - (x.uses || 0); });
+                    group.textContent = ''; group.add(new Option('Mọi nhóm', ''));
+                    all.map(function(x) { return x.group; }).filter(function(g, n, l) { return l.indexOf(g) === n; }).forEach(function(g) { group.add(new Option(g, g)); });
+                    draw();
+                }, function() { if (turn === run) grid.textContent = 'Chưa mở được kho, kiểm tra quyền đọc stickerLib.'; });
+            }
+            file.onchange = function() {
+                var f = file.files[0]; file.value = ''; if (!f) return;
+                readOverlay(f).then(function(data) {
+                    if (data.length > 700000) return showToast('Sticker tối đa khoảng 500 KB.');
+                    if (onPick && !share.box.checked) return choose(data);
+                    db.ref('stickerLib').push().set({ authorId: me, data: data, group: name.value.trim() || 'Khác', uses: 0, createdAt: Date.now() })
+                        .then(function() { if (onPick) choose(data); else { showToast('Đã tải lên.'); load(); } }, function() { showToast('Chưa tải lên được, kiểm tra quyền kho sticker.'); });
+                }).catch(function(e) { showToast((e && e.message) || 'Không đọc được ảnh này.'); });
+            };
+            source.onchange = load; group.onchange = draw;
+            [source, group, grid, mine, name, share, up, file, m.close].forEach(function(e) { m.box.appendChild(e); });
+            load();
+        }
+        function stickerButton(onPick) {
+            var b = h('button', 'btn-soft', '🧩'); b.type = 'button'; b.title = 'Sticker / GIF';
+            b.onclick = function() { openStickerLib(onPick); };
+            return b;
+        }
+        function stickerEl(k) {
+            var e = h('span', 'stk', k.img ? '' : k.t);
+            if (k.img) {
+                var pic = h('img', 'stk-pic'); pic.src = k.img; pic.alt = ''; pic.draggable = false;
+                e.classList.add('stk-img'); e.appendChild(pic);
+            }
+            e.styleIt = function() {
+                e.style.left = k.x + '%'; e.style.top = k.y + '%';
+                if (k.img) {
+                    e.style.width = (k.full ? 100 : k.s) + '%';
+                    e.style.height = k.full ? '100%' : 'auto';
+                    e.style.opacity = (k.o || 100) / 100;
+                    e.classList.toggle('stk-full', Boolean(k.full));
+                } else e.style.fontSize = k.s + 'cqw';
+                e.style.transform = 'translate(-50%,-50%) rotate(' + (k.r || 0) + 'deg) scale(' + (k.fx ? -1 : 1) + ',' + (k.fy ? -1 : 1) + ')';
+            };
+            e.styleIt();
+            return e;
+        }
+        function stickerOn(k, i) { return Boolean(k.all) || (k.on ? k.on.indexOf(i) >= 0 : k.i === i); }
+        function showStickers(imm, i) {
+            if (!imm) return;
+            imm.querySelectorAll('.stk-layer .stk').forEach(function(e) {
+                e.style.display = stickerOn(e.k, i) ? '' : 'none';
+            });
+        }
+        // GIF giữ nguyên file để còn chuyển động; ảnh tĩnh lớn được thu nhỏ, vẫn giữ nền trong suốt
+        function readOverlay(file) {
+            return new Promise(function(ok, fail) {
+                var fr = new FileReader();
+                fr.onerror = fail;
+                fr.onload = function() {
+                    var data = fr.result;
+                    // Một số máy không gửi kèm loại tệp, nên nhận GIF theo nội dung
+                    if (file.type === 'image/gif' || /^data:[^,]*,R0lGOD/.test(data)) {
+                        if (file.size > 3 * 1048576) return fail(new Error('GIF tối đa 3 MB.'));
+                        return ok(data.replace(/^data:[^;,]*/, 'data:image/gif'));
+                    }
+                    if (file.size <= 300 * 1024 && /^data:image\//.test(data)) return ok(data);
+                    var im = new Image();
+                    im.onerror = fail;
+                    im.onload = function() {
+                        var r = Math.min(1, 720 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+                        c.width = Math.round(im.width * r); c.height = Math.round(im.height * r);
+                        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+                        var out = c.toDataURL('image/webp', 0.85);
+                        if (out.indexOf('data:image/webp') !== 0) out = c.toDataURL('image/png');
+                        ok(out);
+                    };
+                    im.src = data;
+                };
+                fr.readAsDataURL(file);
+            });
+        }
+        function editStickers(post, onSave) {
+            var imgs = Array.isArray(post.images) && post.images.length ? post.images : [post.image];
+            var list = (post.stickers || []).map(function(k) { return Object.assign({}, k); }), i = 0, sel = null, selEl = null;
+            var m = sheet('Sticker / lớp phủ'), frame = h('div', 'stk-frame'), img = h('img');
+            var input = h('input', 'x-field'); input.placeholder = 'Nhập chữ hoặc emoji 😍✨'; input.maxLength = 40;
+            function range(label, min, max, key) {
+                var l = h('label', 'x-range', label), r = h('input'); r.type = 'range'; r.min = min; r.max = max; r.step = 1;
+                r.oninput = function() { if (sel) { sel[key] = +r.value; if (key === 's') delete sel.full; if (selEl) selEl.styleIt(); } };
+                l.appendChild(r); l.input = r; return l;
+            }
+            var size = range('Phóng to', 4, 150, 's'), rot = range('Xoay', -180, 180, 'r'), alpha = range('Độ đậm của lớp phủ', 10, 100, 'o');
+            size.input.value = 10; rot.input.value = 0; alpha.input.value = 100;
+            var scope = h('select', 'x-field'), picks = h('div', 'stk-picks');
+            [['one', 'Chỉ ảnh đang xem'], ['all', 'Tất cả ảnh'], ['some', 'Các ảnh tớ tick chọn']].forEach(function(o) { scope.add(new Option(o[1], o[0])); });
+            imgs.forEach(function(src, n) {
+                var l = h('label'), c = h('input'), t = h('img'); c.type = 'checkbox'; t.src = src; t.alt = 'Ảnh ' + (n + 1);
+                c.onchange = function() {
+                    if (!sel || !sel.on) return;
+                    sel.on = imgs.map(function(x, j) { return j; }).filter(function(j) { return picks.children[j].firstChild.checked; });
+                    if (!sel.on.length) { sel.on = [n]; c.checked = true; showToast('Cần chọn ít nhất 1 ảnh.'); }
+                    sel.i = sel.on[0]; draw();
+                };
+                l.appendChild(c); l.appendChild(t); picks.appendChild(l);
+            });
+            scope.onchange = function() {
+                if (!sel) return showToast('Hãy thêm hoặc chọn một sticker trước.');
+                delete sel.on; sel.all = scope.value === 'all'; sel.i = i;
+                if (scope.value === 'some') sel.on = [i];
+                draw();
+            };
+            function sync() {
+                if (sel) {
+                    size.input.value = sel.full ? 100 : sel.s; rot.input.value = sel.r || 0; alpha.input.value = sel.o || 100;
+                    scope.value = sel.all ? 'all' : (sel.on ? 'some' : 'one');
+                }
+                alpha.style.display = sel && sel.img ? '' : 'none';
+                picks.style.display = scope.value === 'some' && imgs.length > 1 ? '' : 'none';
+                Array.prototype.forEach.call(picks.children, function(l, j) { l.firstChild.checked = Boolean(sel && sel.on && sel.on.indexOf(j) >= 0); });
+            }
+            function pick(k, e) {
+                sel = k; selEl = e; sync();
+                frame.querySelectorAll('.stk').forEach(function(o) { o.classList.toggle('sel', o === e); });
+            }
+            function draw() {
+                frame.textContent = ''; selEl = null;
+                img.src = imgs[i]; img.style.objectPosition = objectPos((post.crops || [])[i]); frame.appendChild(img);
+                list.forEach(function(k) {
+                    if (!stickerOn(k, i)) return;
+                    var e = stickerEl(k); e.k = k; if (k === sel) { e.classList.add('sel'); selEl = e; }
+                    frame.appendChild(e);
+                });
+                // Luôn có sticker được chọn để đổi phạm vi áp dụng được ngay
+                if (!sel) {
+                    var shown = frame.querySelectorAll('.stk');
+                    if (shown.length) { selEl = shown[shown.length - 1]; sel = selEl.k; selEl.classList.add('sel'); }
+                }
+                sync();
+            }
+            // 1 ngón: kéo; 2 ngón: phóng to/thu nhỏ và xoay sticker đang chọn
+            var points = {}, start = null;
+            var clamp = function(v, a, b) { return Math.round(Math.max(a, Math.min(b, v)) * 10) / 10; };
+            function begin() {
+                var p = Object.keys(points).map(function(id) { return points[id]; });
+                if (!sel || !selEl || !p.length) { start = null; return; }
+                start = { n: p.length, x: sel.x, y: sel.y, s: sel.s, r: sel.r || 0, px: p[0].x, py: p[0].y };
+                if (p.length > 1) { start.d = Math.hypot(p[1].x - p[0].x, p[1].y - p[0].y) || 1; start.a = Math.atan2(p[1].y - p[0].y, p[1].x - p[0].x); }
+            }
+            frame.onpointerdown = function(ev) {
+                ev.preventDefault();
+                var target = ev.target.closest('.stk');
+                // Chạm ra ngoài khi chưa chọn gì: chọn sticker trên cùng, để 2 ngón đặt đâu cũng được
+                if (!target && !selEl) { var shown = frame.querySelectorAll('.stk'); if (shown.length) pick(shown[shown.length - 1].k, shown[shown.length - 1]); }
+                if (!Object.keys(points).length) {
+                    if (!target) { points[ev.pointerId] = { x: ev.clientX, y: ev.clientY, empty: true }; try { frame.setPointerCapture(ev.pointerId); } catch (e) {} start = null; return; }
+                    pick(target.k, target);
+                }
+                points[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
+                try { frame.setPointerCapture(ev.pointerId); } catch (e) {}
+                begin();
+            };
+            frame.onpointermove = function(ev) {
+                if (!points[ev.pointerId]) return;
+                points[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
+                if (!start) return;
+                var p = Object.keys(points).map(function(id) { return points[id]; }), r = img.getBoundingClientRect();
+                if (start.n > 1 && p.length > 1) {
+                    sel.s = clamp(start.s * Math.hypot(p[1].x - p[0].x, p[1].y - p[0].y) / start.d, 4, 150);
+                    delete sel.full;
+                    var turn = start.r + (Math.atan2(p[1].y - p[0].y, p[1].x - p[0].x) - start.a) * 180 / Math.PI;
+                    sel.r = Math.round(((turn + 540) % 360) - 180);
+                } else {
+                    sel.x = clamp(start.x + (p[0].x - start.px) / r.width * 100, 0, 100);
+                    sel.y = clamp(start.y + (p[0].y - start.py) / r.height * 100, 0, 100);
+                }
+                selEl.styleIt(); sync();
+            };
+            frame.onpointerup = frame.onpointercancel = function(ev) { delete points[ev.pointerId]; begin(); };
+
+            frame.addEventListener('gesturestart', function(e) { e.preventDefault(); }); // iOS không phóng cả trang
+
             function btn(text, cls, fn, parent) { var b = h('button', cls, text); b.type = 'button'; b.onclick = fn; parent.appendChild(b); }
             var tools = h('div');
-            btn('➕ Thêm', 'btn-soft', function() {
-                var t = input.value.trim(); if (!t || list.length >= 20) return;
-                sel = { i: i, t: t, x: 50, y: 50, s: +size.value }; list.push(sel); input.value = ''; draw();
+            function add(k) {
+                if (list.length >= 20) return showToast('Tối đa 20 sticker.');
+                k.i = i; k.x = 50; k.y = 50; k.r = 0; k.all = scope.value === 'all';
+                if (scope.value === 'some') k.on = [i];
+                sel = k; list.push(k); draw();
+            }
+            btn('➕ Thêm chữ', 'btn-soft', function() {
+                var t = input.value.trim(); if (!t) return;
+                input.value = ''; add({ t: t, s: 10 });
             }, tools);
-            btn('🗑 Xoá', 'btn-soft', function() { list = list.filter(function(k) { return k !== sel; }); sel = null; draw(); }, tools);
-            if (imgs.length > 1) btn('Ảnh kế ›', 'btn-soft', function() { i = (i + 1) % imgs.length; sel = null; draw(); }, tools);
-            [frame, input, size, tools].forEach(function(e) { m.box.appendChild(e); });
+            var file = h('input'); file.type = 'file'; file.accept = 'image/*,.png,.gif,.webp'; file.hidden = true;
+            file.onchange = function() {
+                var f = file.files[0]; file.value = ''; if (!f) return;
+                readOverlay(f).then(function(data) {
+                    var total = list.reduce(function(n, k) { return n + (k.img ? k.img.length : 0); }, data.length);
+                    if (total > 8 * 1048576) return showToast('Các lớp phủ nặng quá, hãy chọn ảnh nhỏ hơn.');
+                    add({ img: data, s: 40 });
+                }).catch(function(e) { showToast((e && e.message) || 'Không đọc được ảnh này.'); });
+            };
+            btn('🖼 Ảnh / GIF', 'btn-soft', function() { file.click(); }, tools);
+            var tools2 = h('div');
+            btn('⛶ Phủ kín', 'btn-soft', function() {
+                if (!sel || !sel.img) return showToast('Hãy chọn một lớp phủ ảnh trước.');
+                sel.full = true; sel.x = 50; sel.y = 50; sel.r = 0; draw();
+            }, tools2);
+            btn('🗑 Xoá', 'btn-soft', function() { list = list.filter(function(k) { return k !== sel; }); sel = null; draw(); }, tools2);
+            if (imgs.length > 1) btn('Ảnh kế ›', 'btn-soft', function() { i = (i + 1) % imgs.length; var here = list.filter(function(k) { return stickerOn(k, i); }); if (here.length) sel = here[here.length - 1]; draw(); }, tools2);
+            btn('🧩 Kho sticker', 'btn-soft', function() { openStickerLib(function(data) { add({ img: data, s: 40 }); }); }, tools);
+            btn('🔗 Gắn link', 'btn-soft', function() {
+                if (!sel) return showToast('Hãy chọn một sticker trước.');
+                var url = input.value.trim();
+                if (!url) { delete sel.link; return showToast('Đã gỡ link. Muốn gắn, dán link vào ô chữ rồi bấm lại.'); }
+                if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+                sel.link = url; input.value = ''; showToast('Đã gắn link.');
+            }, tools);
+            var tools3 = h('div');
+            [['⟳ Xoay 90°', function() { sel.r = ((sel.r || 0) + 270) % 360 - 180; }],
+             ['⇋ Lật ngang', function() { sel.fx = !sel.fx; }],
+             ['⇅ Lật dọc', function() { sel.fy = !sel.fy; }]].forEach(function(a) {
+                btn(a[0], 'btn-soft', function() { if (!sel) return showToast('Hãy chọn một lớp phủ trước.'); a[1](); draw(); }, tools3);
+            });
+            if (post.ratio) frame.style.aspectRatio = post.ratio;
+            var parts = [frame, input, tools, file, tools2, tools3, size, rot, alpha];
+            if (imgs.length > 1) parts.push(scope, picks);
+            parts.forEach(function(e) { m.box.appendChild(e); });
             var end = h('div'); end.appendChild(m.close);
-            btn('Lưu', 'btn-primary', function() {
+            btn(onSave ? 'Xong' : 'Lưu', 'btn-primary', function() {
+                if (onSave) { m.back.remove(); return onSave(list); }
                 db.ref('posts/' + post.id).update({ stickers: list }).then(function() { m.back.remove(); showToast('Đã lưu.'); }, function() { showToast('Chưa lưu được.'); });
             }, end);
             m.box.appendChild(end); draw();
@@ -4815,6 +5197,7 @@
             });
         }
         document.getElementById('chat-send-btn').onclick = sendMessage;
+        document.getElementById('chat-sticker-btn').onclick = function() { openStickerLib(function(data) { draftChatImage = data; sendMessage(); }); };
         document.getElementById('chat-input').onkeydown = function(e) { if (e.key === 'Enter') sendMessage(); };
 
         var searchScope = 'all-users';
@@ -5001,11 +5384,11 @@
                         if (item.replies && typeof item.replies === 'object') {
                             Object.keys(item.replies).forEach(function(rid) {
                                 var r = item.replies[rid];
-                                if (r && typeof r === 'object') replies.push({ id: rid, authorId: r.authorId || '', authorEmail: r.authorEmail || '', text: r.text || '', createdAt: r.createdAt || 0, likes: (r.likes && typeof r.likes === 'object') ? r.likes : {} });
+                                if (r && typeof r === 'object') replies.push({ id: rid, authorId: r.authorId || '', authorEmail: r.authorEmail || '', text: r.text || '', image: r.image || '', createdAt: r.createdAt || 0, likes: (r.likes && typeof r.likes === 'object') ? r.likes : {} });
                             });
                             replies.sort(function(a, b) { return a.createdAt - b.createdAt; });
                         }
-                        comments.push({ id: cid, authorId: item.authorId || '', authorEmail: item.authorEmail || '', text: item.text || '', createdAt: item.createdAt || 0, likes: (item.likes && typeof item.likes === 'object') ? item.likes : {}, replies: replies });
+                        comments.push({ id: cid, authorId: item.authorId || '', authorEmail: item.authorEmail || '', text: item.text || '', image: item.image || '', createdAt: item.createdAt || 0, likes: (item.likes && typeof item.likes === 'object') ? item.likes : {}, replies: replies });
                     });
                     comments.sort(function(a, b) { return a.createdAt - b.createdAt; });
                 }
@@ -5085,7 +5468,7 @@
                     };
                     if (post.image || (post.images && post.images.length)) {
                         extra('⬇️ Tải ảnh', downloadImage);
-                        if (isOwner) extra('✨ Sticker / chữ', editStickers);
+                        if (isOwner) extra('✨ Sticker / lớp phủ', function(p) { editStickers(p); });
                     }
                     if (post.hasMusic && currentUser) {
                         var saveMusic = document.createElement('button'); saveMusic.type = 'button'; saveMusic.className = shareItem.className;
@@ -5216,6 +5599,8 @@
                 footer.appendChild(eyeBtn); card.appendChild(footer);
                 card.postImages = Array.isArray(post.images) && post.images.length ? post.images : (post.image ? [post.image] : null);
                 card.postAuthor = post.authorId || post.uid;
+                card.postStickers = post.stickers || [];
+                card.slideAt = slideIndex[post.id] || 0;
                 immersive(card);
 
                 var cList = document.createElement('div'); cList.className = 'comment-list';
@@ -5231,7 +5616,7 @@
                     var cRel = createRelationBadge(c.authorId);
                     if (cRel) cAuth.appendChild(cRel);
                     cAuth.onclick = function() { if (c.authorId) switchTab('profile', c.authorId); };
-                    var cTxt = document.createElement('div'); cTxt.className = 'comment-text'; renderTextWithLinks(cTxt, c.text);
+                    var cTxt = document.createElement('div'); cTxt.className = 'comment-text'; renderTextWithLinks(cTxt, c.text); if (/^data:image\//.test(c.image)) { var cPic = h('img', 'cmt-img'); cPic.src = c.image; cTxt.appendChild(cPic); }
                     var cMeta = document.createElement('div'); cMeta.className = 'comment-meta-row';
                     var cTm = document.createElement('span'); cTm.className = 'comment-time'; cTm.textContent = formatTime(c.createdAt);
                     var cLike = document.createElement('button'); cLike.type = 'button'; cLike.className = 'comment-like-btn' + (cLiked ? ' liked' : '');
@@ -5256,7 +5641,7 @@
                             var rItem = document.createElement('div'); rItem.className = 'reply-item';
                             var rBody = document.createElement('div');
                             var rAuth = document.createElement('div'); rAuth.className = 'comment-author'; rAuth.textContent = '@' + getUserName(r.authorId, r.authorEmail); rAuth.onclick = function(e) { e.stopPropagation(); if (r.authorId) switchTab('profile', r.authorId); };
-                            var rTxt = document.createElement('div'); rTxt.className = 'comment-text'; renderTextWithLinks(rTxt, r.text);
+                            var rTxt = document.createElement('div'); rTxt.className = 'comment-text'; renderTextWithLinks(rTxt, r.text); if (/^data:image\//.test(r.image)) { var rPic = h('img', 'cmt-img'); rPic.src = r.image; rTxt.appendChild(rPic); }
                             var rMeta = document.createElement('div'); rMeta.className = 'comment-meta-row';
                             var rTm = document.createElement('span'); rTm.className = 'comment-time'; rTm.textContent = formatTime(r.createdAt);
                             var rLike = document.createElement('button'); rLike.type = 'button'; rLike.className = 'comment-like-btn' + (rLiked ? ' liked' : '');
@@ -5285,7 +5670,7 @@
                         }
                         rSend.onclick = doReply; rInp.onkeydown = function(e) { if (e.key === 'Enter') doReply(); };
                         rCancel.onclick = function() { delete activeReplyBox[replyKey]; renderAllPosts(); };
-                        rForm.appendChild(rInp); rForm.appendChild(rSend); rForm.appendChild(rCancel); cItem.appendChild(rForm);
+                        rForm.appendChild(rInp); rForm.appendChild(stickerButton(function(data) { openComments[post.id] = true; delete activeReplyBox[replyKey]; db.ref('posts/' + post.id + '/comments/' + c.id + '/replies').push().set({ authorId: currentUser.uid, authorEmail: currentUser.email, text: '', image: data, createdAt: Date.now() }).catch(function() { showToast('Chưa gửi được.'); }); })); rForm.appendChild(rSend); rForm.appendChild(rCancel); cItem.appendChild(rForm);
                     }
                     cList.appendChild(cItem);
                 });
@@ -5299,7 +5684,7 @@
                     db.ref('posts/' + post.id + '/comments').push().set({ authorId: currentUser.uid, authorEmail: currentUser.email, text: v, createdAt: Date.now() }).then(function() { cInp.value = ''; });
                 }
                 cSend.onclick = doComment; cInp.onkeydown = function(e) { if (e.key === 'Enter') doComment(); };
-                cForm.appendChild(cInp); cForm.appendChild(cSend); cBox.appendChild(cList); cBox.appendChild(cForm); card.appendChild(cBox);
+                cForm.appendChild(cInp); cForm.appendChild(stickerButton(function(data) { openComments[post.id] = true; db.ref('posts/' + post.id + '/comments').push().set({ authorId: currentUser.uid, authorEmail: currentUser.email, text: '', image: data, createdAt: Date.now() }).catch(function() { showToast('Chưa gửi được.'); }); })); cForm.appendChild(cSend); cBox.appendChild(cList); cBox.appendChild(cForm); card.appendChild(cBox);
                 container.appendChild(card);
             });
             attachCommentScrollCollapse(container);
@@ -5404,6 +5789,14 @@
             if (dots) wrap.appendChild(dots); // thanh gạch nằm sát đáy ảnh
             if (car.querySelector('.carousel-dot')) wrap.classList.add('has-dots');
             card.classList.add('has-imm');
+            if (card.postStickers && card.postStickers.length) {
+                var layer = document.createElement('div'); layer.className = 'stk-layer';
+                card.postStickers.forEach(function(k) {
+                    var e = linkSticker(stickerEl(k), k); e.k = k; layer.appendChild(e);
+                });
+                wrap.appendChild(layer); card.classList.add('has-stk');
+                showStickers(wrap, card.slideAt % Math.max(1, (card.postImages || []).length));
+            }
             var avatar = header.querySelector('.avatar-sm');
             if (avatar && card.postAuthor) {
                 avatar.style.cursor = 'pointer';
@@ -5486,7 +5879,6 @@
                 slide.dataset.i = i;
                 im.src = imgs[i]; im.alt = 'Ảnh ' + (i + 1) + '/' + n;
                 im.style.objectPosition = objectPos(crops[i]);
-                paintStickers(slide, post, i);
             }
             function makeSlide(i) {
                 var slide = document.createElement('div'); slide.className = 'carousel-slide';
@@ -5527,6 +5919,7 @@
                         if (im.decode) im.decode().catch(function() {});   // giải mã sẵn để lần vuốt sau không khựng
                     });
                     paint(); busy = false; swipeHold = 0;
+                    showStickers(view.closest('.imm'), cur);
                 };
                 track.addEventListener('transitionend', finish);
                 timer = setTimeout(finish, ms + 120);
